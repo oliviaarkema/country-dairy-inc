@@ -1,5 +1,11 @@
 /* Country Dairy — Main JS */
 
+// Transparent → cream nav on scroll
+const navEl = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  navEl.classList.toggle('scrolled', window.scrollY > 10);
+}, { passive: true });
+
 // Mobile nav toggle
 const navToggle = document.getElementById('navToggle');
 const navDrawer = document.getElementById('navDrawer');
