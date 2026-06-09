@@ -16,14 +16,19 @@
     .product-hero-content h1 { font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.5rem); font-weight: 700; color: var(--black); line-height: 1.0; max-width: none; }
     .product-hero-content h1 em { color: var(--black); opacity: 0.45; }
     .product-tagline { margin-top: 1rem; font-size: 0.95rem; color: #555; line-height: 1.75; max-width: 44ch; }
-    .variants-section { background: var(--white); }
-    .variants-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--black); padding-left: 0.65rem; border-left: 2px solid var(--green); display: block; margin-bottom: 2rem; }
-    .variants-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.06); }
-    .variant-row { background: var(--white); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.35rem; }
-    .variant-type { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; color: var(--black); }
-    .variant-sizes { font-size: 0.78rem; color: var(--gray); letter-spacing: 0.03em; }
-    .variant-note { font-size: 0.72rem; color: var(--green-dark); font-weight: 600; letter-spacing: 0.04em; margin-top: 0.2rem; }
-    .flavors-note { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,0.07); font-size: 0.82rem; color: #666; line-height: 1.7; max-width: 60ch; }
+    .flavors-section { background: var(--cream); }
+    .flavor-category { margin-bottom: clamp(3rem, 6vw, 5rem); }
+    .flavor-category-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--black); padding-left: 0.65rem; border-left: 2px solid var(--green); display: block; margin-bottom: 1.75rem; }
+    .flavor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .flavor-card { background: var(--white); border: 1px solid rgba(0,0,0,0.07); padding: 1.4rem 1.5rem 1.25rem; display: flex; flex-direction: column; gap: 0; }
+    .flavor-name { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; color: var(--black); line-height: 1.2; }
+    .flavor-desc { margin-top: 0.4rem; font-size: 0.8rem; color: #555; line-height: 1.65; }
+    .flavor-allergens { margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .flavor-allergen { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-dark); border: 1px solid rgba(11,103,34,0.22); padding: 0.18rem 0.45rem; }
+    .flavor-seasonal { display: inline-block; margin-top: 0.5rem; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .flavors-note { margin-top: 0.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,0.07); font-size: 0.82rem; color: #666; line-height: 1.7; max-width: 60ch; }
+    @media (max-width: 900px) { .flavor-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .flavor-grid { grid-template-columns: 1fr; } }
     .farm-store-cta { background: var(--green-dark); }
     .farm-store-cta-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 6rem); align-items: center; }
     .farm-store-cta h2 { color: var(--white); }
@@ -76,51 +81,202 @@
         <span class="label">Country Dairy</span>
         <h1>Ice Cream, <em>small-batch.</em></h1>
         <p class="product-tagline">
-          Made in small batches with real Michigan cream. Seasonal flavors, classic standbys,
-          and the kind of richness that comes from keeping things simple.
+          Made in small batches with real Michigan cream. Over 30 flavors — year-round classics, the Simply Pure line, and rotating seasonal specials — all available at our Farm Store in New Era.
         </p>
       </div>
     </div>
 
-    <section class="variants-section section-pad">
+    <section class="flavors-section section-pad">
       <div class="inner">
-        <span class="variants-label">Signature flavors</span>
-        <div class="variants-grid">
-          <div class="variant-row">
-            <span class="variant-type">Vanilla Bean</span>
-            <span class="variant-sizes">Pint &middot; Quart &middot; Half Gallon</span>
-            <span class="variant-note">Year-round</span>
-          </div>
-          <div class="variant-row">
-            <span class="variant-type">Chocolate</span>
-            <span class="variant-sizes">Pint &middot; Quart &middot; Half Gallon</span>
-            <span class="variant-note">Year-round</span>
-          </div>
-          <div class="variant-row">
-            <span class="variant-type">Strawberry</span>
-            <span class="variant-sizes">Pint &middot; Quart</span>
-            <span class="variant-note">Seasonal</span>
-          </div>
-          <div class="variant-row">
-            <span class="variant-type">Butter Pecan</span>
-            <span class="variant-sizes">Pint &middot; Quart</span>
-            <span class="variant-note">Year-round</span>
-          </div>
-          <div class="variant-row">
-            <span class="variant-type">Mint Chip</span>
-            <span class="variant-sizes">Pint &middot; Quart</span>
-            <span class="variant-note">Year-round</span>
-          </div>
-          <div class="variant-row">
-            <span class="variant-type">Seasonal Special</span>
-            <span class="variant-sizes">Pint &middot; Quart</span>
-            <span class="variant-note">Limited release</span>
+
+        <!-- Year-Round -->
+        <div class="flavor-category">
+          <span class="flavor-category-label">Year-Round Flavors</span>
+          <div class="flavor-grid">
+            <div class="flavor-card">
+              <span class="flavor-name">A Moo's Mint</span>
+              <p class="flavor-desc">Mint ice cream with fudge pieces and mint cups.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanut</span><span class="flavor-allergen">Soy</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Amooretto Cherry</span>
+              <p class="flavor-desc">Almond ice cream with a cherry brandy ribbon and fudge pieces.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Almond</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Birthday Cake</span>
+              <p class="flavor-desc">Angel food cake ice cream with a blue frosting ribbon and cake pieces.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Wheat</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Black Cherry</span>
+              <p class="flavor-desc">Black cherry ice cream with real Michigan cherries.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Butter Churn Pecan</span>
+              <p class="flavor-desc">Rich butter pecan ice cream with pecan pieces.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Pecans</span><span class="flavor-allergen">Soy</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Calf Tracks</span>
+              <p class="flavor-desc">Premium vanilla ice cream with a fudge ribbon and chocolate peanut butter cups.</p>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Cinnamoo Roll</span>
+              <p class="flavor-desc">Cinnamon ice cream with a cinnamon swirl and cinnamon roll pieces.</p>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Cow-conut Fudge</span>
+              <p class="flavor-desc">Toasted coconut ice cream with praline coconut flakes and fudge pieces.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Hoofprints</span>
+              <p class="flavor-desc">Caramel ice cream with a caramel ribbon and caramel cups.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Lemon Cheesecake Bar</span>
+              <p class="flavor-desc">Lemon ice cream with a graham cracker ribbon and cheesecake pieces.</p>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Mint Mookies</span>
+              <p class="flavor-desc">Mint ice cream packed with chocolate sandwich cookie pieces.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Mom's Cookie Dough</span>
+              <p class="flavor-desc">Cookie dough ice cream with chocolate chip cookie dough pieces.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Eggs</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Moonster Cookie</span>
+              <p class="flavor-desc">Peanut butter ice cream with candy-coated chocolate pieces.</p>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Mooey Gooey Fudge</span>
+              <p class="flavor-desc">Premium vanilla ice cream with a fudge ribbon and chewy brownie pieces.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Eggs</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Mookies-n-Cream</span>
+              <p class="flavor-desc">Premium vanilla ice cream with chocolate sandwich cookie pieces.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Nutty Java Moo</span>
+              <p class="flavor-desc">Coffee ice cream with chocolate covered almonds and chocolate covered coffee beans.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Almond</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Peanut 'udder Bliss</span>
+              <p class="flavor-desc">Peanut butter ice cream with a fudge ribbon and chocolate peanut butter cups.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanuts</span><span class="flavor-allergen">Soy</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Raspberry Round-Up</span>
+              <p class="flavor-desc">Raspberry ice cream with raspberry cups and fudge pieces.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanut</span><span class="flavor-allergen">Soy</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">S'Moores</span>
+              <p class="flavor-desc">Toasted marshmallow ice cream with a graham cracker ribbon and chocolate pieces.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Sulfites</span><span class="flavor-allergen">Wheat</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Strawberry Cheesecake</span>
+              <p class="flavor-desc">Cheesecake ice cream with a strawberry ribbon and cheesecake pieces.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Triple Cho-cow-late</span>
+              <p class="flavor-desc">Chocolate ice cream with a fudge swirl and brownie pieces.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Eggs</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Udder Nutsense</span>
+              <p class="flavor-desc">Chocolate ice cream with chocolate covered almonds.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Almond</span><span class="flavor-allergen">Cashew</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Vanilla Chocolate Chip</span>
+              <p class="flavor-desc">Premium vanilla ice cream with chocolate chips.</p>
+            </div>
           </div>
         </div>
-        <p class="flavors-note">
-          Seasonal flavors rotate throughout the year. Visit our Farm Store in New Era for the full selection,
-          including exclusive flavors available only at the farm.
-        </p>
+
+        <!-- Simply Pure -->
+        <div class="flavor-category">
+          <span class="flavor-category-label">Simply Pure Line</span>
+          <div class="flavor-grid">
+            <div class="flavor-card">
+              <span class="flavor-name">Simply Blue Moo</span>
+              <p class="flavor-desc">Delightfully blue and distinctively flavored 'Blue Moon' premium ice cream.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Simply Cow-conut Cream</span>
+              <p class="flavor-desc">Toasted coconut ice cream with praline coconut flakes.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Simply Dutch Chocolate</span>
+              <p class="flavor-desc">Premium dutch chocolate ice cream.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Simply Grandpa's Vanilla</span>
+              <p class="flavor-desc">Premium vanilla ice cream just like Grandpa used to make.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Simply HayDay</span>
+              <p class="flavor-desc">Salted caramel ice cream with a salty caramel ribbon and roasted, salted peanuts.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanut</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Simply Lemon Blueberry</span>
+              <p class="flavor-desc">Tart lemon ice cream with a blueberry ribbon and cake pieces.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Simply Orange Pineapple</span>
+              <p class="flavor-desc">Orange pineapple ice cream with pineapple pieces.</p>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Simply Strawberry Patch</span>
+              <p class="flavor-desc">Strawberry ice cream with real strawberries.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span></div>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Simply Super Cow</span>
+              <p class="flavor-desc">Blue Moo, Wild Cherry and Fresh Lemon ice cream swirled for pure nostalgia.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seasonal -->
+        <div class="flavor-category">
+          <span class="flavor-category-label">Seasonal Flavors</span>
+          <div class="flavor-grid">
+            <div class="flavor-card">
+              <span class="flavor-name">Peppermint Stick</span>
+              <p class="flavor-desc">Mint ice cream with red and green crushed peppermint candies.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+              <span class="flavor-seasonal">Seasonal</span>
+            </div>
+            <div class="flavor-card">
+              <span class="flavor-name">Pumpkin Cheesecake</span>
+              <p class="flavor-desc">Pumpkin ice cream with cheesecake pieces.</p>
+              <div class="flavor-allergens"><span class="flavor-allergen">Eggs</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <span class="flavor-seasonal">Seasonal</span>
+            </div>
+          </div>
+          <p class="flavors-note">Seasonal flavors rotate throughout the year. Visit our Farm Store in New Era for the full current selection, including exclusive flavors available only at the farm.</p>
+        </div>
+
       </div>
     </section>
   </main>
@@ -157,7 +313,7 @@
   </section>
 
   <!-- Checker stripe — above locator -->
-  <div class="checker-stripe" aria-hidden="true"></div>
+  <!-- <div class="checker-stripe" aria-hidden="true"></div> -->
 
   <!-- Store locator -->
   <section class="locator section-pad">
@@ -224,8 +380,14 @@
           <ul>
             <li><a href="#">Store Locator</a></li>
             <li><a href="#">Wholesale</a></li>
-            <li><a href="#">Instagram</a></li>
-            <li><a href="#">Facebook</a></li>
+            <li class="social-icons-li">
+              <a href="https://www.instagram.com/countrydairyinc/" target="_blank" rel="noopener" aria-label="Country Dairy on Instagram" class="social-icon-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="https://www.facebook.com/countrydairy/" target="_blank" rel="noopener" aria-label="Country Dairy on Facebook" class="social-icon-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </a>
+            </li>
           </ul>
         </div>
       </div>
