@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — Country Dairy</title>
+  <meta name="description" content="Honest, small-batch dairy products from Country Dairy in New Era, Michigan." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* ── Products page specific ── */
+    .page-hero {
+      padding-top: calc(var(--nav-h) + 4rem);
+      padding-bottom: 3rem;
+      background:
+        linear-gradient(rgba(247,244,238,0.92), rgba(247,244,238,0.92)),
+        url('assets/images/fence2.jpg') center / 400%;
+      background-attachment: local, fixed;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .page-hero .label { margin-bottom: 0.5rem; }
+    .page-hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.05;
+      max-width: none;
+    }
+    .page-hero h1 em { color: var(--black); opacity: 0.5; }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    /* Last row: center the remaining 2 cards */
+    .cat-grid-row2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      max-width: calc(66.66% + 1rem);
+      margin-top: 2rem;
+    }
+
+    .cat-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--black);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+      position: relative;
+      z-index: 1;
+    }
+    .cat-card:hover {
+      transform: translateY(-6px);
+      z-index: 10;
+    }
+    .cat-img {
+      aspect-ratio: 4/5;
+      background: var(--cream-mid);
+      overflow: hidden;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: box-shadow 0.35s;
+      position: relative;
+    }
+    .cat-card:hover .cat-img {
+      box-shadow: 0 12px 36px rgba(0,0,0,0.13);
+    }
+    .cat-name {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+    .cat-desc {
+      margin-top: 0.3rem;
+      font-size: 0.78rem;
+      color: var(--gray);
+      letter-spacing: 0.03em;
+    }
+    .cat-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .cat-card:hover .cat-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .cat-arrow svg { width: 0.8rem; height: 0.8rem; }
+
+    @media (max-width: 960px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .cat-grid-row2 { grid-template-columns: repeat(2, 1fr); max-width: 100%; margin-top: 0; }
+    }
+    @media (max-width: 600px) {
+      .cat-grid, .cat-grid-row2 { grid-template-columns: 1fr; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="Country Dairy home">
+        <img src="logo.png" alt="Country Dairy" />
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html#story">Our Story</a></li>
+        <li><a href="products.html" style="border-bottom-color: var(--green); opacity: 1;">Products</a></li>
+        <li><a href="index.html#values">Visit the Farm</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle"
+        aria-label="Open navigation" aria-expanded="false" aria-controls="navDrawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation">
+      <ul>
+        <li><a href="index.html#story">Our Story</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="index.html#values">Visit the Farm</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page hero -->
+  <div class="page-hero">
+    <div class="inner">
+      <span class="label">What we make</span>
+      <h1>Our products, <em>simply</em> made</h1>
+    </div>
+  </div>
+
+  <!-- Product categories -->
+  <section class="products section-pad">
+    <div class="inner">
+
+      <div class="cat-grid">
+
+        <a class="cat-card" href="products/milk.html">
+          <div class="cat-img">
+            <!-- <img src="assets/images/milk.jpg" alt="Country Dairy Milk"> -->
+            <div class="img-ph">Milk</div>
+          </div>
+          <span class="cat-name">Milk</span>
+          <span class="cat-desc">Fat Free &middot; 2% &middot; Vitamin D &middot; Multiple sizes</span>
+          <span class="cat-arrow">
+            View product
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+          </span>
+        </a>
+
+        <a class="cat-card" href="products/heavy-whipping-cream.html">
+          <div class="cat-img">
+            <!-- <img src="assets/images/cream.jpg" alt="Country Dairy Heavy Whipping Cream"> -->
+            <div class="img-ph">Heavy Whipping Cream</div>
+          </div>
+          <span class="cat-name">Heavy Whipping Cream</span>
+          <span class="cat-desc">Rich &middot; Michigan raised &middot; High-fat</span>
+          <span class="cat-arrow">
+            View product
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+          </span>
+        </a>
+
+        <a class="cat-card" href="products/sour-cream.html">
+          <div class="cat-img">
+            <!-- <img src="assets/images/sour-cream.jpg" alt="Country Dairy Sour Cream"> -->
+            <div class="img-ph">Sour Cream &amp; Chip Dip</div>
+          </div>
+          <span class="cat-name">Sour Cream &amp; Chip Dip</span>
+          <span class="cat-desc">Slow-cultured &middot; Creamy &middot; Versatile</span>
+          <span class="cat-arrow">
+            View product
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+          </span>
+        </a>
+
+      </div>
+
+      <div class="cat-grid-row2">
+
+        <a class="cat-card" href="products/butter.html">
+          <div class="cat-img">
+            <!-- <img src="assets/images/butter.jpg" alt="Country Dairy Butter"> -->
+            <div class="img-ph">Butter</div>
+          </div>
+          <span class="cat-name">Butter</span>
+          <span class="cat-desc">Slow-churned &middot; Salted &amp; Unsalted</span>
+          <span class="cat-arrow">
+            View product
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+          </span>
+        </a>
+
+        <a class="cat-card" href="products/ice-cream.html">
+          <div class="cat-img">
+            <!-- <img src="assets/images/ice-cream.jpg" alt="Country Dairy Ice Cream"> -->
+            <div class="img-ph">Ice Cream</div>
+          </div>
+          <span class="cat-name">Ice Cream</span>
+          <span class="cat-desc">Small-batch &middot; Seasonal flavors &middot; Michigan made</span>
+          <span class="cat-arrow">
+            View product
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+          </span>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Checker stripe — above locator -->
+  <div class="checker-stripe" aria-hidden="true"></div>
+
+  <!-- Store locator -->
+  <section class="locator section-pad">
+    <div class="inner locator-inner">
+      <div class="locator-text">
+        <span class="label" style="color: rgba(255,255,255,0.5); border-left-color: var(--green);">Where to Buy</span>
+        <h2 style="color: var(--white);">Find us <em>near you</em></h2>
+        <a href="#" class="btn-light" style="margin-top: 1.5rem;">Store locator</a>
+      </div>
+      <div class="locator-images">
+        <div class="locator-img-item">
+          <div class="locator-img">
+            <!-- <img src="assets/images/farm-store.jpg" alt="Country Dairy Farm Store"> -->
+            <div class="img-ph" style="background: #1a2a1c; color: rgba(255,255,255,0.3);">Farm Store</div>
+          </div>
+          <span class="locator-img-label">Farm Store</span>
+        </div>
+        <div class="locator-img-item">
+          <div class="locator-img">
+            <!-- <img src="assets/images/grocer.jpg" alt="Local grocery"> -->
+            <div class="img-ph" style="background: #1a2a1c; color: rgba(255,255,255,0.3);">Local Grocers</div>
+          </div>
+          <span class="locator-img-label">Local Grocers</span>
+        </div>
+        <div class="locator-img-item">
+          <div class="locator-img">
+            <!-- <img src="assets/images/market.jpg" alt="Farmers market"> -->
+            <div class="img-ph" style="background: #1a2a1c; color: rgba(255,255,255,0.3);">Farmers' Market</div>
+          </div>
+          <span class="locator-img-label">Farmers' Market</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="inner footer-section-pad">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="logo.png" alt="Country Dairy" />
+          </div>
+          <p>Family farmed in New Era, Michigan.<br>Honest dairy since the mid-twentieth century.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="products/milk.html">Milk</a></li>
+            <li><a href="products/heavy-whipping-cream.html">Heavy Whipping Cream</a></li>
+            <li><a href="products/sour-cream.html">Sour Cream &amp; Chip Dip</a></li>
+            <li><a href="products/butter.html">Butter</a></li>
+            <li><a href="products/ice-cream.html">Ice Cream</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html#story">Our Story</a></li>
+            <li><a href="index.html#values">Visit the Farm</a></li>
+            <li><a href="https://secure6.saashr.com/ta/6192177.careers?CareersSearch=&lang=en-US" target="_blank" rel="noopener">Careers</a></li>
+            <li><a href="press.html">Press</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">Store Locator</a></li>
+            <li><a href="#">Wholesale</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Country Dairy, Inc. All rights reserved.</span>
+        <span style="display:flex; gap:1.5rem; align-items:center; flex-wrap:wrap;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Accessibility</a>
+          <span>New Era, Michigan</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Products page — nav starts scrolled since there's no hero
+    document.querySelector('nav').classList.add('scrolled');
+  </script>
+</body>
+</html>

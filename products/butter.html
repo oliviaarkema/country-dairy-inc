@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Butter — Country Dairy</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    .product-page { padding-top: var(--nav-h); }
+    .product-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh; }
+    .product-hero-img { background: var(--cream-mid); position: relative; overflow: hidden; }
+    .product-hero-content { display: flex; flex-direction: column; justify-content: center; padding: clamp(2.5rem, 6vw, 5rem); background: linear-gradient(rgba(247,244,238,0.92), rgba(247,244,238,0.92)), url('../assets/images/fence2.jpg') center / 400%; background-attachment: local, fixed; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--black); opacity: 0.45; margin-bottom: 2rem; transition: opacity 0.2s; }
+    .back-link:hover { opacity: 1; }
+    .back-link svg { width: 0.8rem; height: 0.8rem; }
+    .product-hero-content h1 { font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.5rem); font-weight: 700; color: var(--black); line-height: 1.0; max-width: none; }
+    .product-hero-content h1 em { color: var(--black); opacity: 0.45; }
+    .product-tagline { margin-top: 1rem; font-size: 0.95rem; color: #555; line-height: 1.75; max-width: 44ch; }
+    .variants-section { background: var(--white); }
+    .variants-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--black); padding-left: 0.65rem; border-left: 2px solid var(--green); display: block; margin-bottom: 2rem; }
+    .variants-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.06); }
+    .variant-row { background: var(--white); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .variant-type { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; color: var(--black); }
+    .variant-sizes { font-size: 0.78rem; color: var(--gray); letter-spacing: 0.03em; }
+    .variant-note { font-size: 0.72rem; color: var(--green-dark); font-weight: 600; letter-spacing: 0.04em; margin-top: 0.2rem; }
+    @media (max-width: 768px) { .product-hero { grid-template-columns: 1fr; min-height: auto; } .product-hero-img { aspect-ratio: 4/3; min-height: 280px; } .variants-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="product-page">
+
+  <nav class="scrolled">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo"><img src="../logo.png" alt="Country Dairy" /></a>
+      <ul class="nav-links" role="list">
+        <li><a href="../index.html#story">Our Story</a></li>
+        <li><a href="../products.html" style="border-bottom-color: var(--green); opacity: 1;">Products</a></li>
+        <li><a href="../index.html#values">Visit the Farm</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navDrawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation">
+      <ul>
+        <li><a href="../index.html#story">Our Story</a></li>
+        <li><a href="../products.html">Products</a></li>
+        <li><a href="../index.html#values">Visit the Farm</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="product-hero">
+      <div class="product-hero-img">
+        <!-- <img src="../assets/images/butter.jpg" alt="Country Dairy Butter"> -->
+        <div class="img-ph">Butter</div>
+      </div>
+      <div class="product-hero-content">
+        <a href="../products.html" class="back-link">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+          All products
+        </a>
+        <span class="label">Country Dairy</span>
+        <h1>Butter, <em>slow-churned.</em></h1>
+        <p class="product-tagline">
+          Churned slowly from fresh Michigan cream. Available salted and unsalted —
+          for the table, for the kitchen, for anything worth doing well.
+        </p>
+      </div>
+    </div>
+
+    <section class="variants-section section-pad">
+      <div class="inner">
+        <span class="variants-label">Available varieties</span>
+        <div class="variants-grid">
+          <div class="variant-row">
+            <span class="variant-type">Salted Butter</span>
+            <span class="variant-sizes">Quarter lb &middot; Half lb &middot; 1 lb</span>
+            <span class="variant-note">Slow-churned</span>
+          </div>
+          <div class="variant-row">
+            <span class="variant-type">Unsalted Butter</span>
+            <span class="variant-sizes">Quarter lb &middot; Half lb &middot; 1 lb</span>
+            <span class="variant-note">Slow-churned</span>
+          </div>
+          <div class="variant-row">
+            <span class="variant-type">Whipped Butter</span>
+            <span class="variant-sizes">8 oz tub</span>
+            <span class="variant-note">Salted</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Checker stripe — above locator -->
+  <div class="checker-stripe" aria-hidden="true"></div>
+
+  <!-- Store locator -->
+  <section class="locator section-pad">
+    <div class="inner locator-inner">
+      <div class="locator-text">
+        <span class="label" style="color: rgba(255,255,255,0.5); border-left-color: var(--green);">Where to Buy</span>
+        <h2 style="color: var(--white);">Find us <em>near you</em></h2>
+        <a href="#" class="btn-light" style="margin-top: 1.5rem;">Store locator</a>
+      </div>
+      <div class="locator-images">
+        <div class="locator-img-item">
+          <div class="locator-img">
+            <!-- <img src="../assets/images/farm-store.jpg" alt="Country Dairy Farm Store"> -->
+            <div class="img-ph" style="background: #1a2a1c; color: rgba(255,255,255,0.3);">Farm Store</div>
+          </div>
+          <span class="locator-img-label">Farm Store</span>
+        </div>
+        <div class="locator-img-item">
+          <div class="locator-img">
+            <!-- <img src="../assets/images/grocer.jpg" alt="Local grocery"> -->
+            <div class="img-ph" style="background: #1a2a1c; color: rgba(255,255,255,0.3);">Local Grocers</div>
+          </div>
+          <span class="locator-img-label">Local Grocers</span>
+        </div>
+        <div class="locator-img-item">
+          <div class="locator-img">
+            <!-- <img src="../assets/images/market.jpg" alt="Farmers market"> -->
+            <div class="img-ph" style="background: #1a2a1c; color: rgba(255,255,255,0.3);">Farmers' Market</div>
+          </div>
+          <span class="locator-img-label">Farmers' Market</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="inner footer-section-pad">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><img src="../logo.png" alt="Country Dairy" /></div>
+          <p>Family farmed in New Era, Michigan.<br>Honest dairy since the mid-twentieth century.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="milk.html">Milk</a></li>
+            <li><a href="heavy-whipping-cream.html">Heavy Whipping Cream</a></li>
+            <li><a href="sour-cream.html">Sour Cream &amp; Chip Dip</a></li>
+            <li><a href="butter.html">Butter</a></li>
+            <li><a href="ice-cream.html">Ice Cream</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="../index.html#story">Our Story</a></li>
+            <li><a href="../index.html#values">Visit the Farm</a></li>
+            <li><a href="https://secure6.saashr.com/ta/6192177.careers?CareersSearch=&lang=en-US" target="_blank" rel="noopener">Careers</a></li>
+            <li><a href="../press.html">Press</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">Store Locator</a></li>
+            <li><a href="#">Wholesale</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Country Dairy, Inc. All rights reserved.</span>
+        <span style="display:flex; gap:1.5rem; align-items:center; flex-wrap:wrap;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Accessibility</a>
+          <span>New Era, Michigan</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

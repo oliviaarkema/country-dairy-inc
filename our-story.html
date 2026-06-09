@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Story — Country Dairy</title>
+  <meta name="description" content="Five generations of honest dairy farming in New Era, Michigan. The story of Country Dairy." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+
+    /* ── Page setup ── */
+    .story-page { padding-top: var(--nav-h); }
+
+    /* ── Page header ── */
+    .page-header {
+      background: var(--green-dark);
+      padding: clamp(4rem, 9vw, 8rem) var(--pad) clamp(3rem, 6vw, 5rem);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('assets/images/fence2.jpg') center / cover;
+      opacity: 0.07;
+    }
+    .page-header-inner { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+    .page-header-label {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      padding-left: 0.65rem;
+      border-left: 2px solid var(--green);
+      margin-bottom: 1.75rem;
+    }
+    .page-header h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: var(--white); max-width: none; line-height: 1.0;
+    }
+    .page-header h1 em { color: var(--green); opacity: 1; font-weight: 300; }
+    .page-header-sub {
+      margin-top: 1.5rem;
+      font-size: 0.98rem; color: rgba(255,255,255,0.55);
+      line-height: 1.8; max-width: 52ch; margin-left: auto; margin-right: auto;
+    }
+
+    /* ── Timeline section ── */
+    .timeline-section {
+      background:
+        linear-gradient(rgba(247,244,238,0.96), rgba(247,244,238,0.96)),
+        url('assets/images/fence2.jpg') center / 400%;
+      background-attachment: local, fixed;
+    }
+    .timeline-intro {
+      max-width: 560px; margin: 0 auto;
+      text-align: center;
+      padding-bottom: clamp(3.5rem, 7vw, 6rem);
+    }
+    .timeline-intro p {
+      font-size: 0.95rem; color: #555; line-height: 1.8; margin-top: 1rem;
+    }
+
+    /* ── Timeline shell ── */
+    .timeline {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    /* Vertical center line */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%; transform: translateX(-50%);
+      top: 22px; bottom: 22px;
+      width: 1.5px;
+      background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.13) 5%, rgba(0,0,0,0.13) 95%, transparent);
+    }
+
+    /* ── Timeline entry ── */
+    .tl-entry {
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr;
+      gap: 0 2rem;
+      margin-bottom: 3.5rem;
+      align-items: start;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .tl-entry.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Radio marker (the node on the timeline line) ── */
+    .tl-marker {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    }
+    /* Hide native radio */
+    .tl-radio {
+      position: absolute; opacity: 0; width: 0; height: 0;
+    }
+    /* Circle node = styled label */
+    .tl-node {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 2px solid rgba(0,0,0,0.14);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+      flex-shrink: 0;
+    }
+    /* Inner dot */
+    .tl-node::after {
+      content: '';
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.18);
+      transition: background 0.25s, transform 0.2s;
+    }
+    /* Hover state */
+    .tl-node:hover {
+      border-color: var(--green);
+      box-shadow: 0 0 0 5px rgba(63,174,42,0.12);
+    }
+    /* Checked state — green filled */
+    .tl-radio:checked + .tl-node {
+      background: var(--green);
+      border-color: var(--green);
+      box-shadow: 0 0 0 5px rgba(63,174,42,0.2), 0 4px 16px rgba(63,174,42,0.25);
+    }
+    .tl-radio:checked + .tl-node::after {
+      background: var(--white);
+      transform: scale(0.75);
+    }
+
+    /* Year label below node */
+    .tl-year {
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--black); opacity: 0.38;
+      white-space: nowrap;
+      transition: color 0.25s, opacity 0.25s;
+    }
+    .tl-radio:checked ~ .tl-year {
+      color: var(--green-dark); opacity: 1;
+    }
+
+    /* ── Card ── */
+    .tl-card {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.07);
+      transition: border-color 0.25s, box-shadow 0.25s;
+      overflow: hidden;
+    }
+    .tl-card:hover {
+      border-color: rgba(63,174,42,0.28);
+      box-shadow: 0 6px 32px rgba(0,0,0,0.07);
+    }
+    /* Active state via :has() — modern browsers */
+    .tl-entry:has(.tl-radio:checked) .tl-card {
+      border-color: rgba(63,174,42,0.45);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+      border-top: 2.5px solid var(--green);
+    }
+
+    /* Photo placeholder */
+    .tl-photo {
+      width: 100%; aspect-ratio: 16/9;
+      background: var(--cream-mid);
+      overflow: hidden;
+    }
+    .tl-card-body { padding: 1.5rem 1.75rem 1.75rem; }
+    .tl-card-label {
+      font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.26em; text-transform: uppercase;
+      color: var(--green-dark); margin-bottom: 0.5rem;
+      padding-left: 0.55rem; border-left: 2px solid var(--green);
+      display: block;
+    }
+    .tl-card h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+      font-weight: 700; color: var(--black);
+      line-height: 1.2; margin-bottom: 0.65rem;
+    }
+    .tl-card h3 em { font-style: italic; font-weight: 300; }
+    .tl-card p {
+      font-size: 0.83rem; color: #555;
+      line-height: 1.82; font-weight: 400;
+    }
+
+    /* ── Connector lines (card edge → center) ── */
+    .tl-left {
+      position: relative;
+    }
+    .tl-left::after {
+      content: '';
+      position: absolute;
+      top: 22px; right: -2rem;
+      height: 1.5px; width: 2rem;
+      background: rgba(0,0,0,0.1);
+    }
+    .tl-right {
+      position: relative;
+    }
+    .tl-right::before {
+      content: '';
+      position: absolute;
+      top: 22px; left: -2rem;
+      height: 1.5px; width: 2rem;
+      background: rgba(0,0,0,0.1);
+    }
+
+    /* Empty placeholder for the unused column */
+    .tl-empty { }
+
+    /* ── Quote/intro between header and timeline ── */
+    .story-pull-quote {
+      background: var(--cream-mid);
+      padding: clamp(2rem, 4vw, 3.5rem) var(--pad);
+      text-align: center;
+    }
+    .story-pull-quote blockquote {
+      font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+      max-width: 580px;
+    }
+    .story-pull-quote blockquote cite {
+      margin-top: 1rem;
+    }
+
+    /* ── Fade-in animation for entries ── */
+    .tl-entry:nth-child(2)  { transition-delay: 0.05s; }
+    .tl-entry:nth-child(3)  { transition-delay: 0.10s; }
+    .tl-entry:nth-child(4)  { transition-delay: 0.05s; }
+    .tl-entry:nth-child(5)  { transition-delay: 0.10s; }
+    .tl-entry:nth-child(6)  { transition-delay: 0.05s; }
+    .tl-entry:nth-child(7)  { transition-delay: 0.10s; }
+    .tl-entry:nth-child(8)  { transition-delay: 0.05s; }
+
+    /* ── Responsive: tablet → single column ── */
+    @media (max-width: 720px) {
+      .timeline::before { left: 22px; transform: none; }
+
+      .tl-entry {
+        grid-template-columns: 44px 1fr;
+        grid-template-rows: auto;
+        gap: 0 1.25rem;
+      }
+      /* Hide the unused column */
+      .tl-empty { display: none; }
+      /* Marker always in column 1 */
+      .tl-marker { grid-column: 1; grid-row: 1; }
+      /* Card always in column 2 */
+      .tl-left, .tl-right { grid-column: 2; grid-row: 1; }
+      /* Remove connector pseudo-elements */
+      .tl-left::after, .tl-right::before { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .tl-card-body { padding: 1.1rem 1.25rem 1.35rem; }
+    }
+
+  </style>
+</head>
+<body class="story-page">
+
+  <nav class="scrolled">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Country Dairy home">
+        <img src="logo.png" alt="Country Dairy" />
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="our-story.html" style="border-bottom: 1.5px solid var(--green); opacity: 1;">Our Story</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="index.html#values">Visit the Farm</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle"
+        aria-label="Open navigation" aria-expanded="false" aria-controls="navDrawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation">
+      <ul>
+        <li><a href="our-story.html">Our Story</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="index.html#values">Visit the Farm</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page header -->
+  <header class="page-header">
+    <div class="page-header-inner">
+      <span class="page-header-label">Country Dairy</span>
+      <h1>Five generations of <em>honest</em> dairy</h1>
+      <p class="page-header-sub">From a single herd in New Era, Michigan to a name trusted by families across the state — here's how we got here.</p>
+    </div>
+  </header>
+
+  <!-- Pull quote -->
+  <div class="story-pull-quote">
+    <blockquote>
+      "We never chased scale at the cost of quality. That hasn't changed. It never will."
+      <cite>— The Van Haitsma Family, Country Dairy</cite>
+    </blockquote>
+  </div>
+
+  <!-- Timeline -->
+  <section class="timeline-section section-pad" aria-label="Company history timeline">
+    <div class="inner">
+
+      <div class="timeline-intro">
+        <span class="label" style="display: inline-block;">Our History</span>
+        <h2>A story built on <em>patience</em></h2>
+        <p>We didn't grow overnight. Every chapter of Country Dairy's history reflects the same principle: do it right, even when it takes longer. Click any milestone to explore the moment.</p>
+      </div>
+
+      <div class="timeline" role="radiogroup" aria-label="Country Dairy history milestones">
+
+        <!-- ── 1940s: The Beginning ── -->
+        <div class="tl-entry">
+          <div class="tl-card tl-left">
+            <div class="tl-photo">
+              <div class="img-ph">Farm Founding — 1940s</div>
+            </div>
+            <div class="tl-card-body">
+              <span class="tl-card-label">The Beginning</span>
+              <h3>A family settles in <em>New Era</em></h3>
+              <p>The founding generation puts down roots in New Era, Michigan — drawn to its fertile land and quiet pastures. A small herd of dairy cattle and a belief in honest work are all it takes to start.</p>
+            </div>
+          </div>
+          <div class="tl-marker">
+            <input class="tl-radio" type="radio" name="timeline" id="tl1" />
+            <label class="tl-node" for="tl1" aria-label="1940s"></label>
+            <span class="tl-year">1940s</span>
+          </div>
+          <div class="tl-empty"></div>
+        </div>
+
+        <!-- ── 1950s: Country Dairy Founded ── -->
+        <div class="tl-entry">
+          <div class="tl-empty"></div>
+          <div class="tl-marker">
+            <input class="tl-radio" type="radio" name="timeline" id="tl2" />
+            <label class="tl-node" for="tl2" aria-label="1950s"></label>
+            <span class="tl-year">1950s</span>
+          </div>
+          <div class="tl-card tl-right">
+            <div class="tl-photo">
+              <div class="img-ph">First Milk Deliveries — 1950s</div>
+            </div>
+            <div class="tl-card-body">
+              <span class="tl-card-label">Country Dairy Founded</span>
+              <h3>First bottles of milk leave <em>the farm</em></h3>
+              <p>Country Dairy is officially established. Early morning deliveries to neighboring homes and local businesses set the tone for everything that follows — fresh, honest, farm-direct.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── 1960s: Second Generation ── -->
+        <div class="tl-entry">
+          <div class="tl-card tl-left">
+            <div class="tl-photo">
+              <div class="img-ph">Second Generation — 1960s</div>
+            </div>
+            <div class="tl-card-body">
+              <span class="tl-card-label">Second Generation</span>
+              <h3>The herd grows, <em>so does the family</em></h3>
+              <p>The second generation joins the operation. New pastures are broken, the herd expands, and the no-additive commitment is cemented — a standard that has never wavered since.</p>
+            </div>
+          </div>
+          <div class="tl-marker">
+            <input class="tl-radio" type="radio" name="timeline" id="tl3" />
+            <label class="tl-node" for="tl3" aria-label="1960s"></label>
+            <span class="tl-year">1960s</span>
+          </div>
+          <div class="tl-empty"></div>
+        </div>
+
+        <!-- ── 1980s: Farm Store Opens ── -->
+        <div class="tl-entry">
+          <div class="tl-empty"></div>
+          <div class="tl-marker">
+            <input class="tl-radio" type="radio" name="timeline" id="tl4" />
+            <label class="tl-node" for="tl4" aria-label="1980s"></label>
+            <span class="tl-year">1980s</span>
+          </div>
+          <div class="tl-card tl-right">
+            <div class="tl-photo">
+              <div class="img-ph">Farm Store Opening — 1980s</div>
+            </div>
+            <div class="tl-card-body">
+              <span class="tl-card-label">Farm Store Opens</span>
+              <h3>Neighbors become <em>regulars</em></h3>
+              <p>The Country Dairy Farm Store opens its doors. For the first time, customers can come to the source — browse the cooler, meet the herd, and bring home something real.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── 1990s: Ice Cream ── -->
+        <div class="tl-entry">
+          <div class="tl-card tl-left">
+            <div class="tl-photo">
+              <div class="img-ph">Ice Cream Launch — 1990s</div>
+            </div>
+            <div class="tl-card-body">
+              <span class="tl-card-label">New Products</span>
+              <h3>Ice cream joins <em>the lineup</em></h3>
+              <p>Small-batch ice cream production begins, made with Michigan cream from our own herd. Seasonal flavors and classic standbys fast become the thing neighbors drive out for.</p>
+            </div>
+          </div>
+          <div class="tl-marker">
+            <input class="tl-radio" type="radio" name="timeline" id="tl5" />
+            <label class="tl-node" for="tl5" aria-label="1990s"></label>
+            <span class="tl-year">1990s</span>
+          </div>
+          <div class="tl-empty"></div>
+        </div>
+
+        <!-- ── 2000s: Fourth Generation + New Lines ── -->
+        <div class="tl-entry">
+          <div class="tl-empty"></div>
+          <div class="tl-marker">
+            <input class="tl-radio" type="radio" name="timeline" id="tl6" />
+            <label class="tl-node" for="tl6" aria-label="2000s"></label>
+            <span class="tl-year">2000s</span>
+          </div>
+          <div class="tl-card tl-right">
+            <div class="tl-photo">
+              <div class="img-ph">Fourth Generation — 2000s</div>
+            </div>
+            <div class="tl-card-body">
+              <span class="tl-card-label">Expanding the Line</span>
+              <h3>Butter, cream, and a <em>fourth generation</em></h3>
+              <p>Heavy whipping cream and cultured butter launch to strong demand. The fourth generation steps into the operation, bringing fresh energy while holding firm to the original principles.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── 2010s: Retail Reach ── -->
+        <div class="tl-entry">
+          <div class="tl-card tl-left">
+            <div class="tl-photo">
+              <div class="img-ph">Retail Expansion — 2010s</div>
+            </div>
+            <div class="tl-card-body">
+              <span class="tl-card-label">Growing Reach</span>
+              <h3>Products reach grocers <em>across Michigan</em></h3>
+              <p>Country Dairy products begin appearing at local grocers and farmers' markets across West Michigan. The farm-store feeling travels further from home — without losing any of what makes it special.</p>
+            </div>
+          </div>
+          <div class="tl-marker">
+            <input class="tl-radio" type="radio" name="timeline" id="tl7" />
+            <label class="tl-node" for="tl7" aria-label="2010s"></label>
+            <span class="tl-year">2010s</span>
+          </div>
+          <div class="tl-empty"></div>
+        </div>
+
+        <!-- ── Today: Fifth Generation ── -->
+        <div class="tl-entry">
+          <div class="tl-empty"></div>
+          <div class="tl-marker">
+            <input class="tl-radio" type="radio" name="timeline" id="tl8" checked />
+            <label class="tl-node" for="tl8" aria-label="Today"></label>
+            <span class="tl-year">Today</span>
+          </div>
+          <div class="tl-card tl-right">
+            <div class="tl-photo">
+              <div class="img-ph">Fifth Generation — Today</div>
+            </div>
+            <div class="tl-card-body">
+              <span class="tl-card-label">Five Generations Strong</span>
+              <h3>Still farming. Still <em>honest</em>.</h3>
+              <p>The fifth generation joins Country Dairy. The herd is healthy, the land is tended, and the standard hasn't moved. Same New Era address, same belief: honest food, made the right way, for the people who live near and far.</p>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /timeline -->
+    </div>
+  </section>
+
+  <!-- Values strip -->
+  <hr class="rule-green" />
+  <section class="values section-pad" aria-label="Company values">
+    <div class="inner">
+      <div class="values-grid">
+        <div class="value-item">
+          <div class="value-num">75+</div>
+          <div class="value-title">Years farming</div>
+          <div class="value-body">A family business built on patience, land stewardship, and doing things right.</div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">0</div>
+          <div class="value-title">Additives. Ever.</div>
+          <div class="value-body">No stabilizers, no preservatives. What leaves the farm is what nature made.</div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">100%</div>
+          <div class="value-title">Michigan raised</div>
+          <div class="value-body">Raised on Michigan land, with herd welfare at the center of every decision.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Find Us / Store locator -->
+  <div class="checker-stripe" aria-hidden="true"></div>
+  <section class="locator section-pad" aria-label="Where to buy">
+    <div class="inner locator-inner">
+      <div class="locator-text">
+        <span class="label" style="color: rgba(255,255,255,0.5); border-left-color: var(--green);">Where to Buy</span>
+        <h2 style="color: var(--white);">Find us <em>near you</em></h2>
+        <a href="#" class="btn-light" style="margin-top: 1.5rem;">Store locator</a>
+      </div>
+      <div class="locator-images">
+        <div class="locator-img-item">
+          <div class="locator-img">
+            <!-- <img src="assets/images/farm-store.jpg" alt="Country Dairy Farm Store"> -->
+            <div class="img-ph" style="background: #1a2a1c; color: rgba(255,255,255,0.3);">Farm Store</div>
+          </div>
+          <span class="locator-img-label">Farm Store</span>
+        </div>
+        <div class="locator-img-item">
+          <div class="locator-img">
+            <!-- <img src="assets/images/grocer.jpg" alt="Local grocery"> -->
+            <div class="img-ph" style="background: #1a2a1c; color: rgba(255,255,255,0.3);">Local Grocers</div>
+          </div>
+          <span class="locator-img-label">Local Grocers</span>
+        </div>
+        <div class="locator-img-item">
+          <div class="locator-img">
+            <!-- <img src="assets/images/market.jpg" alt="Farmers market"> -->
+            <div class="img-ph" style="background: #1a2a1c; color: rgba(255,255,255,0.3);">Farmers' Market</div>
+          </div>
+          <span class="locator-img-label">Farmers' Market</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="inner footer-section-pad">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="logo.png" alt="Country Dairy" />
+          </div>
+          <p>Family farmed in New Era, Michigan.<br>Honest dairy since the mid-twentieth century.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="products/milk.html">Whole Milk</a></li>
+            <li><a href="products/heavy-whipping-cream.html">Heavy Cream</a></li>
+            <li><a href="products/butter.html">Cultured Butter</a></li>
+            <li><a href="products/sour-cream.html">Sour Cream</a></li>
+            <li><a href="products/ice-cream.html">Ice Cream</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="index.html#values">Visit the Farm</a></li>
+            <li><a href="https://secure6.saashr.com/ta/6192177.careers?CareersSearch=&lang=en-US" target="_blank" rel="noopener">Careers</a></li>
+            <li><a href="press.html">Press</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">Store Locator</a></li>
+            <li><a href="#">Wholesale</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Country Dairy, Inc. All rights reserved.</span>
+        <span style="display:flex; gap:1.5rem; align-items:center; flex-wrap:wrap;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Accessibility</a>
+          <span>New Era, Michigan</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    /* Scroll-in animation for timeline entries */
+    const entries = document.querySelectorAll('.tl-entry');
+    const observer = new IntersectionObserver(
+      (records) => {
+        records.forEach(r => {
+          if (r.isIntersecting) {
+            r.target.classList.add('visible');
+            observer.unobserve(r.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    entries.forEach(e => observer.observe(e));
+  </script>
+</body>
+</html>
