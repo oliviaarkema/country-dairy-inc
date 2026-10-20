@@ -1204,9 +1204,11 @@ nav .nav-links .sub-menu a:focus-visible { background: var(--sky-hero); color: v
 .nav-drawer .drawer-sub { list-style: none; padding: 0 0 0.75rem 1rem; }
 .nav-drawer .drawer-sub li { border-bottom: 0; }
 .nav-drawer .drawer-sub a { padding: 0.5rem 0; font-size: 1rem; font-weight: 700; opacity: 0.85; }
-/* two wide tubs side by side (sour cream page) */
+/* two wide tubs, overlapping and tilted opposite ways (sour cream page) */
 .sky-header-products.tubs { align-items: center; }
-.sky-header-products.tubs img { width: 48%; height: auto; }
+.sky-header-products.tubs img { flex: none; width: 56%; height: auto; }
+.sky-header-products.tubs img:first-child { transform: rotate(-5deg) translateY(-6%); position: relative; z-index: 1; }
+.sky-header-products.tubs img:last-child  { transform: rotate(4deg) translateY(8%); margin-left: -14%; position: relative; z-index: 2; }
 
 /* ── Footer certification logos ── */
 .footer-certs { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin: 0 0 2rem; }
