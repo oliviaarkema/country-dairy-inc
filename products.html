@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Products — Country Dairy</title>
   <meta name="description" content="Honest, small-batch dairy products from Country Dairy in New Era, Michigan." />
-  <link rel="stylesheet" href="css/styles.css?v=20261023" />
+  <link rel="stylesheet" href="css/styles.css?v=20261025" />
   <style>
     /* ── Products page specific ── */
     .page-hero {
@@ -71,6 +71,10 @@
       transition: transform 0.3s cubic-bezier(.3,1.6,.6,1);
     }
     .cat-card:hover .cat-img img { transform: scale(1.06) rotate(-3deg); }
+    /* two tubs, overlapping */
+    .cat-img.pair img { inset: auto; width: 62%; height: auto; }
+    .cat-img.pair img:first-child { left: 5%; top: 18%; }
+    .cat-img.pair img:last-child { right: 5%; top: 42%; }
     .cat-img .img-ph { border-radius: 0; background: var(--white); }
     .cat-name {
       font-family: var(--serif);
@@ -220,11 +224,11 @@
         </a>
 
         <a class="cat-card" href="products/sour-cream.html">
-          <div class="cat-img">
-            <!-- <img src="assets/images/sour-cream.jpg" alt="Country Dairy Sour Cream"> -->
-            <div class="img-ph">Sour Cream &amp; Chip Dip</div>
+          <div class="cat-img pair">
+            <img src="assets/images/products/sour-cream.png" alt="Country Dairy sour cream, 16 oz" />
+            <img src="assets/images/products/french-onion-dip.png" alt="Country Dairy French onion dip, 16 oz" />
           </div>
-          <span class="cat-name">Sour Cream &amp; Chip Dip</span>
+          <span class="cat-name">Sour Cream &amp; French Onion Dip</span>
           <span class="cat-desc">Slow-cultured &middot; Creamy &middot; Versatile</span>
           <span class="cat-arrow">
             View product
@@ -346,7 +350,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261023"></script>
+  <script src="js/main.js?v=20261025"></script>
   <script>
     // Products page — nav starts scrolled since there's no hero
     document.querySelector('nav').classList.add('scrolled');

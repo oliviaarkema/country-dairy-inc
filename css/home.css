@@ -63,6 +63,15 @@
 .hero-copy { padding-bottom: calc(var(--land-h) * 0.36); }    /* text runs down over the fence and onto the grass */
 @media (min-width: 961px) {
   .hero-copy p { color: var(--white); font-weight: 600; max-width: 34ch; }   /* sits on the field */
+  /* Bottles centered on the paragraph: the copy column ends at its padding-bottom, and the
+     paragraph's middle sits --p-mid above that (buttons + gap + half the paragraph).
+     The bottle group's middle is 44% of the container up from its bottom (gallon is 88% tall). */
+  .hero-grid > .hero-products {
+    --ph: clamp(300px, 32vw, 460px);
+    --p-mid: 140px;
+    height: var(--ph);
+    margin-bottom: calc(var(--land-h) * 0.36 + var(--p-mid) - var(--ph) * 0.44);
+  }
 }
 .hero-copy .pill-green { box-shadow: 0 0 0 3px var(--white); }
 
