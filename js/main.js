@@ -63,3 +63,8 @@ if (navToggle && navDrawer) {
     }
   });
 }
+
+// Footer copyright year, kept current without hardcoding it
+document.querySelectorAll('.js-year').forEach(el => {
+  el.textContent = new Date().getFullYear();
+});

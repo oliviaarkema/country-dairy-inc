@@ -1219,3 +1219,17 @@ footer .footer-certs img {
   padding: 8px 12px;
 }
 @media (max-width: 640px) { footer .footer-certs img { height: 52px; } }
+
+/* ── Privacy and accessibility pages: simple reading layout ── */
+.legal-body { max-width: 760px; }
+.legal h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  margin: 2.25rem 0 0.6rem;
+}
+.legal h2:first-child { margin-top: 0; }
+.legal p, .legal li { font-size: 1.1rem; line-height: 1.65; color: #3d3a37; }
+.legal ul { padding-left: 1.25rem; margin-top: 0.5rem; }
+.legal li { margin-bottom: 0.4rem; }
+.legal a { color: var(--green-dark); font-weight: 700; text-decoration: underline; }
+.legal-contact { list-style: none; padding-left: 0; }

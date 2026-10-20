@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Milk — Country Dairy</title>
-  <link rel="stylesheet" href="../css/styles.css?v=20261029" />
+  <link rel="stylesheet" href="../css/styles.css?v=20261030" />
   <style>
 
     .product-hero {
@@ -114,6 +114,32 @@
     @media (max-width: 500px) {
       .variants-grid { grid-template-columns: 1fr; }
     }
+    /* ── Flavored milk ── */
+    .flavored-section { background: var(--cream); padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+    .flavor-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    .flavor-feature {
+      display: flex; align-items: center; gap: 1.75rem;
+      background: var(--white); border-radius: 24px; padding: 1.5rem 2rem;
+    }
+    .flavor-photo {
+      position: relative; flex-shrink: 0;
+      width: 150px; aspect-ratio: 1; border-radius: 50%;
+      background: var(--sky-hero);
+    }
+    .flavor-photo img { position: absolute; inset: 8% 30%; width: 40%; height: 84%; object-fit: contain; }
+    .flavor-feature h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); margin-bottom: 0.35rem; }
+    .flavor-feature .variant-sizes { display: block; font-size: 1rem; color: #4a4744; }
+    @media (max-width: 760px) {
+      .flavor-pair { grid-template-columns: 1fr; }
+      .flavor-photo { width: 110px; }
+    }
+    /* ── Variety photos ── */
+    .variant-photo {
+      position: relative; display: block;
+      width: 120px; aspect-ratio: 1; border-radius: 50%;
+      background: var(--sky-hero); margin-bottom: 0.9rem;
+    }
+    .variant-photo img { position: absolute; inset: 10% 22%; width: 56%; height: 80%; object-fit: contain; }
   </style>
 </head>
 <body class="product-page">
@@ -204,28 +230,58 @@
         <div class="variants-grid">
 
           <div class="variant-row">
+            <span class="variant-photo"><img src="../assets/images/products/fat-free-gallon.png" alt="Country Dairy Fat free milk gallon" /></span>
             <span class="variant-type">Fat Free</span>
             <span class="variant-sizes">Half Pint &middot; Pint &middot; Quart &middot; Half Gallon &middot; Gallon</span>
             <span class="variant-note">0% milkfat</span>
           </div>
 
           <div class="variant-row">
+            <span class="variant-photo"><img src="../assets/images/products/milk-1.png" alt="Country Dairy 1% low fat milk gallon" /></span>
             <span class="variant-type">1% Low Fat</span>
             <span class="variant-sizes">Gallon</span>
             <span class="variant-note">1% milkfat</span>
           </div>
 
           <div class="variant-row">
+            <span class="variant-photo"><img src="../assets/images/products/milk-2.png" alt="Country Dairy 2% reduced fat milk gallon" /></span>
             <span class="variant-type">2% Reduced Fat</span>
             <span class="variant-sizes">Half Pint &middot; Pint &middot; Quart &middot; Half Gallon &middot; Gallon</span>
             <span class="variant-note">2% milkfat</span>
           </div>
 
           <div class="variant-row">
+            <span class="variant-photo"><img src="../assets/images/products/whole-milk-gallon.png" alt="Country Dairy Vitamin D whole milk gallon" /></span>
             <span class="variant-type">Vitamin D Whole</span>
             <span class="variant-sizes">Half Pint &middot; Pint &middot; Quart &middot; Half Gallon &middot; Gallon</span>
             <span class="variant-note">3.25% milkfat</span>
           </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Flavored milk -->
+    <section class="flavored-section" aria-label="Flavored milk">
+      <div class="inner">
+        <span class="variants-label">Flavored milk</span>
+        <div class="flavor-pair">
+
+          <article class="flavor-feature">
+            <span class="flavor-photo"><img src="../assets/images/products/chocolate-pint.png" alt="Country Dairy Dutch Chocolate Milk, 1 pint" /></span>
+            <div>
+              <h3>Dutch Chocolate Milk</h3>
+              <span class="variant-sizes">1 Pint (473 mL)</span>
+            </div>
+          </article>
+
+          <article class="flavor-feature">
+            <span class="flavor-photo"><img src="../assets/images/products/strawberry-pint.png" alt="Country Dairy Strawberry Milk, 1 pint" /></span>
+            <div>
+              <h3>Strawberry Milk</h3>
+              <span class="variant-sizes">1 Pint (473 mL)</span>
+            </div>
+          </article>
 
         </div>
       </div>
@@ -305,12 +361,12 @@
       </div>
 
       <div class="footer-legal">
-        <span>&copy; 2026 Country Dairy, Inc. &middot; New Era, Michigan</span>
-        <span><a href="#">Privacy Policy</a> &middot; <a href="#">Accessibility</a></span>
+        <span>&copy; <span class="js-year"></span> Country Dairy, Inc. &middot; New Era, Michigan</span>
+        <span><a href="../privacy.html">Privacy Policy</a> &middot; <a href="../accessibility.html">Accessibility</a></span>
       </div>
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261029"></script>
+  <script src="../js/main.js?v=20261030"></script>
 </body>
 </html>
