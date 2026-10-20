@@ -53,12 +53,12 @@
 .hero-sky::before {                       /* clouds */
   top: var(--nav-h);
   height: 23.5vw;
-  background: url('../assets/images/hero/clouds.webp') 50% 0 / 100% auto no-repeat;
+  background: url('../assets/images/hero/clouds.webp?v=20261023') 50% 0 / 100% auto no-repeat;
 }
 .hero-sky::after {                        /* tree line, fence, field, cows */
   bottom: 0;
   height: var(--land-h);
-  background: url('../assets/images/hero/land.webp') 50% 0 / 100% auto no-repeat;
+  background: url('../assets/images/hero/land.webp?v=20261023') 50% 0 / 100% auto no-repeat;
 }
 .hero-copy { padding-bottom: calc(var(--land-h) * 0.36); }    /* text runs down over the fence and onto the grass */
 @media (min-width: 961px) {
