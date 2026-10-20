@@ -1207,3 +1207,15 @@ nav .nav-links .sub-menu a:focus-visible { background: var(--sky-hero); color: v
 /* two wide tubs side by side (sour cream page) */
 .sky-header-products.tubs { align-items: center; }
 .sky-header-products.tubs img { width: 48%; height: auto; }
+
+/* ── Footer certification logos ── */
+.footer-certs { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin: 0 0 2rem; }
+footer .footer-certs img {
+  height: 64px;
+  width: auto;
+  object-fit: contain;
+  background: var(--white);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+@media (max-width: 640px) { footer .footer-certs img { height: 52px; } }

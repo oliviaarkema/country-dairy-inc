@@ -108,6 +108,7 @@
   fill: var(--green-dark);
   font-size: 14px;
   font-weight: 800;
+  letter-spacing: 1.6px;                  /* spreads the certification text around the full ring */
 }
 .badge-disc {
   position: absolute;
