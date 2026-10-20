@@ -1,5 +1,23 @@
 /* Country Dairy — Main JS */
 
+// Fade sections up as they scroll into view
+const revealEls = document.querySelectorAll('.reveal');
+if (revealEls.length && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 6) * 60}ms`;
+    io.observe(el);
+  });
+}
+
 // Transparent → cream nav on scroll
 // On pages with no hero, nav stays scrolled permanently
 const navEl = document.querySelector('nav');
