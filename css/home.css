@@ -60,9 +60,9 @@
   height: var(--land-h);
   background: url('../assets/images/hero/land.webp') 50% 0 / 100% auto no-repeat;
 }
-.hero-copy { padding-bottom: calc(var(--land-h) * 0.5); }    /* text runs down over the fence and onto the grass */
+.hero-copy { padding-bottom: calc(var(--land-h) * 0.36); }    /* text runs down over the fence and onto the grass */
 @media (min-width: 961px) {
-  .hero-copy p { color: var(--white); font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,0.25); }   /* sits on the field */
+  .hero-copy p { color: var(--white); font-weight: 600; max-width: 34ch; }   /* sits on the field */
 }
 .hero-copy .pill-green { box-shadow: 0 0 0 3px var(--white); }
 
