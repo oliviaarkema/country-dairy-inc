@@ -128,7 +128,7 @@
 .circle-grid {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);   /* 8 products: two even rows */
   gap: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem);
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
 }
@@ -183,6 +183,7 @@
   .hero-sky { --land-h: 43.3vw; }          /* full scene height on narrow screens; the wave covers spare grass */
   .hero-products { height: 340px; }
   .story-split { grid-template-columns: 1fr; }
+  .circle-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
   .hero-products { height: 280px; }

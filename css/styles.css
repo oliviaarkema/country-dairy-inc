@@ -948,7 +948,7 @@ nav.scrolled .nav-links a:hover { color: var(--white); border-bottom-color: var(
   gap: clamp(0.25rem, 1vw, 0.75rem);
   height: clamp(220px, 26vw, 360px);
 }
-.sky-header-products img { width: auto; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 10px rgba(0,0,0,0.25)); }
+.sky-header-products img { flex: 1 1 0; min-width: 0; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 12px 10px rgba(0,0,0,0.25)); }   /* share the column, never squeeze the text */
 .sky-header-products img.wide { width: 100%; max-width: 420px; height: auto; }
 .sky-card {
   background: var(--white);
