@@ -1017,7 +1017,9 @@ nav.scrolled .nav-links a:hover { color: var(--white); border-bottom-color: var(
 .find-band::after {
   bottom: 0;
   height: var(--grass-h);
-  background: url('../assets/images/hero/grass-strip.webp?v=20261023') 50% 100% / max(100%, 884px) auto no-repeat;
+  background:
+    linear-gradient(to bottom, transparent 45%, var(--green-dark) 100%),   /* fades into the footer green */
+    url('../assets/images/hero/grass-strip.webp?v=20261023') 50% 100% / max(100%, 884px) auto no-repeat;
 }
 .find-band .inner { position: relative; z-index: 1; }
 .find-grid {
