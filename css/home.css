@@ -98,7 +98,7 @@
 /* Non-GMO badge: full logo on a white disc, text ring turning around it */
 .badge-ring {
   position: absolute;
-  top: 0;
+  top: calc(-1 * clamp(50px, 7vw, 110px));   /* raised well above the bottles */
   right: -10%;                            /* above the strawberry pint */
   width: clamp(130px, 13vw, 168px);
   aspect-ratio: 1;
