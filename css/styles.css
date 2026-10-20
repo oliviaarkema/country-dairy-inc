@@ -393,10 +393,7 @@ h2 em { font-style: italic; font-weight: 300; }
 
 /* ── Story ── */
 .story {
-  background:
-    linear-gradient(rgba(247,244,238,0.90), rgba(247,244,238,0.90)),
-    url('../assets/images/fence2.jpg') center / 400%;
-  background-attachment: local, fixed;
+  background: var(--cream);
   margin-bottom: -1px;
 }
 .story-grid {
@@ -442,10 +439,7 @@ h2 em { font-style: italic; font-weight: 300; }
 /* ── Products ── */
 .products {
   position: relative;
-  background:
-    linear-gradient(rgba(247,244,238,0.90), rgba(247,244,238,0.90)),
-    url('../assets/images/fence2.jpg') center / 400%;
-  background-attachment: local, fixed;
+  background: var(--cream);
 }
 .products-header {
   display: flex;
@@ -597,10 +591,7 @@ h2 em { font-style: italic; font-weight: 300; }
 
 /* ── Quote ── */
 .quote-section {
-  background:
-    linear-gradient(rgba(237,232,221,0.90), rgba(237,232,221,0.90)),
-    url('../assets/images/fence2.jpg') center / 400%;
-  background-attachment: local, fixed;
+  background: var(--cream);
   text-align: center;
 }
 .quote-section .inner { position: relative; }
@@ -765,3 +756,406 @@ footer { background: #111110; color: rgba(255,255,255,0.45); border-top: 1px sol
   outline: 2px solid var(--green-dark);
   outline-offset: 3px;
 }
+
+/* ============================================================
+   Design system (2026 redesign)
+   Flat, solid-color components shared by every page. Overrides the
+   older rules above; homepage-only pieces live in home.css.
+   ============================================================ */
+
+:root {
+  --sky-hero: #bcdcf0;
+  --ink:      #1c1b1a;
+  --nav-h:    88px;
+}
+body { background: var(--cream); font-size: 1.0625rem; }
+body::after { display: none; }              /* no grain: keep it flat */
+
+/* ── Icons ── */
+.icon { width: 1.15em; height: 1.15em; fill: currentColor; flex-shrink: 0; }
+
+/* ── Pill buttons (older .btn classes share the look) ── */
+.pill,
+.btn, .btn-outline, .btn-light, .all-link, .view-all-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background 0.2s, color 0.2s, border-color 0.2s;
+}
+.pill:hover, .btn:hover, .btn-outline:hover, .btn-light:hover, .all-link:hover, .view-all-link:hover { transform: translateY(-3px); }
+.pill:active { transform: translateY(0); }
+.pill-lg { min-height: 60px; padding: 0.9rem 2rem; font-size: 1.05rem; }
+.pill-green, .btn { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
+.pill-green:hover, .btn:hover, .btn:focus-visible { background: var(--green); border-color: var(--green); color: var(--white); }
+.pill-white, .btn-outline, .all-link, .view-all-link { background: var(--white); color: var(--green-dark); border-color: var(--green-dark); }
+.pill-white:hover, .btn-outline:hover, .btn-outline:focus-visible, .all-link:hover, .view-all-link:hover { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
+.btn-light { background: transparent; color: var(--white); border-color: var(--white); }
+.btn-light:hover { background: var(--white); color: var(--green-dark); }
+.btn svg, .btn-outline svg, .all-link svg, .view-all-link svg { width: 1em; height: 1em; }
+
+/* ── Kicker (older .label shares the look) ── */
+.kicker, .label {
+  display: inline-block;
+  background: var(--white);
+  color: var(--green-dark);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Headings: bold and plain; <em> is green, not light italic ── */
+h1, h2 { color: var(--ink); }
+h1 em, h2 em, h3 em { font-style: normal; font-weight: 700; color: var(--green-dark); opacity: 1; }
+.body-text { font-size: 1.05rem; color: #3d3a37; }
+.img-ph { border-radius: 20px; }
+
+/* ── Nav: solid green bar ── */
+nav,
+nav.scrolled {
+  background: var(--green-dark);
+  border-bottom: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+nav .nav-logo img { height: 72px; width: auto; transition: transform 0.3s; }
+nav .nav-logo:hover img { transform: rotate(-4deg) scale(1.04); }
+.nav-links { margin-left: auto; gap: 2.25rem; }
+.nav-links a,
+nav.scrolled .nav-links a {
+  color: var(--white);
+  opacity: 1;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  border-bottom: 3px solid transparent;
+  padding-bottom: 4px;
+}
+.nav-links a:hover,
+nav.scrolled .nav-links a:hover { color: var(--white); border-bottom-color: var(--green); }
+.nav-cta { border-color: var(--white); }
+.nav-cta:hover { background: var(--green); border-color: var(--green); color: var(--white); }
+.nav-toggle span { background: var(--white); }
+.nav-drawer { background: var(--green-dark); border-top: 1px solid rgba(255,255,255,0.15); }
+.nav-drawer li { border-bottom: 1px solid rgba(255,255,255,0.15); }
+.nav-drawer a { color: var(--white); font-size: 1.1rem; font-weight: 800; letter-spacing: 0.06em; }
+
+/* ── Sections ── */
+.section { padding: clamp(4rem, 8vw, 6.5rem) 0; scroll-margin-top: var(--nav-h); }
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+  text-align: center;
+}
+.section-title.left { text-align: left; }
+.section-sub {
+  text-align: center;
+  font-size: 1.15rem;
+  margin-top: 0.75rem;
+  color: #4a4744;
+}
+.center { text-align: center; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+
+/* ── Farm-scene edges, from assets/source/country-dairy-farm-scene.ai ── */
+/* Rolling field edge (same curve as the grass strip), filled with the next section's color */
+.field-wave {
+  position: absolute;
+  left: 0; bottom: -4px;                 /* runs past the clip edge so no seam shows on fractional pixels */
+  width: 100%;
+  height: calc(var(--wave-h, clamp(28px, 5vw, 72px)) + 4px);
+  z-index: 1;
+  fill: var(--cream);
+}
+
+/* ── Page header: sky, engraved clouds, grass, field wave ── */
+.sky-header {
+  --wave-h: clamp(24px, 4vw, 56px);
+  --grass-h: max(12vw, 120px);
+  position: relative;
+  overflow: hidden;
+  background: var(--sky-hero);
+  padding: calc(var(--nav-h) + clamp(2.5rem, 6vw, 5rem)) 0 calc(var(--grass-h) + 1rem);
+  text-align: center;
+}
+.sky-header::before,
+.sky-header::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  pointer-events: none;
+}
+.sky-header::before {                     /* clouds */
+  top: var(--nav-h);
+  height: 23.5vw;
+  background: url('../assets/images/hero/clouds.webp') 50% 0 / 100% auto no-repeat;
+}
+.sky-header::after {                      /* rolling grass, cropped to its top */
+  bottom: 0;
+  height: var(--grass-h);
+  background: url('../assets/images/hero/grass-strip.webp') 50% 0 / max(100%, 884px) auto no-repeat;
+}
+.sky-header .inner { position: relative; z-index: 2; }
+.sky-header h1 {
+  font-size: clamp(2.6rem, 5.4vw, 4.5rem);
+  line-height: 1.02;
+  max-width: 18ch;
+  margin: 0 auto;
+  color: var(--ink);
+}
+.sky-header p {
+  font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+  line-height: 1.55;
+  max-width: 46ch;
+  margin: 1.1rem auto 0;
+  color: var(--ink);
+}
+.sky-header .back-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.9rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--green-dark); margin-bottom: 1.25rem;
+}
+.sky-header .back-link svg { width: 1rem; height: 1rem; }
+/* split variant: text left, product or card right */
+.sky-header.split { text-align: left; }
+.sky-header.split .inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+.sky-header.split h1, .sky-header.split p { margin-left: 0; }
+.sky-header-products {
+  display: flex; align-items: flex-end; justify-content: center;
+  gap: clamp(0.25rem, 1vw, 0.75rem);
+  height: clamp(220px, 26vw, 360px);
+}
+.sky-header-products img { width: auto; height: 100%; object-fit: contain; filter: drop-shadow(0 12px 10px rgba(0,0,0,0.25)); }
+.sky-header-products img.wide { width: 100%; max-width: 420px; height: auto; }
+.sky-card {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 1.75rem 2rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+  text-align: left;
+}
+.sky-card .kicker { align-self: flex-start; background: var(--sky-hero); margin-bottom: 0.5rem; }
+.sky-card strong { font-family: var(--serif); font-size: 1.35rem; color: var(--ink); }
+.sky-card a { color: var(--green-dark); font-weight: 700; }
+.sky-card a:hover { text-decoration: underline; }
+
+/* ── Values band ── */
+.values-band { background: var(--green); color: var(--white); }
+.icon-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  text-align: center;
+}
+.icon-grid li { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.icon-grid strong { font-family: var(--serif); font-size: 1.5rem; margin-top: 0.5rem; }
+.icon-grid span:last-child { font-size: 1rem; line-height: 1.5; max-width: 22ch; }
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px; height: 84px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--green-dark);
+}
+.icon-badge svg { width: 42px; height: 42px; fill: currentColor; }
+.icon-grid li:hover .icon-badge { animation: pop 0.5s ease; }
+@keyframes pop {
+  40% { transform: scale(1.15) rotate(-8deg); }
+  70% { transform: scale(0.95) rotate(4deg); }
+}
+
+/* ── Find us: clouds above, grass strip below ── */
+.find-band {
+  --grass-h: max(18.1vw, 160px);        /* grass-strip.webp is 2710×490 */
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(var(--white) 0 4px, var(--sky-hero) 4px);   /* no seam above the cloud edge */
+  padding-top: calc(clamp(4rem, 8vw, 6.5rem) + 2rem);
+  padding-bottom: calc(var(--grass-h) + 2rem);
+}
+.find-band.no-edge { background: var(--sky-hero); }
+.find-band::before,
+.find-band::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  pointer-events: none;
+}
+.find-band::before {                     /* soft white cloud edge, then the clouds */
+  top: 0;
+  height: 23.5vw;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='56' viewBox='0 0 240 56'%3E%3Cpath fill='%23fff' d='M0 0h240v22c-12 0-18 14-38 14-16 0-20-18-40-18s-24 26-48 26c-22 0-26-20-46-20S38 34 20 34C10 34 4 28 0 26z'/%3E%3C/svg%3E") 0 0 / 240px 56px repeat-x,
+    url('../assets/images/hero/clouds.webp') 50% 2rem / 100% auto no-repeat;
+}
+.find-band::after {
+  bottom: 0;
+  height: var(--grass-h);
+  background: url('../assets/images/hero/grass-strip.webp') 50% 100% / max(100%, 884px) auto no-repeat;
+}
+.find-band .inner { position: relative; z-index: 1; }
+.find-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+.find-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+  background: var(--white);
+  border-radius: 24px;
+  padding: 2.25rem 1.5rem;
+  border: 4px solid var(--white);
+  transition: transform 0.25s, border-color 0.2s;
+}
+.find-card .icon-badge { background: var(--green-dark); color: var(--white); margin-bottom: 0.75rem; }
+.find-card strong { font-family: var(--serif); font-size: 1.45rem; color: var(--ink); }
+.find-card:hover { transform: translateY(-6px); border-color: var(--green); }
+
+/* ── Footer ── */
+.footer-solid { background: var(--green-dark); color: var(--white); padding: 3.5rem 0 2rem; border: 0; }
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+footer .footer-logo-solid img { height: 96px; width: auto; object-fit: contain; }
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+.footer-links a {
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 3px solid transparent;
+  padding-bottom: 3px;
+}
+.footer-links a:hover { border-bottom-color: var(--green); }
+.footer-social { display: flex; justify-content: center; gap: 1rem; margin: 2.5rem 0 2rem; }
+.footer-social a {
+  display: flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--green-dark);
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.footer-social a:hover { transform: translateY(-3px); background: var(--green); color: var(--white); }
+.footer-social svg { width: 24px; height: 24px; fill: currentColor; }
+.footer-legal {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.8);
+}
+.footer-legal a:hover { color: var(--white); text-decoration: underline; }
+
+/* ── Scroll reveal ── */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ── Responsive ── */
+@media (max-width: 1080px) {
+  .nav-links { display: none; }
+  .nav-cta { margin-left: auto; }
+  .nav-toggle { display: flex; }
+}
+@media (max-width: 960px) {
+  .find-grid { grid-template-columns: repeat(2, 1fr); }
+  .sky-header.split { text-align: center; }
+  .sky-header.split .inner { grid-template-columns: 1fr; }
+  .sky-header.split h1, .sky-header.split p { margin-left: auto; }
+  .sky-card { text-align: center; align-items: center; }
+}
+@media (max-width: 640px) {
+  :root { --nav-h: 72px; }
+  nav .nav-logo img { height: 56px; }
+  .nav-cta { display: none; }
+  .icon-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .find-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .find-card { padding: 1.5rem 0.75rem; }
+  .find-card strong { font-size: 1.15rem; }
+  .footer-top { flex-direction: column; text-align: center; }
+  .footer-links { justify-content: center; }
+  .footer-legal { flex-direction: column; align-items: center; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .pill, .find-card { transition: none; }
+}
+
+/* Find Us after a cream section: cream cloud edge instead of white */
+.find-band.on-cream { background: linear-gradient(var(--cream) 0 4px, var(--sky-hero) 4px); }
+.find-band.on-cream::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='56' viewBox='0 0 240 56'%3E%3Cpath fill='%23F5F0E8' d='M0 0h240v22c-12 0-18 14-38 14-16 0-20-18-40-18s-24 26-48 26c-22 0-26-20-46-20S38 34 20 34C10 34 4 28 0 26z'/%3E%3C/svg%3E") 0 0 / 240px 56px repeat-x,
+    url('../assets/images/hero/clouds.webp') 50% 2rem / 100% auto no-repeat;
+}
+
+/* ── Product detail pages: inner sections in the new style.
+   Element-qualified so they win over each page's inline <style>. ── */
+section.variants-section { background: var(--cream); }
+span.variants-label, span.flavor-category-label {
+  display: inline-block;
+  background: var(--white);
+  color: var(--green-dark);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.4rem 1rem;
+  border: 0;
+  border-radius: 999px;
+}
+div.variants-grid { gap: 1.25rem; background: none; border: 0; }
+div.variant-row { border-radius: 20px; padding: 1.75rem; }
+span.variant-type { font-size: 1.4rem; color: var(--ink); }
+span.variant-sizes { font-size: 1rem; color: #4a4744; letter-spacing: 0; }
+span.variant-note { font-size: 0.9rem; font-weight: 800; }
+div.flavor-card { border-radius: 20px; border: 0; padding: 1.6rem 1.75rem; }
+span.flavor-name { font-size: 1.3rem; color: var(--ink); }
+p.flavor-desc { font-size: 1rem; color: #4a4744; }
+.sky-header .back-link { display: flex; width: fit-content; }
+.sky-header:not(.split) .back-link { margin-left: auto; margin-right: auto; }
