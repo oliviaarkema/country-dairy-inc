@@ -1159,3 +1159,48 @@ span.flavor-name { font-size: 1.3rem; color: var(--ink); }
 p.flavor-desc { font-size: 1rem; color: #4a4744; }
 .sky-header .back-link { display: flex; width: fit-content; }
 .sky-header:not(.split) .back-link { margin-left: auto; margin-right: auto; }
+
+/* ── Products submenu (desktop pop-out, nested list in the mobile drawer) ── */
+.nav-links .has-sub { position: relative; }
+.caret { display: inline-block; vertical-align: 0.05em; margin-left: 0.3rem; width: 0.7rem; height: 0.7rem; fill: none; stroke: currentColor; stroke-width: 2.2; transition: transform 0.2s; }
+.has-sub:hover .caret, .has-sub:focus-within .caret { transform: rotate(180deg); }
+.sub-menu {
+  position: absolute;
+  top: calc(100% + 18px);
+  left: 50%;
+  min-width: 230px;
+  list-style: none;
+  padding: 0.6rem;
+  background: var(--white);
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.16);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+.sub-menu::before {                        /* hover bridge across the gap */
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: -18px;
+  height: 18px;
+}
+.has-sub:hover .sub-menu,
+.has-sub:focus-within .sub-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+nav .nav-links .sub-menu a,
+nav.scrolled .nav-links .sub-menu a {
+  display: block;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 12px;
+  color: var(--green-dark);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+nav .nav-links .sub-menu a:hover,
+nav.scrolled .nav-links .sub-menu a:hover,
+nav .nav-links .sub-menu a:focus-visible { background: var(--sky-hero); color: var(--green-dark); }
+
+.nav-drawer .drawer-sub { list-style: none; padding: 0 0 0.75rem 1rem; }
+.nav-drawer .drawer-sub li { border-bottom: 0; }
+.nav-drawer .drawer-sub a { padding: 0.5rem 0; font-size: 1rem; font-weight: 700; opacity: 0.85; }

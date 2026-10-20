@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Products — Country Dairy</title>
   <meta name="description" content="Honest, small-batch dairy products from Country Dairy in New Era, Michigan." />
-  <link rel="stylesheet" href="css/styles.css?v=20261020" />
+  <link rel="stylesheet" href="css/styles.css?v=20261021" />
   <style>
     /* ── Products page specific ── */
     .page-hero {
@@ -131,8 +131,16 @@
       </a>
       <ul class="nav-links" role="list">
         <li><a href="our-story.html">Our Story</a></li>
-        <li><a href="products.html">Products</a></li>
-        <li><a href="index.html#visit">Visit the Farm</a></li>
+        <li class="has-sub">
+          <a href="products.html" aria-haspopup="true">Products <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></a>
+          <ul class="sub-menu" role="list">
+            <li><a href="products/milk.html">Milk</a></li>
+            <li><a href="products/ice-cream.html">Ice Cream</a></li>
+            <li><a href="products/sour-cream.html">Cultured Products</a></li>
+            <li><a href="products/butter.html">Butter</a></li>
+          </ul>
+        </li>
+        <li><a href="https://countrydairyfarmstore.com" target="_blank" rel="noopener">Visit the Farm</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <a href="#find" class="pill pill-white nav-cta">
@@ -146,8 +154,16 @@
     <div class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation">
       <ul>
         <li><a href="our-story.html">Our Story</a></li>
-        <li><a href="products.html">Products</a></li>
-        <li><a href="index.html#visit">Visit the Farm</a></li>
+        <li>
+          <a href="products.html">Products</a>
+          <ul class="drawer-sub">
+            <li><a href="products/milk.html">Milk</a></li>
+            <li><a href="products/ice-cream.html">Ice Cream</a></li>
+            <li><a href="products/sour-cream.html">Cultured Products</a></li>
+            <li><a href="products/butter.html">Butter</a></li>
+          </ul>
+        </li>
+        <li><a href="https://countrydairyfarmstore.com" target="_blank" rel="noopener">Visit the Farm</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="#find">Find a Store</a></li>
       </ul>
@@ -330,7 +346,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261020"></script>
+  <script src="js/main.js?v=20261021"></script>
   <script>
     // Products page — nav starts scrolled since there's no hero
     document.querySelector('nav').classList.add('scrolled');
