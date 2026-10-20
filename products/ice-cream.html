@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ice Cream — Country Dairy</title>
-  <link rel="stylesheet" href="../css/styles.css?v=20261101" />
+  <link rel="stylesheet" href="../css/styles.css?v=20261106" />
   <style>
     .product-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh; }
     .product-hero-img { background: var(--cream-mid); position: relative; overflow: hidden; }
@@ -39,6 +39,33 @@
     .farm-store-img { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: rgba(255,255,255,0.2); letter-spacing: 0.1em; text-transform: uppercase; }
     @media (max-width: 768px) { .product-hero { grid-template-columns: 1fr; min-height: auto; } .product-hero-img { aspect-ratio: 4/3; min-height: 280px; } .variants-grid { grid-template-columns: 1fr 1fr; } .farm-store-cta-inner { grid-template-columns: 1fr; } }
     @media (max-width: 500px) { .variants-grid { grid-template-columns: 1fr; } }
+    /* ── Simply line intro ── */
+    .simply-intro { background: var(--cream); padding-top: clamp(3rem, 6vw, 4.5rem); }
+    .simply-card {
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.75rem;
+      background: var(--white); border-radius: 24px; padding: 2rem 2.25rem;
+    }
+    .simply-card .icon-badge { background: var(--green-dark); color: var(--white); }
+    .simply-card h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .simply-card p { font-size: 1.1rem; line-height: 1.6; color: #3d3a37; margin-top: 0.4rem; max-width: 52ch; }
+    #simply-flavors { scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
+
+    /* ── Premium Soft Serve ── */
+    .soft-serve { background: var(--sky-hero); }
+    .soft-serve-inner { display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 3rem); max-width: 900px; }
+    .soft-serve-art {
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      width: clamp(130px, 16vw, 190px); aspect-ratio: 1; border-radius: 50%;
+      background: var(--white); color: var(--green-dark);
+    }
+    .soft-serve-art svg { width: 48%; height: 48%; fill: currentColor; }
+    .soft-serve h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    .soft-serve p { font-size: 1.15rem; line-height: 1.6; color: #3d3a37; margin-top: 0.6rem; max-width: 46ch; }
+
+    @media (max-width: 760px) {
+      .simply-card { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 1.75rem 1.25rem; }
+      .soft-serve-inner { flex-direction: column; text-align: center; }
+    }
   </style>
 </head>
 <body class="product-page">
@@ -110,7 +137,6 @@
       <header class="sky-header split">
     <div class="inner">
       <div><a href="../products.html" class="back-link"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>All products</a>
-        <span class="kicker">Country Dairy</span>
         <h1>Ice Cream, small-batch.</h1>
         <p>Made in small batches with real Michigan cream. Over 30 flavors — year-round classics, the Simply Pure line, and rotating seasonal specials — all available at our Farm Store in New Era.</p>
       </div>
@@ -120,6 +146,20 @@
       <path d="M0,100 L0,11.9 L20,12.5 L40,14.8 L60,18.4 L80,22.4 L100,26.2 L120,29.1 L140,30.7 L160,31.0 L180,29.9 L200,27.9 L220,25.6 L240,23.7 L260,22.8 L280,23.6 L300,26.6 L320,31.7 L340,39.0 L360,47.9 L380,57.8 L400,67.9 L420,77.4 L440,85.4 L460,91.2 L480,94.5 L500,95.2 L520,93.4 L540,89.6 L560,84.4 L580,78.6 L600,73.0 L620,68.2 L640,64.7 L660,62.8 L680,62.2 L700,62.8 L720,63.9 L740,65.0 L760,65.3 L780,64.2 L800,61.2 L820,56.3 L840,49.5 L860,41.2 L880,32.1 L900,22.9 L920,14.4 L940,7.5 L960,2.9 L980,0.8 L1000,1.5 L1020,4.8 L1040,10.2 L1060,17.0 L1080,24.5 L1100,31.8 L1120,38.3 L1140,43.3 L1160,46.7 L1180,48.5 L1200,48.9 L1220,48.4 L1240,47.7 L1260,47.4 L1280,48.2 L1300,50.6 L1320,54.7 L1340,60.5 L1360,67.6 L1380,75.4 L1400,83.3 L1420,90.4 L1440,95.8 L1440,100 Z"/>
     </svg>
   </header>
+
+    <!-- What is the Simply line? -->
+    <section class="simply-intro" aria-label="The Simply line">
+      <div class="inner">
+      <div class="simply-card">
+        <span class="icon-badge"><svg><use href="#i-cone"/></svg></span>
+        <div>
+          <h2>What is the Simply line?</h2>
+          <p>Simply is our line of premium ice cream in classic, easy-to-love flavors, like Grandpa&rsquo;s Vanilla, Dutch Chocolate, and Strawberry Patch.</p>
+        </div>
+        <a href="#simply-flavors" class="pill pill-green pill-lg">Learn More <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      </div>
+    </section>
 
     <section class="flavors-section section-pad">
       <div class="inner">
@@ -242,7 +282,7 @@
         </div>
 
         <!-- Simply Pure -->
-        <div class="flavor-category">
+        <div class="flavor-category" id="simply-flavors">
           <span class="flavor-category-label">Simply Pure Line</span>
           <div class="flavor-grid">
             <div class="flavor-card">
@@ -318,11 +358,21 @@
 
   <!-- Visit us at the Farm Store -->
   <hr class="rule-green" />
+  <!-- Premium Soft Serve -->
+  <section class="section soft-serve" aria-label="Premium Soft Serve">
+    <div class="inner soft-serve-inner">
+      <span class="soft-serve-art" aria-hidden="true"><svg><use href="#i-cone"/></svg></span>
+      <div>
+        <h2>Premium Soft Serve</h2>
+        <p>Smooth, creamy soft serve made with milk and cream from our own Holstein herd.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="farm-store-cta section-pad">
     <div class="inner">
       <div class="farm-store-cta-inner">
         <div>
-          <span class="label" style="color: rgba(255,255,255,0.5); border-left-color: var(--green);">New Era, Michigan</span>
           <h2>Visit us at the <em>Farm Store</em></h2>
           <p>The full ice cream menu — including exclusive flavors you won't find at retail — is only available at our Farm Store. Come out and try a scoop fresh from the farm.</p>
           <div class="farm-store-details">
@@ -351,7 +401,7 @@
   <!-- <div class="checker-stripe" aria-hidden="true"></div> -->
 
   <!-- Store locator -->
-  <section class="section find-band on-cream" id="find">
+  <section class="section find-band on-green" id="find">
     <div class="inner">
       <h2 class="section-title reveal">Find Us Near You</h2>
       <p class="section-sub reveal">Stop by the farm or pick us up at a store near you.</p>
@@ -403,6 +453,7 @@
           <li><a href="#find">Where to Buy</a></li>
           <li><a href="../contact.html">Contact</a></li>
           <li><a href="../press.html">Press</a></li>
+          <li><a href="#">Blog</a></li>   <!-- placeholder until a blog exists -->
           <li><a href="https://secure6.saashr.com/ta/6192177.careers?CareersSearch=&lang=en-US" target="_blank" rel="noopener">Careers</a></li>
         </ul>
       </div>
@@ -426,6 +477,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261101"></script>
+  <script src="../js/main.js?v=20261106"></script>
 </body>
 </html>

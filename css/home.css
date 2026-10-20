@@ -10,7 +10,7 @@
 .hero-sky {
   position: relative;
   background: var(--sky-hero);
-  padding-top: calc(var(--nav-h) + clamp(2rem, 4vw, 3.5rem));
+  padding-top: calc(var(--nav-h) + clamp(4.5rem, 10vw, 9rem));   /* more sky above the headline */
   overflow: hidden;
 }
 .hero-grid {
@@ -22,10 +22,16 @@
   gap: 2rem;
 }
 .home h1 {
-  font-size: clamp(2.75rem, 5.4vw, 4.75rem);
-  line-height: 1;
+  font-size: clamp(2.5rem, 4.6vw, 4.1rem);
+  line-height: 1.05;
   color: var(--ink);
-  max-width: 14ch;
+  max-width: 15ch;
+  /* white outline: a ring of shadows works in every browser, including Safari */
+  text-shadow:
+     3px  0   0 var(--white), -3px  0   0 var(--white),
+     0    3px 0 var(--white),  0   -3px 0 var(--white),
+     2px  2px 0 var(--white), -2px -2px 0 var(--white),
+     2px -2px 0 var(--white), -2px  2px 0 var(--white);
 }
 .hero-copy p {
   margin-top: 1.25rem;
@@ -41,7 +47,7 @@
    land.webp is 2710×1174; --land-h shows it down to just below the nearest cows. */
 .hero-sky {
   --wave-h: clamp(28px, 5vw, 72px);
-  --land-h: calc(30.4vw + var(--wave-h));   /* extra grass below the cows for the wave to roll over */
+  --land-h: calc(35vw + var(--wave-h));     /* more grass below the cows, so the hero runs further down */
 }
 .hero-sky::before,
 .hero-sky::after {
@@ -126,12 +132,16 @@
 /* ── Product circles ── */
 .products-circles { background: var(--cream); }
 .circle-grid {
+  --cols: 4;
+  --gap-x: clamp(1rem, 3vw, 2.5rem);
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);   /* 8 products: two even rows */
-  gap: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2.5rem);
+  display: flex;                            /* wraps 4 per row; a short last row stays centered */
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(2rem, 4vw, 3rem) var(--gap-x);
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
 }
+.circle-grid > li { width: calc((100% - (var(--cols) - 1) * var(--gap-x)) / var(--cols)); }
 .circle-card { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
 .circle {
   position: relative;
@@ -152,6 +162,8 @@
   transition: transform 0.3s cubic-bezier(.3,1.6,.6,1);
 }
 .circle img.wide { inset: 9%; width: 82%; height: 82%; }
+.circle img.tub { inset: 22% 17%; width: 66%; height: 56%; }
+.circle .butter-art { position: absolute; inset: 22% 14%; width: 72%; height: 56%; }
 .circle-label {
   font-size: 1.1rem;
   font-weight: 800;
@@ -183,13 +195,13 @@
   .hero-sky { --land-h: 43.3vw; }          /* full scene height on narrow screens; the wave covers spare grass */
   .hero-products { height: 340px; }
   .story-split { grid-template-columns: 1fr; }
-  .circle-grid { grid-template-columns: repeat(2, 1fr); }
+  .circle-grid { --cols: 2; }
 }
 @media (max-width: 640px) {
   .hero-products { height: 280px; }
   .badge-ring { width: 104px; top: 0; right: -4px; }
   .btn-row .pill { width: 100%; }
-  .circle-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; }
+  .circle-grid { --cols: 2; --gap-x: 1rem; row-gap: 2rem; }
   .circle-label { font-size: 0.95rem; text-align: center; }
 }
 
