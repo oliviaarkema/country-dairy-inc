@@ -6,82 +6,47 @@
 
 .home img { height: auto; object-fit: contain; }
 
-/* ── Hero ── */
+/* ── Hero: a photo from the farm (Princess, grazing at the fence), our milk ── */
 .hero-sky {
+  --wave-h: clamp(28px, 5vw, 72px);
+  --grass-h: max(16vw, 150px);              /* the grassy band the bottles stand in */
   position: relative;
-  background: var(--sky-hero);
-  padding-top: calc(var(--nav-h) + clamp(4.5rem, 10vw, 9rem));   /* more sky above the headline */
   overflow: hidden;
+  background: #9fc2df url('../assets/images/Princess.jpg') 50% 62% / cover no-repeat;
+  padding-top: calc(var(--nav-h) + clamp(3rem, 7vw, 6rem));
+}
+.hero-sky::before {                        /* soft light fade so the copy reads over the photo */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.72) 30%, rgba(255,255,255,0) 58%);
+  pointer-events: none;
 }
 .hero-grid {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: 1.1fr 1fr;
   align-items: end;
   gap: 2rem;
 }
+.hero-copy { padding-bottom: calc(var(--grass-h) + 1.5rem); }
 .home h1 {
-  font-size: clamp(2.5rem, 4.6vw, 4.1rem);
-  line-height: 1.05;
+  font-size: clamp(2.8rem, 5.6vw, 5rem);
+  line-height: 1;
   color: var(--ink);
-  max-width: 15ch;
-  /* white outline: a ring of shadows works in every browser, including Safari */
-  text-shadow:
-     3px  0   0 var(--white), -3px  0   0 var(--white),
-     0    3px 0 var(--white),  0   -3px 0 var(--white),
-     2px  2px 0 var(--white), -2px -2px 0 var(--white),
-     2px -2px 0 var(--white), -2px  2px 0 var(--white);
+  max-width: 11ch;
 }
 .hero-copy p {
   margin-top: 1.25rem;
-  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
   line-height: 1.5;
   color: var(--ink);
   max-width: 30ch;
 }
 .btn-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
 
-/* Farm scene, exported from assets/source/country-dairy-farm-scene.ai.
-   Both layers run full width so the cows at the left and right edges stay in view.
-   land.webp is 2710×1174; --land-h shows it down to just below the nearest cows. */
-.hero-sky {
-  --wave-h: clamp(28px, 5vw, 72px);
-  --land-h: calc(35vw + var(--wave-h));     /* more grass below the cows, so the hero runs further down */
-}
-.hero-sky::before,
-.hero-sky::after {
-  content: '';
-  position: absolute;
-  left: 0; right: 0;
-  pointer-events: none;
-}
-.hero-sky::before {                       /* clouds */
-  top: var(--nav-h);
-  height: 23.5vw;
-  background: url('../assets/images/hero/clouds.webp?v=20261023') 50% 0 / 100% auto no-repeat;
-}
-.hero-sky::after {                        /* tree line, fence, field, cows */
-  bottom: 0;
-  height: var(--land-h);
-  background: url('../assets/images/hero/land.webp?v=20261023') 50% 0 / 100% auto no-repeat;
-}
-.hero-copy { padding-bottom: calc(var(--land-h) * 0.36); }    /* text runs down over the fence and onto the grass */
-@media (min-width: 961px) {
-  .hero-copy p { color: var(--white); font-weight: 600; max-width: 34ch; }   /* sits on the field */
-  /* Bottles centered on the paragraph: the copy column ends at its padding-bottom, and the
-     paragraph's middle sits --p-mid above that (buttons + gap + half the paragraph).
-     The bottle group's middle is 44% of the container up from its bottom (gallon is 88% tall). */
-  .hero-grid > .hero-products {
-    --ph: clamp(300px, 32vw, 460px);
-    --p-mid: 140px;
-    height: var(--ph);
-    margin-bottom: calc(var(--land-h) * 0.36 + var(--p-mid) - var(--ph) * 0.44);
-  }
-}
-.hero-copy .pill-green { box-shadow: 0 0 0 3px var(--white); }
-
-/* Products (static) — stand back at the fence so the near cows stay visible */
+/* Our milk, standing in the grass */
 .hero-products {
   position: relative;
   display: flex;
@@ -89,34 +54,35 @@
   justify-content: center;
   gap: clamp(0.25rem, 1.5vw, 1rem);
   height: clamp(300px, 32vw, 460px);
-  margin-bottom: calc((var(--land-h) - var(--wave-h)) * 0.5 + var(--wave-h));
+  margin-bottom: calc(var(--grass-h) * 0.42);
 }
-.hero-products > img { width: auto; filter: drop-shadow(0 12px 10px rgba(0,0,0,0.28)); }
+.hero-products > img { width: auto; filter: drop-shadow(0 12px 10px rgba(0,0,0,0.25)); }
 .hero-products > .hp-gallon { height: 88%; }
 .hero-products > .hp-pint   { height: 62%; }
 
-/* Non-GMO badge: full logo on a white disc, text ring turning around it */
-.badge-ring {
+/* Non-GMO badge: the full logo on a white disc, certifications set around it (static) */
+.hero-badge {
   position: absolute;
-  top: calc(-1 * clamp(50px, 7vw, 110px));   /* raised well above the bottles */
-  right: -10%;                            /* above the strawberry pint */
-  width: clamp(130px, 13vw, 168px);
-  aspect-ratio: 1;
+  top: calc(-1 * clamp(10px, 2vw, 30px));
+  right: -6%;
   z-index: 3;
+  width: clamp(140px, 13vw, 180px);
+  aspect-ratio: 1;
 }
-.badge-ring svg {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
+.hero-badge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
-  animation: spin 24s linear infinite;
 }
-.badge-ring text {
+.hero-badge text {
   fill: var(--green-dark);
   font-size: 14px;
   font-weight: 800;
-  letter-spacing: 1.6px;                  /* spreads the certification text around the full ring */
+  letter-spacing: 1.6px;
 }
-.badge-disc {
+.hero-badge-disc {
   position: absolute;
   inset: 16%;
   display: flex;
@@ -124,10 +90,9 @@
   justify-content: center;
   border-radius: 50%;
   background: var(--white);
-  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
 }
-.home .badge-disc img { width: 76%; height: auto; }
-@keyframes spin { to { transform: rotate(360deg); } }
+.home .hero-badge-disc img { width: 70%; height: auto; }
 
 /* ── Product circles ── */
 .products-circles { background: var(--cream); }
@@ -188,24 +153,23 @@
 
 /* ── Responsive ── */
 @media (max-width: 960px) {
+  .hero-sky::before { background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.7) 45%, rgba(255,255,255,0) 70%); }
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-copy { padding-bottom: 1rem; text-align: center; }
+  .hero-copy { padding-bottom: 0.5rem; text-align: center; }
   .hero-copy p, .home h1 { margin-left: auto; margin-right: auto; }
   .btn-row { justify-content: center; }
-  .hero-sky { --land-h: 43.3vw; }          /* full scene height on narrow screens; the wave covers spare grass */
   .hero-products { height: 340px; }
   .story-split { grid-template-columns: 1fr; }
   .circle-grid { --cols: 2; }
 }
 @media (max-width: 640px) {
   .hero-products { height: 280px; }
-  .badge-ring { width: 104px; top: 0; right: -4px; }
+  .hero-badge { width: 112px; top: 0; right: -4px; }
   .btn-row .pill { width: 100%; }
   .circle-grid { --cols: 2; --gap-x: 1rem; row-gap: 2rem; }
   .circle-label { font-size: 0.95rem; text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .badge-ring svg { animation: none; }
   .circle, .circle img { transition: none; }
 }
