@@ -648,7 +648,7 @@
           </div>
 
           <!-- Contact form -->
-          <form id="contactForm" novalidate>
+          <form id="contactForm" action="mailto:info@countrydairy.com" method="post" enctype="text/plain" novalidate>
             <input type="hidden" name="inquiry_type" id="inquiry_type_hidden" value="general" />
 
             <div class="form-row">
@@ -700,8 +700,9 @@
                   <path d="M4 10l4.5 4.5L16 6"/>
                 </svg>
               </div>
-              <h3>Message sent.</h3>
-              <p>Thanks for reaching out. We'll be in touch within one business day.</p>
+              <h3>Your email is ready to send.</h3>
+              <p>We opened your email app with your message filled in. Press send there and we'll be in touch within one business day.</p>
+              <p>Didn't open? Email us at <a href="mailto:info@countrydairy.com" id="formMailto">info@countrydairy.com</a>.</p>
             </div>
 
           </form>
@@ -765,7 +766,7 @@
                   <div>
                     <div class="info-item-title">Email</div>
                     <div class="info-item-value">
-                      <a href="mailto:hello@countrydairy.com">hello@countrydairy.com</a>
+                      <a href="mailto:info@countrydairy.com">info@countrydairy.com</a>
                     </div>
                   </div>
                 </div>
@@ -788,7 +789,7 @@
                         </div>
                         <div class="hours-row">
                           <span class="day">Sunday</span>
-                          <span>11:00 am – 5:00 pm</span>
+                          <span>Closed</span>
                         </div>
                       </div>
                     </div>
@@ -918,7 +919,8 @@
       update();
     });
 
-    /* ── Form submit (demo — shows success state) ── */
+    /* ── Form submit: opens the visitor's email app with a message to info@countrydairy.com ── */
+    const CONTACT_EMAIL = 'info@countrydairy.com';
     const form = document.getElementById('contactForm');
     const success = document.getElementById('formSuccess');
 
@@ -926,28 +928,40 @@
       e.preventDefault();
 
       /* Basic validation */
-      const required = form.querySelectorAll('[required]');
       let valid = true;
-      required.forEach(el => {
-        el.style.borderColor = '';
-        if (!el.value.trim()) {
-          el.closest('.field').style.borderColor = '#c0392b';
-          valid = false;
-        }
+      form.querySelectorAll('[required]').forEach(el => {
+        const field = el.closest('.field');
+        field.style.borderColor = '';
+        const ok = el.value.trim() && (el.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+        if (!ok) { field.style.borderColor = '#c0392b'; valid = false; }
       });
-      if (!valid) return;
+      if (!valid) { form.querySelector('.field[style*="c0392b"] input, .field[style*="c0392b"] textarea')?.focus(); return; }
 
-      /* Simulate submission */
-      const btn = form.querySelector('.btn-submit');
-      btn.textContent = 'Sending…';
-      btn.disabled = true;
+      const value = name => (form.elements[name]?.value || '').trim();
+      const checked = document.querySelector('input[name="inquiry"]:checked');
+      const topic = checked ? checked.nextElementSibling.querySelector('.inq-name').textContent.trim() : 'General';
+      const name = [value('first_name'), value('last_name')].join(' ');
 
-      setTimeout(() => {
-        form.querySelectorAll('.field, .form-row, .form-divider, .form-submit, .form-section-label, .inquiry-grid').forEach(el => {
-          el.style.display = 'none';
-        });
-        success.classList.add('show');
-      }, 900);
+      const subject = `Website message: ${topic} from ${name}`;
+      const body = [
+        value('message'),
+        '',
+        '——',
+        `Name: ${name}`,
+        `Email: ${value('email')}`,
+        value('phone') && `Phone: ${value('phone')}`,
+        `Topic: ${topic}`,
+        'Sent from the contact form on countrydairy.com',
+      ].filter(line => line !== '').join('\n').replace('\n——', '\n\n——');
+
+      const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      document.getElementById('formMailto').href = href;
+      window.location.href = href;
+
+      form.querySelectorAll('.field, .form-row, .form-divider, .form-submit, .form-section-label, .inquiry-grid').forEach(el => {
+        el.style.display = 'none';
+      });
+      success.classList.add('show');
     });
   </script>
 

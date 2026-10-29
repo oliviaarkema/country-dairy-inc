@@ -158,12 +158,13 @@
       border-top: 2.5px solid var(--green);
     }
 
-    /* Photo placeholder */
+    /* Photos from the family's history (4:3 crops less of the portrait-shaped ones) */
     .tl-photo {
-      width: 100%; aspect-ratio: 16/9;
+      width: 100%; aspect-ratio: 4/3;
       background: var(--cream-mid);
       overflow: hidden;
     }
+    .tl-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .tl-card-body { padding: 1.5rem 1.75rem 1.75rem; }
     .tl-card-label {
       font-size: 0.58rem; font-weight: 700;
@@ -361,7 +362,7 @@
         <div class="tl-entry">
           <div class="tl-card tl-left">
             <div class="tl-photo">
-              <div class="img-ph">The Beginning — 1880s</div>
+              <img src="assets/images/story/andrew-van-gunst.jpg" alt="Andrew Van Gunst with family, in a framed portrait from the early 1900s" loading="lazy" style="object-position: 50% 40%" />
             </div>
             <div class="tl-card-body">
               <span class="tl-card-label">The Beginning</span>
@@ -387,7 +388,7 @@
           </div>
           <div class="tl-card tl-right">
             <div class="tl-photo">
-              <div class="img-ph">The Land — 1907</div>
+              <img src="assets/images/story/original-80-acres.jpg" alt="An early aerial view of the Van Gunst farm in New Era, Michigan" loading="lazy" />
             </div>
             <div class="tl-card-body">
               <span class="tl-card-label">The Land</span>
@@ -401,7 +402,7 @@
         <div class="tl-entry">
           <div class="tl-card tl-left">
             <div class="tl-photo">
-              <div class="img-ph">Second Generation — 1936</div>
+              <img src="assets/images/story/ellen-on-tractor.jpg" alt="Ellen Van Gunst driving a tractor on the farm" loading="lazy" style="object-position: 50% 30%" />
             </div>
             <div class="tl-card-body">
               <span class="tl-card-label">Second Generation</span>
@@ -427,7 +428,7 @@
           </div>
           <div class="tl-card tl-right">
             <div class="tl-photo">
-              <div class="img-ph">Third Generation — 1964</div>
+              <img src="assets/images/story/holstein-herd-old.jpg" alt="A Holstein cow being shown on the farm in the 1960s" loading="lazy" style="object-position: 50% 40%" />
             </div>
             <div class="tl-card-body">
               <span class="tl-card-label">Third Generation</span>
@@ -441,7 +442,7 @@
         <div class="tl-entry">
           <div class="tl-card tl-left">
             <div class="tl-photo">
-              <div class="img-ph">Processing Plant — 1983</div>
+              <img src="assets/images/story/wendell-in-plant.jpg" alt="Wendell Van Gunst inside the new on-farm processing plant" loading="lazy" style="object-position: 50% 40%" />
             </div>
             <div class="tl-card-body">
               <span class="tl-card-label">Processing Plant Opens</span>
@@ -467,7 +468,7 @@
           </div>
           <div class="tl-card tl-right">
             <div class="tl-photo">
-              <div class="img-ph">Farm Store — 2004</div>
+              <img src="assets/images/story/farm-store.jpg" alt="The Country Dairy Farm Store, with a Holstein statue out front" loading="lazy" style="object-position: 50% 60%" />
             </div>
             <div class="tl-card-body">
               <span class="tl-card-label">The Farm Store Opens</span>
@@ -477,16 +478,16 @@
           </div>
         </div>
 
-        <!-- ── Today: Fourth Generation & Growing ── -->
+        <!-- ── Today: Fifth Generation & Growing ── -->
         <div class="tl-entry">
           <div class="tl-card tl-left">
             <div class="tl-photo">
-              <div class="img-ph">Fourth Generation — Today</div>
+              <img src="assets/images/story/family-today.jpg" alt="The Van Gunst family together at the farm" loading="lazy" />
             </div>
             <div class="tl-card-body">
-              <span class="tl-card-label">Fourth Generation &amp; Growing</span>
+              <span class="tl-card-label">Fifth Generation &amp; Growing</span>
               <h3>Same land, <em>same family</em>.</h3>
-              <p>Now in its fourth generation of family ownership, Country Dairy milks approximately 1,200 cows and welcomes tens of thousands of visitors each year. Same land, same family.</p>
+              <p>Now in its fifth generation of family ownership, Country Dairy milks approximately 1,200 cows and welcomes tens of thousands of visitors each year. Same land, same family.</p>
             </div>
           </div>
           <div class="tl-marker">
