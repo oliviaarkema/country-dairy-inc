@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Our Story — Country Dairy</title>
   <meta name="description" content="Five generations of honest dairy farming in New Era, Michigan. The story of Country Dairy." />
-  <link rel="stylesheet" href="css/styles.css?v=20261133" />
+  <link rel="stylesheet" href="css/styles.css?v=20261135" />
   <style>
 
     /* ── Page setup ── */
@@ -210,18 +210,21 @@
     /* Empty placeholder for the unused column */
     .tl-empty { }
 
-    /* ── Quote/intro between header and timeline ── */
-    .story-pull-quote {
-      background: var(--cream);
-      padding: clamp(2rem, 4vw, 3.5rem) var(--pad);
-      text-align: center;
-    }
-    .story-pull-quote blockquote {
-      font-size: clamp(1.15rem, 2.5vw, 1.6rem);
-      max-width: 580px;
-    }
-    .story-pull-quote blockquote cite {
-      margin-top: 1rem;
+    /* ── Land, herd, plant cards ── */
+    .farm-band { background: var(--cream); }
+    .farm-head { text-align: center; max-width: 40rem; margin: 0 auto clamp(2rem, 4vw, 3rem); }
+    .farm-head p { margin-top: 0.75rem; font-size: 1.15rem; }
+    .farm-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+    .farm-card { display: flex; flex-direction: column; background: var(--white); border-radius: 24px; overflow: hidden; }
+    .farm-card-photo { aspect-ratio: 4/3; overflow: hidden; background: var(--cream-mid); }
+    .farm-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .farm-card-body { display: flex; flex-direction: column; flex: 1; gap: 0.6rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); }
+    .farm-card h3 { font-family: var(--serif); font-size: 1.4rem; line-height: 1.2; color: var(--ink); }
+    .farm-card p { font-size: 1rem; line-height: 1.55; }
+    .farm-card .pill { align-self: flex-start; margin-top: auto; }
+    .farm-card-body p { margin-bottom: 0.75rem; }
+    @media (max-width: 860px) {
+      .farm-cards { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
     }
 
     /* ── Fade-in animation for entries ── */
@@ -338,14 +341,6 @@
     </svg>
   </header>
 
-  <!-- Pull quote -->
-  <div class="story-pull-quote">
-    <blockquote>
-      "We never chased scale at the cost of quality. That hasn't changed. It never will."
-      <cite>— The Van Gunst Family, Country Dairy</cite>
-    </blockquote>
-  </div>
-
   <!-- Timeline -->
   <section class="timeline-section section-pad" aria-label="Company history timeline">
     <div class="inner">
@@ -353,7 +348,7 @@
       <div class="timeline-intro">
         <span class="label" style="display: inline-block;">Our History</span>
         <h2>A story built on <em>patience</em></h2>
-        <p>We didn't grow overnight. Every chapter of Country Dairy's history reflects the same principle: do it right, even when it takes longer. Click any milestone to explore the moment.</p>
+        <p>We didn't grow overnight. Every chapter of Country Dairy's history reflects the same principle: do it right, even when it takes longer.</p>
       </div>
 
       <div class="timeline" role="radiogroup" aria-label="Country Dairy history milestones">
@@ -502,6 +497,42 @@
     </div>
   </section>
 
+  <!-- Land, herd, plant -->
+  <section class="section farm-band" id="farm" aria-labelledby="farm-title">
+    <div class="inner">
+      <div class="farm-head reveal">
+        <h2 class="section-title" id="farm-title">From our land to your bottle</h2>
+        <p>We grow the feed, raise the cows and bottle the milk, all on one family farm.</p>
+      </div>
+      <ul class="farm-cards" role="list">
+        <li class="farm-card reveal">
+          <div class="farm-card-photo"><img src="assets/images/story/original-80-acres.jpg" alt="Aerial photo of the Country Dairy farm and its fields" loading="lazy" style="transform: scale(1.07)" /></div>
+          <div class="farm-card-body">
+            <h3>The land</h3>
+            <p>Non-GMO crops grown on land we own and lease, farmed with as few chemicals as possible.</p>
+            <a href="farming/" class="pill pill-green">Our Farm <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="farm-card reveal">
+          <div class="farm-card-photo"><img src="assets/images/story/pasture-cow.jpg" alt="A Holstein cow resting in front of the barn at Country Dairy" loading="lazy" style="object-position: 50% 72%" /></div>
+          <div class="farm-card-body">
+            <h3>The cows</h3>
+            <p>Our own Holstein herd, raised on the farm and fed from our fields.</p>
+            <a href="cows/" class="pill pill-green">Our Herd <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="farm-card reveal">
+          <div class="farm-card-photo"><img src="assets/images/story/wendell-in-plant.jpg" alt="Wendell Van Gunst inside the Country Dairy processing plant" loading="lazy" style="object-position: 50% 40%" /></div>
+          <div class="farm-card-body">
+            <h3>The bottling plant</h3>
+            <p>Pasteurized, homogenized and bottled right here, SQF and Kosher Dairy certified.</p>
+            <a href="dairyplant/" class="pill pill-green">Our Dairy Plant <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <!-- Values strip -->
   <hr class="rule-green" />
   <section class="section values-band" id="values">
@@ -605,7 +636,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261133"></script>
+  <script src="js/main.js?v=20261135"></script>
   <script>
     /* Scroll-in animation for timeline entries */
     const entries = document.querySelectorAll('.tl-entry');

@@ -1381,3 +1381,99 @@ footer .footer-certs img {
   box-shadow: 0 4px 12px rgba(0,0,0,0.25);
 }
 .label-zoom-close svg { width: 18px; height: 18px; }
+
+/* ── Info pages (Farming, Dairy Plant): photo intro, cards, steps ── */
+.info-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.info-photo { margin: 0; border-radius: 28px; overflow: hidden; aspect-ratio: 4/3; background: var(--cream-mid); }
+.info-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.info-intro .lead { font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.55; margin: 1rem 0 1.5rem; max-width: 34ch; }
+.info-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0; }
+.info-facts li {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.5rem 1rem; border-radius: 999px;
+  background: var(--white); color: var(--green-dark);
+  font-weight: 700; font-size: 0.95rem;
+}
+.info-facts svg { width: 18px; height: 18px; fill: currentColor; }
+
+.info-cards {
+  list-style: none; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.info-cards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.info-card {
+  display: flex; flex-direction: column; gap: 0.6rem;
+  background: var(--white);
+  border-radius: 24px;
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+}
+.info-card .icon-badge { width: 56px; height: 56px; background: var(--green-dark); color: var(--white); margin-bottom: 0.4rem; }
+.info-card .icon-badge svg { width: 28px; height: 28px; }
+.info-card h3 { font-family: var(--serif); font-size: 1.35rem; line-height: 1.2; color: var(--ink); }
+.info-card p { font-size: 1rem; line-height: 1.55; }
+.info-card a { color: var(--green-dark); font-weight: 700; }
+
+.info-band { background: var(--white); }
+.info-band .info-card { background: var(--cream); }
+.info-head { text-align: center; max-width: 40rem; margin: 0 auto clamp(2rem, 4vw, 3rem); }
+.info-head p { margin-top: 0.75rem; font-size: 1.1rem; }
+
+/* Numbered process steps */
+.steps {
+  list-style: none; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  background: var(--cream);
+  border-radius: 24px;
+  padding: 1.75rem 1.5rem 1.5rem;
+  counter-increment: step;
+}
+.steps li::before {
+  content: counter(step);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--green); color: var(--white);
+  font-family: var(--serif); font-size: 1.3rem; font-weight: 700;
+  margin-bottom: 1rem;
+}
+.steps h3 { font-family: var(--serif); font-size: 1.3rem; color: var(--ink); margin-bottom: 0.4rem; }
+.steps p { font-size: 1rem; line-height: 1.5; }
+
+/* Certification cards with checklists */
+.cert-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+.cert-card { background: var(--white); border-radius: 24px; padding: clamp(1.5rem, 2.5vw, 2rem); }
+.cert-card-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.cert-card-head img { height: 64px; width: auto; border-radius: 8px; }
+.cert-card h3 { font-family: var(--serif); font-size: 1.35rem; color: var(--ink); }
+.checklist { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+.checklist li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 1rem; line-height: 1.45; }
+.checklist li::before {
+  content: '';
+  flex: 0 0 22px; height: 22px; margin-top: 0.05rem;
+  border-radius: 50%;
+  background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9.5 16.2 5.3 12l-1.6 1.6 5.8 5.8L20.3 8.6 18.7 7z'/%3E%3C/svg%3E") center / 15px no-repeat;
+}
+
+.info-cta { text-align: center; }
+.info-cta p { margin: 0.75rem auto 1.75rem; max-width: 36rem; font-size: 1.1rem; }
+.info-cta .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+
+@media (max-width: 960px) {
+  .steps, .info-cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .info-intro { grid-template-columns: 1fr; }
+  .steps, .info-cards.four { grid-template-columns: 1fr; }
+}
