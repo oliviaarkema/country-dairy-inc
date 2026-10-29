@@ -24,6 +24,24 @@
     .flavor-desc { margin-top: 0.4rem; font-size: 0.8rem; color: #555; line-height: 1.65; }
     .flavor-allergens { margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
     .flavor-allergen { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-dark); border: 1px solid rgba(11,103,34,0.22); padding: 0.18rem 0.45rem; }
+    .flavor-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+    .flavor-badges { display: flex; gap: 0.35rem; flex-shrink: 0; }
+    .flavor-badge { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; }
+    .flavor-badge svg { width: 20px; height: 20px; }
+    .flavor-badge.no-wheat { background: var(--sky-hero); color: var(--green-dark); }
+    .flavor-badge.simply { background: var(--green-dark); color: var(--white); }
+    .flavor-badge.simply svg { width: 15px; height: 15px; fill: currentColor; }
+    .flavor-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin: 0 0 clamp(2rem, 4vw, 3rem); padding: 1rem 1.25rem; background: var(--white); border-radius: 16px; font-size: 0.95rem; font-weight: 700; color: var(--ink); }
+    .flavor-legend li { display: flex; align-items: center; gap: 0.6rem; }
+    .flavor-pending { margin-top: 0.85rem; font-size: 0.85rem; font-style: italic; color: #6b6762; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .flavor-contains { align-self: center; margin-right: 0.15rem; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #6b6762; }
+    .flavor-ingredients { margin-top: 0.9rem; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 0.75rem; }
+    .flavor-ingredients summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green-dark); }
+    .flavor-ingredients summary::-webkit-details-marker { display: none; }
+    .flavor-ingredients summary::after { content: '+'; font-size: 1.1rem; line-height: 1; }
+    .flavor-ingredients[open] summary::after { content: '−'; }
+    .flavor-ingredients p { margin-top: 0.6rem; font-size: 0.85rem; line-height: 1.6; color: #4a4744; }
     .flavor-seasonal { display: inline-block; margin-top: 0.5rem; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
     .flavors-note { margin-top: 0.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,0.07); font-size: 0.82rem; color: #666; line-height: 1.7; max-width: 60ch; }
     @media (max-width: 900px) { .flavor-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -74,6 +92,7 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 10.5h11.3l-4.6-4.6 2.1-2.1L21 12l-8.2 8.2-2.1-2.1 4.6-4.6H4z"/></symbol>
     <symbol id="i-barn" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2 2 8.5V22h7v-6h6v6h7V8.5L12 2zm0 4.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z"/></symbol>
+    <symbol id="i-no-wheat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5"/><path d="M12 9c-2-.2-3.2-1.6-3.4-3.6 2 .2 3.2 1.5 3.4 3.6zM12 9c2-.2 3.2-1.6 3.4-3.6-2 .2-3.2 1.5-3.4 3.6zM12 13c-2-.2-3.2-1.6-3.4-3.6 2 .2 3.2 1.5 3.4 3.6zM12 13c2-.2 3.2-1.6 3.4-3.6-2 .2-3.2 1.5-3.4 3.6zM12 17c-2-.2-3.2-1.6-3.4-3.6 2 .2 3.2 1.5 3.4 3.6zM12 17c2-.2 3.2-1.6 3.4-3.6-2 .2-3.2 1.5-3.4 3.6z"/><circle cx="12" cy="12" r="10.25"/><path d="M4.8 19.2 19.2 4.8"/></g></symbol>
     <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M21.5 2.5C10 2.5 4 7 4 14.5c0 1.7.4 3.2 1.1 4.4L2.6 21.4 4 22.8l2.5-2.5c1.3.8 2.8 1.2 4.5 1.2 8 0 11-8 10.5-19zM9 17l-1.4-1.4c2.8-2.8 5.6-5 8.9-6.9l1 1.7C14.4 12.2 11.7 14.3 9 17z"/></symbol>
     <symbol id="i-cow" viewBox="0 0 24 24"><ellipse cx="4.2" cy="7.6" rx="3.4" ry="1.7" transform="rotate(-18 4.2 7.6)"/><ellipse cx="19.8" cy="7.6" rx="3.4" ry="1.7" transform="rotate(18 19.8 7.6)"/><path fill-rule="evenodd" d="M7.3 6.8C7.3 4.4 9.4 2.8 12 2.8s4.7 1.6 4.7 4V14H7.3zm2.6 1.6a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm4.2 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/><path fill-rule="evenodd" d="M10 13h4a4.3 4.3 0 0 1 0 8.6h-4a4.3 4.3 0 0 1 0-8.6zm-.3 3a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm4.6 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></symbol>
     <symbol id="i-store" viewBox="0 0 24 24"><path d="M3.5 3h17l1.5 6.5a3 3 0 0 1-5 2.3 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2.3L3.5 3zM4 14h16v8h-6v-5h-4v5H4v-8z"/></symbol>
@@ -97,6 +116,7 @@
           <ul class="sub-menu" role="list">
             <li><a href="../products/milk.html">Milk</a></li>
             <li><a href="../products/heavy-whipping-cream.html">Cream</a></li>
+            <li><a href="../products/eggnog.html">Egg Nog</a></li>
             <li><a href="../products/ice-cream.html">Ice Cream</a></li>
             <li><a href="../products/sour-cream.html">Cultured Products</a></li>
             <li><a href="../products/butter.html">Butter</a></li>
@@ -121,6 +141,7 @@
           <ul class="drawer-sub">
             <li><a href="../products/milk.html">Milk</a></li>
             <li><a href="../products/heavy-whipping-cream.html">Cream</a></li>
+            <li><a href="../products/eggnog.html">Egg Nog</a></li>
             <li><a href="../products/ice-cream.html">Ice Cream</a></li>
             <li><a href="../products/sour-cream.html">Cultured Products</a></li>
             <li><a href="../products/butter.html">Butter</a></li>
@@ -138,7 +159,7 @@
     <div class="inner">
       <div><a href="../products.html" class="back-link"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>All products</a>
         <h1>Ice Cream, small-batch.</h1>
-        <p>Made in small batches with real Michigan cream. Over 30 flavors — year-round classics, the Simply Pure line, and rotating seasonal specials — all available at our Farm Store in New Era.</p>
+        <p>Made in small batches with real Michigan cream. More than 30 flavors — year-round classics, the Simply line, and rotating seasonal specials — all available at our Farm Store in New Era.</p>
       </div>
       <div class="sky-header-products" aria-hidden="true"><img class="wide" src="../assets/images/products/mooey-gooey-fudge.png" alt="" /></div>
     </div>
@@ -164,170 +185,303 @@
     <section class="flavors-section section-pad">
       <div class="inner">
 
+        <ul class="flavor-legend" role="list">
+          <li><span class="flavor-badge no-wheat"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg></span>Wheat free: no wheat in the allergen list</li>
+          <li><span class="flavor-badge simply"><svg aria-hidden="true"><use href="#i-leaf"/></svg></span>Simply line</li>
+        </ul>
+
         <!-- Year-Round -->
         <div class="flavor-category">
           <span class="flavor-category-label">Year-Round Flavors</span>
           <div class="flavor-grid">
             <div class="flavor-card">
-              <span class="flavor-name">A Moo's Mint</span>
+              <div class="flavor-head"><span class="flavor-name">A Moo’s Mint</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span></span></div>
               <p class="flavor-desc">Mint ice cream with fudge pieces and mint cups.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanut</span><span class="flavor-allergen">Soy</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanut</span><span class="flavor-allergen">Soy</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Mint Cups [Coating (Sugar, Coconut Oil, Cocoa Processed With Alkali, Cocoa, Milkfat, Soy Lecithin, Natural Flavors), Sugar, Partially Hydrogenated Soybean Oil, Skim Milk, Milk, Soy Lecithin, Oil of Peppermint, Salt, Vanillin (Artificial Flavor), Yellow #5 Lake, Blue #1 Lake], Nonfat Milk, Fudge Pieces [Powdered Sugar (Sugar, Cornstarch), Coconut Oil, Cocoa Processed With Alkali, Peanut Oil, Cocoa, Butter Oil, Soy Lecithin, Vanilla Extract], Natural Flavor, Locust Bean Gum, Guar Gum, Carrageenan, Yellow #5, Blue #1.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Amooretto Cherry</span>
+              <div class="flavor-head"><span class="flavor-name">Amooretto Cherry</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span></span></div>
               <p class="flavor-desc">Almond ice cream with a cherry brandy ribbon and fudge pieces.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Almond</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Almond</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Cherry Ribbon [High Fructose Corn Syrup, Water, Natural and Artificial Flavors, Modified Corn Starch, Citric Acid, Potassium Sorbate as Preservative, FD&amp;C Red 40, Xanthan Gum, Caramel Color, Propylene Glycol], Fudge Pieces [Powdered Sugar (Sugar, Cornstarch), Coconut Oil, Cocoa Processed with Alkali, Cocoa, Soy Lecithin (an Emulsifier)], Almond Base [High Fructose Corn Syrup, Almond Meal, Water, Condensed Skim Milk, Brown Sugar, Sugar, Butter, Salt, Natural Color, Modified Corn Starch, Natural Flavor, Caramel Color, Citric Acid, Potassium Sorbate (a Preservative), Xanthan Gum and Sodium Bicarbonate], Skim Milk, Amaretto Flavor, Water, Propylene Glycol, Ethyl Alcohol, Salt, Citric Acid, Locust Bean Gum, Guar Gum, Carrageenan.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Birthday Cake</span>
+              <div class="flavor-head"><span class="flavor-name">Birthday Cake</span></div>
               <p class="flavor-desc">Angel food cake ice cream with a blue frosting ribbon and cake pieces.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Wheat</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Wheat</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Blue Icing Variegate (High Fructose Corn Syrup, Corn Syrup, Water, Sugar, Modified Corn Starch, Vanillin [An Artificial Flavor], Guar Gum, Potassium Sorbate [A Preservative], Calcium Carrageenan, Titanium Dioxide and FD&amp;C Blue #1), Yellow Cake Pieces (Sugar, Wheat Flour, Eggs, Partially Hydrogenated Soybean Oil, Water, Corn Starch, High Fructose Corn Syrup, Salt, Distilled Monoglycerides, Natural Vanilla Flavor, Xanthan Gum, Annatto Extract [Color], FD&amp;C Yellow #5), Skim Milk, Cake Batter Flavor (Water, Propylene Glycol, Ethyl Alcohol, Invert Sugar, Caramel Color, Modified Corn Starch, Xanthan Gum, Citric Acid, Glycerin), Locust Bean Gum, Guar Gum, Carrageenan, Standardized with Dextrose.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Black Cherry</span>
+              <div class="flavor-head"><span class="flavor-name">Black Cherry</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span></span></div>
               <p class="flavor-desc">Black cherry ice cream with real Michigan cherries.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Black Sweet Cherries [Cherries, Water, High Fructose Corn Syrup, Corn Syrup, Citric Acid, Sugar, Natural Flavor, Sodium Benzoate and Potassium Sorbate (Preservatives), Tara Gum, Dextrose, Guar Gum, FD&amp;C Red #40 and Blue #1, Sulfur Dioxide (Preservative)], Nonfat Milk, Vanilla, Locust Bean Gum, Guar Gum, Carrageenan, FD&amp;C Red #40 and Blue #1.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Butter Churn Pecan</span>
+              <div class="flavor-head"><span class="flavor-name">Butter Churn Pecan</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span></span></div>
               <p class="flavor-desc">Rich butter pecan ice cream with pecan pieces.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Pecans</span><span class="flavor-allergen">Soy</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Pecan</span><span class="flavor-allergen">Soy</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Pecans, Butter Pecan Flavor [Sugar, Water, Salt, Natural Flavor, Molasses, Butter (Cream, Salt), Soy Lecithin, Potassium Sorbate (a Preservative), Citric Acid, Instant Coffee], Nonfat Milk, Locust Bean Gum, Guar Gum, Carrageenan.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Calf Tracks</span>
+              <div class="flavor-head"><span class="flavor-name">Calf Tracks</span></div>
               <p class="flavor-desc">Premium vanilla ice cream with a fudge ribbon and chocolate peanut butter cups.</p>
+              <p class="flavor-pending">Ingredients and allergens coming soon.</p>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Cinnamoo Roll</span>
+              <div class="flavor-head"><span class="flavor-name">Calfe-Nated Cow</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span></span></div>
+              <p class="flavor-desc">Rich coffee ice cream with chocolate covered coffee beans.</p>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Chocolate Covered Coffee Beans (Sugar, Cocoa Butter, Milk, Chocolate Liquor, Soy Lecithin [an Emulsifier], Vanilla, Coffee Beans, Gum Arabic, Corn Syrup, Sugar and Certified Confectioners Glaze [Food Grade Lac Resin]), Coffee Extract and Xanthan Gum, Skim Milk, Locust Bean Gum, Guar Gum, Carrageenan, Standardized with Dextrose.</p>
+              </details>
+            </div>
+            <div class="flavor-card">
+              <div class="flavor-head"><span class="flavor-name">Cinnamoo Roll</span></div>
               <p class="flavor-desc">Cinnamon ice cream with a cinnamon swirl and cinnamon roll pieces.</p>
+              <p class="flavor-pending">Ingredients and allergens coming soon.</p>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Cow-conut Fudge</span>
+              <div class="flavor-head"><span class="flavor-name">Cow-conut Fudge</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span></span></div>
               <p class="flavor-desc">Toasted coconut ice cream with praline coconut flakes and fudge pieces.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Pralined Coconut (Sugar, Coconut Flake [Coconut, Sodium Metabisulfite, Sugar, Dextrose, Salt], Corn Syrup, Butter [Cream, Salt], Salt), Skim Milk, Natural Coconut Flavors (Water, Ethyl Alcohol, Propylene Glycol), Locust Bean Gum, Guar Gum, Carrageenan.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Hoofprints</span>
+              <div class="flavor-head"><span class="flavor-name">Hoofprints</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span></span></div>
               <p class="flavor-desc">Caramel ice cream with a caramel ribbon and caramel cups.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Caramel Variegate [Corn Syrup, Water, Sweetened Condensed Skim Milk (Condensed Skim Milk, Sugar), Sugar, Modified Corn Starch, Butter, Salt, Potassium Sorbate (Preservative), Sodium Bicarbonate, Artificial Flavor], Caramel Cups [Coating (Sugar, Coconut Oil, Cocoa Processed With Alkali, Nonfat Milk, Whole Milk, Soy Lecithin [an Emulsifier], Natural Flavors), Corn Syrup, Sweetened Condensed Milk (Milk, Sugar), Heavy Cream, Butter (Cream, Salt), Palm Kernel Oil, Salt, Natural and Artificial Flavors, Soy Lecithin (an Emulsifier), Vanillin (an Artificial Flavor), Potassium Sorbate (a Preservative)], Nonfat Milk, Natural and Artificial Caramel Flavor, Locust Bean Gum, Guar Gum, Carrageenan.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Lemon Cheesecake Bar</span>
+              <div class="flavor-head"><span class="flavor-name">Lemon Cheesecake Bar</span></div>
               <p class="flavor-desc">Lemon ice cream with a graham cracker ribbon and cheesecake pieces.</p>
+              <p class="flavor-pending">Ingredients and allergens coming soon.</p>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Mint Mookies</span>
+              <div class="flavor-head"><span class="flavor-name">Mint Mookies</span></div>
               <p class="flavor-desc">Mint ice cream packed with chocolate sandwich cookie pieces.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Cookies (Sugar, Enriched Flour [Wheat Flour, Niacin, Reduced Iron, Thiamin Mononitrate, Riboflavin, Folic Acid], Soybean and Palm Oil with TBHQ for Freshness, Cocoa Processed with Alkali, Invert Sugar, Degerminated Yellow Corn Flour, Cornstarch, Chocolate, Salt, Leavening [Baking Soda, Monocalcium Phosphate], Artificial Flavor, Soy Lecithin, Whey), Skim Milk, Propylene Glycol, Alcohol, Water, Locust Bean Gum, Guar Gum, Carrageenan, Standardized with Dextrose.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Mom's Cookie Dough</span>
+              <div class="flavor-head"><span class="flavor-name">Mom’s Cookie Dough</span></div>
               <p class="flavor-desc">Cookie dough ice cream with chocolate chip cookie dough pieces.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Eggs</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Chocolate Chip Cookie Dough [Unenriched Wheat Flour, Sugar, Margarine (Liquid Soybean Oil, Partially Hydrogenated Soybean Oil, Water, Salt, Whey, Soy Lecithin, Soy Mono- and Diglycerides, Sodium Benzoate [Preservative], Artificial Butter Flavor, Beta Carotene, Vitamin A Palmitate), Chocolate Chips (Sugar, Chocolate Liquor, Cocoa Butter, Soy Lecithin, Vanilla), Butter (Cream, Salt), Pasteurized Egg, Brown Sugar, Powdered Sugar (Sugar, Corn Starch), Natural and Artificial Flavors, Salt], Cookie Dough Flavor [Brown Sugar, Water, Nonfat Milk, Corn Syrup, Butter (Cream, Salt), Sugar, Molasses, Potassium Sorbate (Preservative), Natural Flavors, Sodium Citrate, Salt], Locust Bean Gum, Guar Gum, Carrageenan.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Moonster Cookie</span>
-              <p class="flavor-desc">Peanut butter ice cream with candy-coated chocolate pieces.</p>
-            </div>
-            <div class="flavor-card">
-              <span class="flavor-name">Mooey Gooey Fudge</span>
+              <div class="flavor-head"><span class="flavor-name">Mooey Gooey Fudge</span></div>
               <p class="flavor-desc">Premium vanilla ice cream with a fudge ribbon and chewy brownie pieces.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Eggs</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Fudge [Refined Peanut Oil, Sugar, Cocoa (Processed with Alkali), Whey, Salt and Soy Lecithin], Brownie Pieces [Sugar, Vegetable Shortening (Partially Hydrogenated Soybean Oil), Whole Eggs, Wheat Flour, Cocoa (Processed with Alkali), Water, High Fructose Corn Syrup, Corn Starch, Salt, Natural Flavors], Skim Milk, Vanilla, Locust Bean Gum, Guar Gum, Carrageenan, Standardized with Dextrose.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Mookies-n-Cream</span>
+              <div class="flavor-head"><span class="flavor-name">Mookies-n-Cream</span></div>
               <p class="flavor-desc">Premium vanilla ice cream with chocolate sandwich cookie pieces.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Cookies [Sugar, Enriched Flour (Wheat Flour, Niacin, Reduced Iron, Thiamin Mononitrate, Riboflavin, Folic Acid), Vegetable Oil (Soybean, Palm, Palm Kernel Oil with TBHQ for Freshness), Cocoa Treated with Alkali, Invert Sugar, Yellow Corn Flour, Chocolate, Cornstarch, Salt, Leavening (Baking Soda, Monocalcium Phosphate), Whey, Natural and Artificial Flavor, Soy Lecithin], Nonfat Milk, Vanilla, Locust Bean Gum, Guar Gum, Carrageenan.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Nutty Java Moo</span>
+              <div class="flavor-head"><span class="flavor-name">Moonster Cookie</span></div>
+              <p class="flavor-desc">Peanut butter ice cream with candy-coated chocolate pieces.</p>
+              <p class="flavor-pending">Ingredients and allergens coming soon.</p>
+            </div>
+            <div class="flavor-card">
+              <div class="flavor-head"><span class="flavor-name">Nutty Java Moo</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span></span></div>
               <p class="flavor-desc">Coffee ice cream with chocolate covered almonds and chocolate covered coffee beans.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Almond</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Almond</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Chocolate Covered Almonds [Roasted Almonds (Roasted in Safflower Oil), Powdered Sugar (Sugar, Cornstarch), Partially Hydrogenated Coconut Oil, Coconut Oil, Cocoa (Processed with Alkali), Salt, Soy Lecithin], Nonfat Milk, Natural Coffee Flavor (Contains Sulfites), Locust Bean Gum, Guar Gum, Carrageenan.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Peanut 'udder Bliss</span>
+              <div class="flavor-head"><span class="flavor-name">Peanut ’udder Bliss</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span></span></div>
               <p class="flavor-desc">Peanut butter ice cream with a fudge ribbon and chocolate peanut butter cups.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanuts</span><span class="flavor-allergen">Soy</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanut</span><span class="flavor-allergen">Soy</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Peanut Butter [Peanuts, Canola Oil, Corn Syrup, Salt and Mono &amp; Diglycerides], Thick Fudge [Peanut Oil, Sugar, Cocoa (Processed with Alkali), Whey, Salt and Soy Lecithin], Peanut Butter Cups [Sugar, Peanut Butter (Peanuts, Salt), Coconut Oil, Nonfat Milk, Whole Milk, Cocoa Processed with Alkali, Soy Lecithin (an Emulsifier), Natural Flavors], Skim Milk, Peanut Butter Flavor [Caramel Color, Water, Peanut Oil, Propylene Glycol, Xanthan Gum, FD&amp;C Yellow 5, FD&amp;C Yellow 6, FD&amp;C Red 40, Potassium Sorbate (a Preservative), Benzyl Alcohol], Locust Bean Gum, Guar Gum, Carrageenan, Standardized with Dextrose.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Raspberry Round-Up</span>
+              <div class="flavor-head"><span class="flavor-name">Raspberry Round-Up</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span></span></div>
               <p class="flavor-desc">Raspberry ice cream with raspberry cups and fudge pieces.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanut</span><span class="flavor-allergen">Soy</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanut</span><span class="flavor-allergen">Soy</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Black Raspberry Cups [Sugar, Corn Syrup, Coconut Oil, Cocoa Processed with Alkali, Palm Kernel Oil, Cocoa, Red Raspberry Puree, Black Raspberry Juice Concentrate, Lemon Juice Concentrate, Milkfat, Soy Lecithin, Natural and Artificial Flavors, Citric Acid, Sodium Benzoate and Potassium Sorbate (Preservatives)], Nonfat Milk, Fudge Pieces [Powdered Sugar (Sugar, Cornstarch), Coconut Oil, Cocoa Processed with Alkali, Peanut Oil, Cocoa, Butter Oil, Soy Lecithin, Vanilla Extract], Natural and Artificial Black Raspberry Flavor [Water, FD&amp;C Red #40 and Blue #1, Citric Acid, Sodium Benzoate (Preservative)], Locust Bean Gum, Guar Gum, Carrageenan.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">S'Moores</span>
+              <div class="flavor-head"><span class="flavor-name">S’Moores</span></div>
               <p class="flavor-desc">Toasted marshmallow ice cream with a graham cracker ribbon and chocolate pieces.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Sulfites</span><span class="flavor-allergen">Wheat</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Sulfites</span><span class="flavor-allergen">Wheat</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Graham Cracker Crumb [(Unbleached Unenriched Wheat Flour, Whole Wheat/Graham Flour, Palm and Palm Kernel Oil, Molasses, Honey, Salt, Sodium Bicarbonate), Cottonseed Oil, Confectioner Sugar, Coconut Oil, Salt, Soy Lecithin, Natural Flavor, and Cinnamon], Cornstarch, Coconut Oil, Cocoa Processed with Alkali, Cocoa, Soy Lecithin (an Emulsifier), Ethyl Alcohol, Propylene Glycol, Water, High Fructose Corn Syrup, Caramel Color, Natural Smoke Flavoring, Locust Bean Gum, Guar Gum, Carrageenan, Standardized with Dextrose.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Strawberry Cheesecake</span>
+              <div class="flavor-head"><span class="flavor-name">Strawberry Cheesecake</span></div>
               <p class="flavor-desc">Cheesecake ice cream with a strawberry ribbon and cheesecake pieces.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, High Fructose Corn Syrup, Strawberry Puree, Water, Locust Bean Gum, Citric Acid, Potassium Sorbate (a Preservative), FD&amp;C Red #40, Artificial Flavor, Xanthan Gum, Cream Cheese (Pasteurized Cream, Cheese Culture, Salt, Carob Bean Gum, Guar Gum), Enriched Flour [Flour, Niacin, Iron, Thiamine Mononitrate, Riboflavin, Folic Acid], Graham Flour, Partially Hydrogenated Soybean and/or Cottonseed Oils, Brown Sugar, Molasses, Natural Flavors, Leavening Agents (Sodium Bicarbonate, Ammonium Bicarbonate), Eggs, Liquid Soybean Oil, Whey, Vegetable Mono and Diglycerides, Soy Lecithin, Sodium Benzoate (as a Preservative), Beta Carotene, Vitamin A Palmitate Added, Powdered Sugar, Freeze Dried Key Lime Juice Concentrate, Maltodextrin, Silicon Dioxide (Prevents Caking), Ground Lemon Peel, Lemon Oil, Invert Sugar, Skim Milk, Carrageenan, Pure Vanilla.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Triple Cho-cow-late</span>
+              <div class="flavor-head"><span class="flavor-name">Triple Cho-cow-late</span></div>
               <p class="flavor-desc">Chocolate ice cream with a fudge swirl and brownie pieces.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Eggs</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Thick Fudge [Peanut Oil, Sugar, Cocoa (Processed with Alkali), Whey, Salt and Soy Lecithin], Brownie Pieces [Sugar, Vegetable Shortening (Partially Hydrogenated Soybean Oil), Whole Eggs, Wheat Flour, Cocoa (Processed with Alkali), Water, High Fructose Corn Syrup, Corn Starch, Salt, Natural Flavors], Skim Milk, Cocoa (Processed with Alkali), Locust Bean Gum, Guar Gum, Carrageenan, Standardized with Dextrose.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Udder Nutsense</span>
+              <div class="flavor-head"><span class="flavor-name">Udder Nutsense</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span></span></div>
               <p class="flavor-desc">Chocolate ice cream with chocolate covered almonds.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Almond</span><span class="flavor-allergen">Cashew</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Almond</span><span class="flavor-allergen">Cashew</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Chocolate Syrup [Water, Corn Syrup, Dutch Cocoa, Citric Acid, Salt, Vanilla, Potassium Sorbate (Preservative), Xanthan Gum], Chocolate Coated Roasted Almonds (Roasted Almonds [Roasted in Safflower Oil], Powdered Sugar [Sugar, Cornstarch], Partially Hydrogenated Coconut Oil, Coconut Oil, Cocoa Processed with Alkali, Salt, Soy Lecithin), Chocolate Covered Roasted Cashews (Cashews [Roasted in Cottonseed Oil], Powdered Sugar [Sugar, Cornstarch], Coconut Oil, Partially Hydrogenated Coconut Oil, Cocoa Processed with Alkali, Soy Lecithin, Salt), Nonfat Milk, Locust Bean Gum, Guar Gum, Carrageenan.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Vanilla Chocolate Chip</span>
+              <div class="flavor-head"><span class="flavor-name">Vanilla Chocolate Chip</span></div>
               <p class="flavor-desc">Premium vanilla ice cream with chocolate chips.</p>
+              <p class="flavor-pending">Ingredients and allergens coming soon.</p>
             </div>
           </div>
         </div>
 
-        <!-- Simply Pure -->
+        <!-- Simply line -->
         <div class="flavor-category" id="simply-flavors">
-          <span class="flavor-category-label">Simply Pure Line</span>
+          <span class="flavor-category-label">Simply Line</span>
           <div class="flavor-grid">
             <div class="flavor-card">
-              <span class="flavor-name">Simply Blue Moo</span>
-              <p class="flavor-desc">Delightfully blue and distinctively flavored 'Blue Moon' premium ice cream.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <div class="flavor-head"><span class="flavor-name">Simply Blue Moo</span><span class="flavor-badges"><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
+              <p class="flavor-desc">Delightfully blue and distinctively flavored "Blue Moon" premium ice cream.</p>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Nonfat Milk, Natural and Artificial Flavoring, Locust Bean Gum, Guar Gum, Carrageenan, Artificial Color (FD&amp;C Blue #1).</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Simply Cow-conut Cream</span>
+              <div class="flavor-head"><span class="flavor-name">Simply Chile Chocolate</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
+              <p class="flavor-desc">Creamy chocolate cinnamon ice cream with mild heat and chocolate flakes.</p>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Cornstarch, Coconut Oil, Cocoa (processed with alkali), Cocoa, Soy Lecithin (an emulsifier), Skim Milk, Natural Hot Pepper Flavor, Locust Bean Gum, Guar Gum, Carrageenan, Standardized with Dextrose, Cinnamon Extract.</p>
+              </details>
+            </div>
+            <div class="flavor-card">
+              <div class="flavor-head"><span class="flavor-name">Simply Cow-conut Cream</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Toasted coconut ice cream with praline coconut flakes.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Pralined Coconut (Sugar, Coconut Flake [Coconut, Sodium Metabisulfite, Sugar, Dextrose, Salt], Corn Syrup, Butter [Cream, Salt], Salt), Skim Milk, Natural Coconut Flavors (Water, Ethyl Alcohol, Propylene Glycol), Locust Bean Gum, Guar Gum, Carrageenan.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Simply Dutch Chocolate</span>
+              <div class="flavor-head"><span class="flavor-name">Simply Dutch Chocolate</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Premium dutch chocolate ice cream.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Nonfat Milk, Cocoa (processed with alkali), Locust Bean Gum, Guar Gum, Carrageenan.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Simply Grandpa's Vanilla</span>
+              <div class="flavor-head"><span class="flavor-name">Simply Grandpa’s Vanilla</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Premium vanilla ice cream just like Grandpa used to make.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Nonfat Milk, Vanilla, Locust Bean Gum, Guar Gum, Carrageenan.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Simply HayDay</span>
+              <div class="flavor-head"><span class="flavor-name">Simply HayDay</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Salted caramel ice cream with a salty caramel ribbon and roasted, salted peanuts.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanut</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanut</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Salty Caramel Variegate [Corn Syrup, Water, Sweetened Condensed Milk (Condensed Milk, Sugar), Sweetened Condensed Skim Milk (Condensed Skim Milk, Sugar), Sugar, Sea Salt, Pectin, Xanthan Gum, Sodium Bicarbonate], Peanuts, Cottonseed Oil, Salt, Skim Milk, Locust Bean Gum, Guar Gum, Carrageenan, Standardized with Dextrose, Natural &amp; Artificial Salted Caramel Flavor (Propylene Glycol, Water).</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Simply Lemon Blueberry</span>
+              <div class="flavor-head"><span class="flavor-name">Simply Lemon Blueberry</span><span class="flavor-badges"><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Tart lemon ice cream with a blueberry ribbon and cake pieces.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Blueberry Puree (Sugar, Modified Cornstarch, Natural Blueberry Flavor), Cake Pieces (Wheat Flour, Liquid Pasteurized Eggs, Margarine [Soybean Oil, Palm Oil, Water, Salt, Mono and Diglycerides, Soybean Lecithin, Natural Butter Flavor, Colored with Annatto, Vitamin A Palmitate Added], Corn Starch, Natural Flavors, Soy Lecithin, Salt), Natural Flavors, Turmeric Extract (Color), Locust Bean Gum, Guar Gum, Carrageenan.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Simply Orange Pineapple</span>
+              <div class="flavor-head"><span class="flavor-name">Simply Orange Pineapple</span><span class="flavor-badges"><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Orange pineapple ice cream with pineapple pieces.</p>
+              <p class="flavor-pending">Ingredients and allergens coming soon.</p>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Simply Strawberry Patch</span>
+              <div class="flavor-head"><span class="flavor-name">Simply Strawberry Patch</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Strawberry ice cream with real strawberries.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Skim Milk, Sliced Strawberries, Natural Flavors, Vanilla, Red Beet Juice Concentrate (Color), Corn Starch, Locust Bean Gum, Guar Gum, Carrageenan, Standardized with Dextrose.</p>
+              </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Simply Super Cow</span>
+              <div class="flavor-head"><span class="flavor-name">Simply Super Cow</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Blue Moo, Wild Cherry and Fresh Lemon ice cream swirled for pure nostalgia.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Skim Milk, Sugar, Locust Bean Gum, Guar Gum, Carrageenan, Standardized with Dextrose, Spirulina Extract (Color), Natural Flavors, Turmeric Extract (Color), Red Beet Juice Concentrate (Color).</p>
+              </details>
             </div>
           </div>
         </div>
@@ -337,15 +491,23 @@
           <span class="flavor-category-label">Seasonal Flavors</span>
           <div class="flavor-grid">
             <div class="flavor-card">
-              <span class="flavor-name">Peppermint Stick</span>
+              <div class="flavor-head"><span class="flavor-name">Peppermint Stick</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Wheat free: no wheat in the allergen list"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Wheat free</span></span></span></div>
               <p class="flavor-desc">Mint ice cream with red and green crushed peppermint candies.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Cream, Milk, Skim Milk, Sugar, Locust Bean Gum, Guar Gum, Carrageenan, Standardized with Dextrose, Peppermint Stick Pieces (Sugar, Corn Syrup, Partially Hydrogenated Vegetable Oil [May Contain One or More of the Following Oils: Palm Kernel, Soybean, Cottonseed], Natural Flavor, Soy Lecithin, Artificial Color [Red 40, Yellow 5, Blue 1]), Natural Flavor (Propylene Glycol, Alcohol, and Water), Artificial Color (Red 40 &amp; Blue 1).</p>
+              </details>
               <span class="flavor-seasonal">Seasonal</span>
             </div>
             <div class="flavor-card">
-              <span class="flavor-name">Pumpkin Cheesecake</span>
+              <div class="flavor-head"><span class="flavor-name">Pumpkin Cheesecake</span></div>
               <p class="flavor-desc">Pumpkin ice cream with cheesecake pieces.</p>
-              <div class="flavor-allergens"><span class="flavor-allergen">Eggs</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
+              <details class="flavor-ingredients">
+                <summary>Ingredients</summary>
+                <p>Milk, Cream, Sugar, Cheesecake Pieces [Cream Cheese (Pasteurized Cream, Cheese Culture, Salt, Carob Bean Gum, Guar Gum), Graham Cracker Crumbs (Enriched Flour {Flour, Niacin, Iron, Thiamin Mononitrate, Riboflavin, Folic Acid}, Graham Flour, Partially Hydrogenated Soybean and/or Cottonseed Oils, Sugar, Brown Sugar, Molasses, Salt, Natural and Artificial Flavors, Leavening Agents {Sodium Bicarbonate, Ammonium Bicarbonate}), Sugar, Eggs, Margarine (Liquid Soybean Oil, Partially Hydrogenated Soybean Oil, Water, Salt, Whey, Vegetable Mono and Diglycerides, Soy Lecithin, Sodium Benzoate {a Preservative}, Artificial Flavor, Beta Carotene, Vitamin A Palmitate Added), Cream, Powdered Sugar, Enriched Bleached Flour (Bleached Wheat Flour, Niacin, Reduced Iron, Thiamin Mononitrate, Folic Acid, Riboflavin), Lime Flavoring (Freeze Dried Key Lime Juice Concentrate, Maltodextrin, Silicon Dioxide {Prevents Caking}), Lemon Flavoring (Ground Lemon Peel, Sugar, Lemon Oil), Xanthan Gum, Pure Vanilla], Pumpkin Flavoring [Pumpkin, High Fructose Corn Syrup, Brown Sugar, Sweetened Condensed Milk, Water, Caramel Color, Spices, Natural and Artificial Flavor, Potassium Sorbate and Sodium Benzoate (Preservatives)], Nonfat Milk, Locust Bean Gum, Guar Gum, Carrageenan.</p>
+              </details>
               <span class="flavor-seasonal">Seasonal</span>
             </div>
           </div>

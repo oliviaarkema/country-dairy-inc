@@ -133,6 +133,34 @@
       .flavor-pair { grid-template-columns: 1fr; }
       .flavor-photo { width: 110px; }
     }
+    /* ── Variety cards: each size we bottle, standing at roughly its real height ── */
+    .milk-promise { font-size: 1.15rem; font-weight: 700; color: var(--green-dark); margin: -0.75rem 0 1.75rem; }
+    .milk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; align-items: start; }
+    .milk-card { background: var(--white); border-radius: 24px; padding: 1.5rem 1.75rem 1.75rem; display: flex; flex-direction: column; gap: 0.35rem; }
+    .pkg-row {
+      display: flex; align-items: flex-end; justify-content: center; gap: 0.75rem;
+      height: 290px; padding: 1rem 1rem 0.75rem; margin-bottom: 1rem;
+      background: var(--sky-hero); border-radius: 18px;
+    }
+    .pkg { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; height: 100%; justify-content: flex-end; min-width: 0; }
+    .pkg img { width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 8px 8px rgba(0,0,0,0.15)); }
+    .pkg-gallon img { height: 100%; }
+    .pkg-half-gallon img { height: 86%; }
+    .pkg-quart img { height: 68%; }
+    .pkg-pint img { height: 54%; }
+    .pkg figcaption { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--green-dark); }
+    .milk-card h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); }
+    .nutrition { margin-top: 0.9rem; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 0.8rem; }
+    .nutrition summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green-dark); }
+    .nutrition summary::-webkit-details-marker { display: none; }
+    .nutrition summary::after { content: '+'; font-size: 1.15rem; line-height: 1; }
+    .nutrition[open] summary::after { content: '−'; }
+    .nutrition-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .nutrition-grid figure { margin: 0; }
+    .nutrition-grid img { width: 100%; height: auto; border: 1px solid rgba(0,0,0,0.08); border-radius: 8px; background: #fff; }
+    .nutrition-grid figcaption { margin-top: 0.35rem; font-size: 0.85rem; font-weight: 700; color: #4a4744; }
+    @media (max-width: 860px) { .milk-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 500px) { .pkg-row { height: 200px; gap: 0.4rem; padding-inline: 0.5rem; } .pkg figcaption { font-size: 0.7rem; } }
     /* ── Variety photos ── */
     .variant-photo {
       position: relative; display: block;
@@ -172,6 +200,7 @@
           <ul class="sub-menu" role="list">
             <li><a href="../products/milk.html">Milk</a></li>
             <li><a href="../products/heavy-whipping-cream.html">Cream</a></li>
+            <li><a href="../products/eggnog.html">Egg Nog</a></li>
             <li><a href="../products/ice-cream.html">Ice Cream</a></li>
             <li><a href="../products/sour-cream.html">Cultured Products</a></li>
             <li><a href="../products/butter.html">Butter</a></li>
@@ -196,6 +225,7 @@
           <ul class="drawer-sub">
             <li><a href="../products/milk.html">Milk</a></li>
             <li><a href="../products/heavy-whipping-cream.html">Cream</a></li>
+            <li><a href="../products/eggnog.html">Egg Nog</a></li>
             <li><a href="../products/ice-cream.html">Ice Cream</a></li>
             <li><a href="../products/sour-cream.html">Cultured Products</a></li>
             <li><a href="../products/butter.html">Butter</a></li>
@@ -223,40 +253,85 @@
     </svg>
   </header>
 
-    <!-- Variants -->
+    <!-- Varieties: every size we bottle, with nutrition facts -->
     <section class="variants-section section-pad">
       <div class="inner">
         <span class="variants-label">Available varieties</span>
-        <div class="variants-grid">
-
-          <div class="variant-row">
-            <span class="variant-photo"><img src="../assets/images/products/fat-free-gallon.png" alt="Country Dairy Fat free milk gallon" /></span>
-            <span class="variant-type">Fat Free</span>
-            <span class="variant-sizes">Half Gallon &middot; Gallon</span>
-            <span class="variant-note">0% milkfat</span>
-          </div>
-
-          <div class="variant-row">
-            <span class="variant-photo"><img src="../assets/images/products/milk-1.png" alt="Country Dairy 1% low fat milk gallon" /></span>
-            <span class="variant-type">1% Low Fat</span>
-            <span class="variant-sizes">Half Pint &middot; Gallon</span>
-            <span class="variant-note">1% milkfat</span>
-          </div>
-
-          <div class="variant-row">
-            <span class="variant-photo"><img src="../assets/images/products/milk-2.png" alt="Country Dairy 2% reduced fat milk gallon" /></span>
-            <span class="variant-type">2% Reduced Fat</span>
-            <span class="variant-sizes">Pint &middot; Quart &middot; Half Gallon &middot; Gallon</span>
-            <span class="variant-note">2% milkfat</span>
-          </div>
-
-          <div class="variant-row">
-            <span class="variant-photo"><img src="../assets/images/products/whole-milk-gallon.png" alt="Country Dairy Vitamin D whole milk gallon" /></span>
-            <span class="variant-type">Vitamin D Whole</span>
-            <span class="variant-sizes">Pint &middot; Quart &middot; Half Gallon &middot; Gallon</span>
+        <p class="milk-promise">Certified Non-GMO, with no artificial growth hormones.</p>
+        <div class="milk-grid">
+          <article class="milk-card">
+            <div class="pkg-row">
+                <figure class="pkg pkg-gallon"><img src="../assets/images/packages/whole-gallon.png" alt="Country Dairy Vitamin D Whole Milk, gallon" loading="lazy" /><figcaption>Gal</figcaption></figure>
+                <figure class="pkg pkg-half-gallon"><img src="../assets/images/packages/whole-half-gallon.png" alt="Country Dairy Vitamin D Whole Milk, half gallon" loading="lazy" /><figcaption>½ Gal</figcaption></figure>
+                <figure class="pkg pkg-quart"><img src="../assets/images/packages/whole-quart.png" alt="Country Dairy Vitamin D Whole Milk, quart" loading="lazy" /><figcaption>Qt</figcaption></figure>
+                <figure class="pkg pkg-pint"><img src="../assets/images/packages/whole-pint.png" alt="Country Dairy Vitamin D Whole Milk, pint" loading="lazy" /><figcaption>Pt</figcaption></figure>
+            </div>
+            <h3>Vitamin D Whole Milk</h3>
+            <span class="variant-sizes">Gallon &middot; Half Gallon &middot; Quart &middot; Pint</span>
             <span class="variant-note">3.25% milkfat</span>
-          </div>
+            <details class="nutrition">
+              <summary>Nutrition Facts</summary>
+              <div class="nutrition-grid">
+                  <figure><img src="../assets/images/nutrition/whole-gallon.png" alt="Nutrition facts for Vitamin D Whole Milk, gallon" loading="lazy" /><figcaption>Gallon</figcaption></figure>
+                  <figure><img src="../assets/images/nutrition/whole-half-gallon.png" alt="Nutrition facts for Vitamin D Whole Milk, half gallon" loading="lazy" /><figcaption>Half Gallon</figcaption></figure>
+                  <figure><img src="../assets/images/nutrition/whole-quart.png" alt="Nutrition facts for Vitamin D Whole Milk, quart" loading="lazy" /><figcaption>Quart</figcaption></figure>
+                  <figure><img src="../assets/images/nutrition/whole-pint.png" alt="Nutrition facts for Vitamin D Whole Milk, pint" loading="lazy" /><figcaption>Pint</figcaption></figure>
+              </div>
+            </details>
+          </article>
 
+          <article class="milk-card">
+            <div class="pkg-row">
+                <figure class="pkg pkg-gallon"><img src="../assets/images/packages/2pct-gallon.png" alt="Country Dairy 2% Reduced Fat Milk, gallon" loading="lazy" /><figcaption>Gal</figcaption></figure>
+                <figure class="pkg pkg-half-gallon"><img src="../assets/images/packages/2pct-half-gallon.png" alt="Country Dairy 2% Reduced Fat Milk, half gallon" loading="lazy" /><figcaption>½ Gal</figcaption></figure>
+                <figure class="pkg pkg-quart"><img src="../assets/images/packages/2pct-quart.png" alt="Country Dairy 2% Reduced Fat Milk, quart" loading="lazy" /><figcaption>Qt</figcaption></figure>
+                <figure class="pkg pkg-pint"><img src="../assets/images/packages/2pct-pint.png" alt="Country Dairy 2% Reduced Fat Milk, pint" loading="lazy" /><figcaption>Pt</figcaption></figure>
+            </div>
+            <h3>2% Reduced Fat Milk</h3>
+            <span class="variant-sizes">Gallon &middot; Half Gallon &middot; Quart &middot; Pint</span>
+            <span class="variant-note">2% milkfat</span>
+            <details class="nutrition">
+              <summary>Nutrition Facts</summary>
+              <div class="nutrition-grid">
+                  <figure><img src="../assets/images/nutrition/2pct-gallon.png" alt="Nutrition facts for 2% Reduced Fat Milk, gallon" loading="lazy" /><figcaption>Gallon</figcaption></figure>
+                  <figure><img src="../assets/images/nutrition/2pct-half-gallon.png" alt="Nutrition facts for 2% Reduced Fat Milk, half gallon" loading="lazy" /><figcaption>Half Gallon</figcaption></figure>
+                  <figure><img src="../assets/images/nutrition/2pct-quart.png" alt="Nutrition facts for 2% Reduced Fat Milk, quart" loading="lazy" /><figcaption>Quart</figcaption></figure>
+                  <figure><img src="../assets/images/nutrition/2pct-pint.png" alt="Nutrition facts for 2% Reduced Fat Milk, pint" loading="lazy" /><figcaption>Pint</figcaption></figure>
+              </div>
+            </details>
+          </article>
+
+          <article class="milk-card">
+            <div class="pkg-row">
+                <figure class="pkg pkg-gallon"><img src="../assets/images/packages/1pct-gallon.png" alt="Country Dairy 1% Low Fat Milk, gallon" loading="lazy" /><figcaption>Gal</figcaption></figure>
+            </div>
+            <h3>1% Low Fat Milk</h3>
+            <span class="variant-sizes">Gallon</span>
+            <span class="variant-note">1% milkfat</span>
+            <details class="nutrition">
+              <summary>Nutrition Facts</summary>
+              <div class="nutrition-grid">
+                  <figure><img src="../assets/images/nutrition/1pct-gallon.png" alt="Nutrition facts for 1% Low Fat Milk, gallon" loading="lazy" /><figcaption>Gallon</figcaption></figure>
+              </div>
+            </details>
+          </article>
+
+          <article class="milk-card">
+            <div class="pkg-row">
+                <figure class="pkg pkg-gallon"><img src="../assets/images/packages/fat-free-gallon.png" alt="Country Dairy Fat Free Milk, gallon" loading="lazy" /><figcaption>Gal</figcaption></figure>
+                <figure class="pkg pkg-half-gallon"><img src="../assets/images/packages/fat-free-half-gallon.png" alt="Country Dairy Fat Free Milk, half gallon" loading="lazy" /><figcaption>½ Gal</figcaption></figure>
+            </div>
+            <h3>Fat Free Milk</h3>
+            <span class="variant-sizes">Gallon &middot; Half Gallon</span>
+            <span class="variant-note">0% milkfat</span>
+            <details class="nutrition">
+              <summary>Nutrition Facts</summary>
+              <div class="nutrition-grid">
+                  <figure><img src="../assets/images/nutrition/fat-free-gallon.png" alt="Nutrition facts for Fat Free Milk, gallon" loading="lazy" /><figcaption>Gallon</figcaption></figure>
+                  <figure><img src="../assets/images/nutrition/fat-free-half-gallon.png" alt="Nutrition facts for Fat Free Milk, half gallon" loading="lazy" /><figcaption>Half Gallon</figcaption></figure>
+              </div>
+            </details>
+          </article>
         </div>
       </div>
     </section>
@@ -265,24 +340,42 @@
     <section class="flavored-section" aria-label="Flavored milk">
       <div class="inner">
         <span class="variants-label">Flavored milk</span>
-        <div class="flavor-pair">
-
-          <article class="flavor-feature">
-            <span class="flavor-photo"><img src="../assets/images/products/chocolate-pint.png" alt="Country Dairy Dutch Chocolate Milk, 1 pint" /></span>
-            <div>
-              <h3>Dutch Chocolate Milk</h3>
-              <span class="variant-sizes">Half Pint &middot; Pint &middot; Quart &middot; Half Gallon &middot; Gallon</span>
+        <div class="milk-grid">
+          <article class="milk-card">
+            <div class="pkg-row">
+                <figure class="pkg pkg-gallon"><img src="../assets/images/packages/chocolate-gallon.png" alt="Country Dairy Dutch Chocolate Milk, gallon" loading="lazy" /><figcaption>Gal</figcaption></figure>
+                <figure class="pkg pkg-half-gallon"><img src="../assets/images/packages/chocolate-half-gallon.png" alt="Country Dairy Dutch Chocolate Milk, half gallon" loading="lazy" /><figcaption>½ Gal</figcaption></figure>
+                <figure class="pkg pkg-quart"><img src="../assets/images/packages/chocolate-quart.png" alt="Country Dairy Dutch Chocolate Milk, quart" loading="lazy" /><figcaption>Qt</figcaption></figure>
+                <figure class="pkg pkg-pint"><img src="../assets/images/packages/chocolate-pint.png" alt="Country Dairy Dutch Chocolate Milk, pint" loading="lazy" /><figcaption>Pt</figcaption></figure>
             </div>
+            <h3>Dutch Chocolate Milk</h3>
+            <span class="variant-sizes">Gallon &middot; Half Gallon &middot; Quart &middot; Pint</span>
+            
+            <details class="nutrition">
+              <summary>Nutrition Facts</summary>
+              <div class="nutrition-grid">
+                  <figure><img src="../assets/images/nutrition/chocolate-gallon.png" alt="Nutrition facts for Dutch Chocolate Milk, gallon" loading="lazy" /><figcaption>Gallon</figcaption></figure>
+                  <figure><img src="../assets/images/nutrition/chocolate-half-gallon.png" alt="Nutrition facts for Dutch Chocolate Milk, half gallon" loading="lazy" /><figcaption>Half Gallon</figcaption></figure>
+                  <figure><img src="../assets/images/nutrition/chocolate-quart.png" alt="Nutrition facts for Dutch Chocolate Milk, quart" loading="lazy" /><figcaption>Quart</figcaption></figure>
+                  <figure><img src="../assets/images/nutrition/chocolate-pint.png" alt="Nutrition facts for Dutch Chocolate Milk, pint" loading="lazy" /><figcaption>Pint</figcaption></figure>
+              </div>
+            </details>
           </article>
 
-          <article class="flavor-feature">
-            <span class="flavor-photo"><img src="../assets/images/products/strawberry-pint.png" alt="Country Dairy Strawberry Milk, 1 pint" /></span>
-            <div>
-              <h3>Strawberry Milk</h3>
-              <span class="variant-sizes">Pint</span>
+          <article class="milk-card">
+            <div class="pkg-row">
+                <figure class="pkg pkg-pint"><img src="../assets/images/packages/strawberry-pint.png" alt="Country Dairy Strawberry Whole Milk, pint" loading="lazy" /><figcaption>Pt</figcaption></figure>
             </div>
+            <h3>Strawberry Whole Milk</h3>
+            <span class="variant-sizes">Pint</span>
+            
+            <details class="nutrition">
+              <summary>Nutrition Facts</summary>
+              <div class="nutrition-grid">
+                  <figure><img src="../assets/images/nutrition/strawberry-pint.png" alt="Nutrition facts for Strawberry Whole Milk, pint" loading="lazy" /><figcaption>Pint</figcaption></figure>
+              </div>
+            </details>
           </article>
-
         </div>
         <p class="bulk-note">Bulk and food service sizes are available for schools and institutions.</p>
       </div>
