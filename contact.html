@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact — Country Dairy</title>
   <meta name="description" content="Get in touch with Country Dairy. Visit our farm store in New Era, Michigan, or send us a message." />
-  <link rel="stylesheet" href="css/styles.css?v=20261135" />
+  <link rel="stylesheet" href="css/styles.css?v=20261137" />
   <style>
 
     /* ── Page base ── */
@@ -403,12 +403,17 @@
     .map-placeholder {
       width: 100%;
       height: clamp(260px, 36vw, 480px);
-      background: #0f1a10;
+      background: var(--green-dark) url('assets/images/farm/office.jpg') 50% 70% / cover no-repeat;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
+    }
+    .map-placeholder::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(11, 103, 34, 0.86);
     }
     .map-overlay {
       position: relative; z-index: 1;
@@ -903,7 +908,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261135"></script>
+  <script src="js/main.js?v=20261137"></script>
   <script>
     /* ── Sync inquiry radio → hidden input ── */
     document.querySelectorAll('input[name="inquiry"]').forEach(radio => {

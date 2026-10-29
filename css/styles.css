@@ -1477,3 +1477,47 @@ footer .footer-certs img {
   .info-intro { grid-template-columns: 1fr; }
   .steps, .info-cards.four { grid-template-columns: 1fr; }
 }
+
+/* ── Photo texture band: farm photo under a dark green wash ── */
+.photo-band {
+  position: relative;
+  color: var(--white);
+  background: var(--green-dark) var(--photo) center / cover no-repeat;
+  isolation: isolate;
+}
+.photo-band::before {
+  content: '';
+  position: absolute; inset: 0; z-index: -1;
+  background: rgba(11, 103, 34, 0.86);
+}
+.photo-band .section-title, .photo-band h2, .photo-band h3, .photo-band p { color: var(--white); }
+.photo-band .pill-green { background: var(--white); color: var(--green-dark); border-color: var(--white); }
+.photo-band .pill-green:hover { background: var(--green); color: var(--white); border-color: var(--green); }
+.photo-band .pill-white { background: transparent; color: var(--white); border-color: var(--white); }
+.photo-band .pill-white:hover { background: var(--white); color: var(--green-dark); }
+
+/* ── Photo mosaic ── */
+.mosaic {
+  list-style: none; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(160px, 18vw, 260px);
+  gap: clamp(0.6rem, 1.2vw, 1rem);
+}
+.mosaic li { position: relative; border-radius: 20px; overflow: hidden; background: var(--cream-mid); }
+.mosaic figure { margin: 0; height: 100%; }
+.mosaic li.tall { grid-row: span 2; }
+.mosaic li.wide { grid-column: span 2; }
+.mosaic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.mosaic li:hover img { transform: scale(1.04); }
+.mosaic figcaption {
+  position: absolute; left: 0.75rem; bottom: 0.75rem;
+  padding: 0.35rem 0.85rem; border-radius: 999px;
+  background: rgba(255,255,255,0.92); color: var(--green-dark);
+  font-weight: 700; font-size: 0.85rem;
+}
+@media (max-width: 760px) {
+  .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 180px; }
+  .mosaic li.wide { grid-column: span 2; }
+}
+@media (prefers-reduced-motion: reduce) { .mosaic img { transition: none; } }

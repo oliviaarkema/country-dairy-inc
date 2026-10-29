@@ -5,9 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Our Herd — Country Dairy</title>
   <meta name="description" content="Meet the Holstein herd behind every bottle of Country Dairy milk, raised on our family farm in New Era, Michigan." />
-  <link rel="stylesheet" href="../css/styles.css?v=20261135" />
+  <link rel="stylesheet" href="../css/styles.css?v=20261137" />
   <style>
-    .info-photo img { object-position: 50% 62%; }
+    .info-photo img { object-position: 50% 30%; }
+    .lely-link {
+      display: inline-flex; align-items: center; gap: 1rem;
+      margin-top: 1.5rem; padding: 0.6rem 1.4rem 0.6rem 0.8rem;
+      background: var(--white); border-radius: 999px;
+      color: var(--green-dark); font-weight: 700;
+      transition: transform 0.2s;
+    }
+    .lely-link:hover { transform: translateY(-2px); }
+    .lely-link:hover span { text-decoration: underline; }
+    .lely-link img { width: 64px; height: auto; }
+    .why-lely {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: clamp(1.5rem, 4vw, 3rem); align-items: center;
+      margin-top: clamp(1rem, 2vw, 1.5rem);
+      background: var(--white); border-radius: 24px;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+    }
+    .why-lely h3 { font-family: var(--serif); font-size: 1.6rem; color: var(--ink); margin-bottom: 0.6rem; }
+    .why-lely p { font-size: 1.05rem; line-height: 1.55; }
+    @media (max-width: 760px) { .why-lely { grid-template-columns: 1fr; } }
+    .lely-link .icon { width: 1em; height: 1em; fill: currentColor; vertical-align: -0.12em; }
   </style>
 </head>
 <body>
@@ -28,6 +49,9 @@
     <symbol id="i-shield" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2 4 5v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V5l-8-3zm-1.2 13.6-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4z"/></symbol>
     <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M9 2h6v3l2 3v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8l2-3z"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><circle cx="4.5" cy="6" r="1.8"/><circle cx="4.5" cy="12" r="1.8"/><circle cx="4.5" cy="18" r="1.8"/><rect x="8.5" y="5" width="13" height="2.2" rx="1.1"/><rect x="8.5" y="10.9" width="13" height="2.2" rx="1.1"/><rect x="8.5" y="16.9" width="13" height="2.2" rx="1.1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 4.5h-2v6.3l4.6 2.8 1-1.7-3.6-2.2z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.2 10.6 20C5.4 15.3 2 12.2 2 8.4 2 5.3 4.4 3 7.4 3c1.7 0 3.4.8 4.6 2.1C13.2 3.8 14.9 3 16.6 3 19.6 3 22 5.3 22 8.4c0 3.8-3.4 6.9-8.6 11.6z"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3a10 10 0 0 0-8.7 15h17.4A10 10 0 0 0 12 3zm4.6 4.8-3.3 5.6a1.8 1.8 0 1 1-1.8-1.1z"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.5A7.5 7.5 0 0 0 4.5 9c0 5.5 7.5 13.5 7.5 13.5S19.5 14.5 19.5 9A7.5 7.5 0 0 0 12 1.5zm0 4.7a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></symbol>
     <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></symbol>
@@ -97,7 +121,7 @@
 
   <section class="section">
     <div class="inner info-intro">
-      <figure class="info-photo reveal"><img src="../assets/images/Princess.jpg" alt="A Holstein cow grazing along the fence in the pasture at Country Dairy" /></figure>
+      <figure class="info-photo reveal"><img src="../assets/images/farm/cow-barbie.jpg" alt="Barbie, a Holstein cow in the Country Dairy barn" /></figure>
       <div class="reveal">
         <h2 class="section-title left">Our cows, our milk</h2>
         <p class="lead">Every bottle of Country Dairy milk comes from our own Holstein herd, raised right here on the farm.</p>
@@ -140,7 +164,69 @@
     </div>
   </section>
 
-  <section class="section info-cta">
+  <section class="section robot-band">
+    <div class="inner">
+      <div class="info-head reveal">
+        <h2 class="section-title">Milked on their own schedule</h2>
+        <p>Every one of our barns uses Lely robotic milking systems. Instead of waiting in line at set times, our cows walk up to the robot whenever they&rsquo;re ready, day or night.</p>
+        <a href="https://www.lelyna.com/us/solutions/milking/" target="_blank" rel="noopener" class="lely-link">
+          <img src="../assets/images/partners/lely.svg" alt="Lely" width="116" height="72" />
+          <span>Learn about Lely robotic milking <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+      <ul class="info-cards" role="list">
+        <li class="info-card reveal">
+          <span class="icon-badge"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <h3>Any time, day or night</h3>
+          <p>The robot is open around the clock, so each cow chooses when she&rsquo;s milked.</p>
+        </li>
+        <li class="info-card reveal">
+          <span class="icon-badge"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+          <h3>Less stress</h3>
+          <p>No crowded holding pens or rushed schedules. Cows that set their own routine stay calm and comfortable.</p>
+        </li>
+        <li class="info-card reveal">
+          <span class="icon-badge"><svg aria-hidden="true"><use href="#i-gauge"/></svg></span>
+          <h3>More milk</h3>
+          <p>Relaxed cows milked on their own rhythm produce more, and the robot tracks each cow&rsquo;s health and output with every visit.</p>
+        </li>
+      </ul>
+
+      <div class="why-lely reveal">
+        <div>
+          <h3>Why we chose Lely</h3>
+          <p>Lely builds its robots around &ldquo;free cow traffic&rdquo;: the cow, not the clock, decides when she eats, drinks, rests and is milked. That fits how we&rsquo;ve always wanted to care for our herd.</p>
+        </div>
+        <ul class="checklist" role="list">
+          <li>Each cow is treated as an individual, right down to how each quarter of her udder is milked.</li>
+          <li>Every visit gives us a daily check on her health, so we can catch problems early.</li>
+          <li>Milk is handled gently and kept cold from the start to protect its quality.</li>
+          <li>Comfortable, healthy cows live longer, more productive lives.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section info-band">
+    <div class="inner">
+      <div class="info-head reveal">
+        <h2 class="section-title">Meet a few of the girls</h2>
+      </div>
+      <ul class="mosaic reveal" role="list">
+        <li class="tall"><figure><img src="../assets/images/farm/cow-lucy.jpg" alt="Lucy, a Holstein cow, at the feed bunk" loading="lazy" /><figcaption>Lucy</figcaption></figure></li>
+        <li class="wide"><figure><img src="../assets/images/farm/feed-bunk.jpg" alt="A row of Holstein cows eating at the feed bunk in the barn" loading="lazy" style="object-position: 50% 45%" /><figcaption>Dinnertime</figcaption></figure></li>
+        <li class="tall"><figure><img src="../assets/images/farm/calf-13887.jpg" alt="A young Holstein calf in its pen" loading="lazy" style="object-position: 50% 30%" /><figcaption>Our calves</figcaption></figure></li>
+        <li><figure><img src="../assets/images/farm/cow-resting.jpg" alt="A Holstein cow resting on fresh bedding" loading="lazy" style="object-position: 50% 35%" /></figure></li>
+        <li><figure><img src="../assets/images/farm/calf-hutch.jpg" alt="A calf peeking out of its pen beside water and feed buckets" loading="lazy" style="object-position: 50% 55%" /></figure></li>
+        <li><figure><img src="../assets/images/farm/cow-12228.jpg" alt="A Holstein cow standing in the free-stall barn" loading="lazy" style="object-position: 50% 35%" /></figure></li>
+        <li><figure><img src="../assets/images/farm/calf-milk-taxi.jpg" alt="Filling a Milk Taxi to feed the calves" loading="lazy" style="object-position: 50% 30%" /><figcaption>Feeding the calves</figcaption></figure></li>
+        <li><figure><img src="../assets/images/farm/cow-30327.jpg" alt="A Holstein cow with a white blaze looking toward the camera" loading="lazy" style="object-position: 50% 60%" /></figure></li>
+        <li><figure><img src="../assets/images/farm/barn-cows-gate.jpg" alt="Cows looking out of the Country Dairy barn under the farm's sign" loading="lazy" style="object-position: 50% 60%" /></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section info-cta photo-band" style="--photo: url('../assets/images/farm/barn-cows-gate.jpg')">
     <div class="inner reveal">
       <h2 class="section-title">Come say hello</h2>
       <p>The best way to meet our herd is to visit the farm in New Era.</p>
@@ -188,6 +274,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261135"></script>
+  <script src="../js/main.js?v=20261137"></script>
 </body>
 </html>
