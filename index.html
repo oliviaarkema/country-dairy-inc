@@ -32,7 +32,14 @@
         <img src="logo.png" alt="Country Dairy" />
       </a>
       <ul class="nav-links" role="list">
-        <li><a href="our-story.html">Our Story</a></li>
+        <li class="has-sub">
+          <a href="our-story.html" aria-haspopup="true">Our Story <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></a>
+          <ul class="sub-menu" role="list">
+            <li><a href="farming/">Our Farm</a></li>
+            <li><a href="cows/">Our Herd</a></li>
+            <li><a href="dairyplant/">Our Dairy Plant</a></li>
+          </ul>
+        </li>
         <li class="has-sub">
           <a href="products.html" aria-haspopup="true">Products <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></a>
           <ul class="sub-menu" role="list">
@@ -57,7 +64,14 @@
     </div>
     <div class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation">
       <ul>
-        <li><a href="our-story.html">Our Story</a></li>
+        <li>
+          <a href="our-story.html">Our Story</a>
+          <ul class="drawer-sub">
+            <li><a href="farming/">Our Farm</a></li>
+            <li><a href="cows/">Our Herd</a></li>
+            <li><a href="dairyplant/">Our Dairy Plant</a></li>
+          </ul>
+        </li>
         <li>
           <a href="products.html">Products</a>
           <ul class="drawer-sub">
@@ -81,7 +95,7 @@
 
     <div class="inner hero-grid">
       <div class="hero-copy">
-        <h1>Family farmed since 1907.</h1>
+        <h1>Simply Delightful Michigan Dairy Products</h1>
         <p>Milk, cream and ice cream from our own Holstein herd in New Era, Michigan.</p>
         <div class="btn-row">
           <a href="#products" class="pill pill-green pill-lg">
