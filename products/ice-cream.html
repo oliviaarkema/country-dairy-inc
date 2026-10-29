@@ -24,6 +24,12 @@
     .flavor-desc { margin-top: 0.4rem; font-size: 0.8rem; color: #555; line-height: 1.65; }
     .flavor-allergens { margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
     .flavor-allergen { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-dark); border: 1px solid rgba(11,103,34,0.22); padding: 0.18rem 0.45rem; }
+    /* photo across the top of each card */
+    div.flavor-card { overflow: hidden; }
+    .flavor-photo { display: block; aspect-ratio: 3 / 2; margin: -1.6rem -1.75rem 1.1rem; background: var(--cream-mid); }
+    .flavor-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .flavor-photo.is-pending { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; background: var(--sky-hero); color: var(--green-dark); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+    .flavor-photo.is-pending svg { width: 40px; height: 40px; fill: currentColor; opacity: 0.6; }
     .flavor-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
     .flavor-badges { display: flex; gap: 0.35rem; flex-shrink: 0; }
     .flavor-badge { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; }
@@ -195,6 +201,7 @@
           <span class="flavor-category-label">Year-Round Flavors</span>
           <div class="flavor-grid">
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/a-moos-mint.jpg" alt="A Moo’s Mint ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">A Moo’s Mint</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span></span></div>
               <p class="flavor-desc">Mint ice cream with fudge pieces and mint cups.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanut</span><span class="flavor-allergen">Soy</span></div>
@@ -204,6 +211,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/amooretto-cherry.jpg" alt="Amooretto Cherry ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Amooretto Cherry</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span></span></div>
               <p class="flavor-desc">Almond ice cream with a cherry brandy ribbon and fudge pieces.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Almond</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
@@ -213,6 +221,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/birthday-cake.jpg" alt="Birthday Cake ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Birthday Cake</span></div>
               <p class="flavor-desc">Angel food cake ice cream with a blue frosting ribbon and cake pieces.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Wheat</span></div>
@@ -222,6 +231,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/black-cherry.jpg" alt="Black Cherry ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Black Cherry</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span></span></div>
               <p class="flavor-desc">Black cherry ice cream with real Michigan cherries.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span></div>
@@ -231,6 +241,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/butter-churn-pecan.jpg" alt="Butter Churn Pecan ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Butter Churn Pecan</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span></span></div>
               <p class="flavor-desc">Rich butter pecan ice cream with pecan pieces.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Pecan</span><span class="flavor-allergen">Soy</span></div>
@@ -240,11 +251,13 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo is-pending"><svg aria-hidden="true"><use href="#i-cone"/></svg><span>Photo coming soon</span></span>
               <div class="flavor-head"><span class="flavor-name">Calf Tracks</span></div>
               <p class="flavor-desc">Premium vanilla ice cream with a fudge ribbon and chocolate peanut butter cups.</p>
               <p class="flavor-pending">Ingredients and allergens coming soon.</p>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/calfe-nated-cow.jpg" alt="Calfe-Nated Cow ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Calfe-Nated Cow</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span></span></div>
               <p class="flavor-desc">Rich coffee ice cream with chocolate covered coffee beans.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
@@ -254,11 +267,13 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo is-pending"><svg aria-hidden="true"><use href="#i-cone"/></svg><span>Photo coming soon</span></span>
               <div class="flavor-head"><span class="flavor-name">Cinnamoo Roll</span></div>
               <p class="flavor-desc">Cinnamon ice cream with a cinnamon swirl and cinnamon roll pieces.</p>
               <p class="flavor-pending">Ingredients and allergens coming soon.</p>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo is-pending"><svg aria-hidden="true"><use href="#i-cone"/></svg><span>Photo coming soon</span></span>
               <div class="flavor-head"><span class="flavor-name">Cow-conut Fudge</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span></span></div>
               <p class="flavor-desc">Toasted coconut ice cream with praline coconut flakes and fudge pieces.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span></div>
@@ -268,6 +283,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/hoofprints.jpg" alt="Hoofprints ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Hoofprints</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span></span></div>
               <p class="flavor-desc">Caramel ice cream with a caramel ribbon and caramel cups.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
@@ -277,11 +293,13 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo is-pending"><svg aria-hidden="true"><use href="#i-cone"/></svg><span>Photo coming soon</span></span>
               <div class="flavor-head"><span class="flavor-name">Lemon Cheesecake Bar</span></div>
               <p class="flavor-desc">Lemon ice cream with a graham cracker ribbon and cheesecake pieces.</p>
               <p class="flavor-pending">Ingredients and allergens coming soon.</p>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/mint-mookies.jpg" alt="Mint Mookies ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Mint Mookies</span></div>
               <p class="flavor-desc">Mint ice cream packed with chocolate sandwich cookie pieces.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
@@ -291,6 +309,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/moms-cookie-dough.jpg" alt="Mom’s Cookie Dough ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Mom’s Cookie Dough</span></div>
               <p class="flavor-desc">Cookie dough ice cream with chocolate chip cookie dough pieces.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
@@ -300,6 +319,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/mooey-gooey-fudge.jpg" alt="Mooey Gooey Fudge ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Mooey Gooey Fudge</span></div>
               <p class="flavor-desc">Premium vanilla ice cream with a fudge ribbon and chewy brownie pieces.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
@@ -309,6 +329,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/mookies-n-cream.jpg" alt="Mookies-n-Cream ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Mookies-n-Cream</span></div>
               <p class="flavor-desc">Premium vanilla ice cream with chocolate sandwich cookie pieces.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
@@ -318,11 +339,13 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo is-pending"><svg aria-hidden="true"><use href="#i-cone"/></svg><span>Photo coming soon</span></span>
               <div class="flavor-head"><span class="flavor-name">Moonster Cookie</span></div>
               <p class="flavor-desc">Peanut butter ice cream with candy-coated chocolate pieces.</p>
               <p class="flavor-pending">Ingredients and allergens coming soon.</p>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/nutty-java-moo.jpg" alt="Nutty Java Moo ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Nutty Java Moo</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span></span></div>
               <p class="flavor-desc">Coffee ice cream with chocolate covered almonds and chocolate covered coffee beans.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Almond</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
@@ -332,6 +355,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/peanut-udder-bliss.jpg" alt="Peanut ’udder Bliss ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Peanut ’udder Bliss</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span></span></div>
               <p class="flavor-desc">Peanut butter ice cream with a fudge ribbon and chocolate peanut butter cups.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanut</span><span class="flavor-allergen">Soy</span></div>
@@ -341,6 +365,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/raspberry-round-up.jpg" alt="Raspberry Round-Up ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Raspberry Round-Up</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span></span></div>
               <p class="flavor-desc">Raspberry ice cream with raspberry cups and fudge pieces.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanut</span><span class="flavor-allergen">Soy</span></div>
@@ -350,6 +375,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/smoores.jpg" alt="S’Moores ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">S’Moores</span></div>
               <p class="flavor-desc">Toasted marshmallow ice cream with a graham cracker ribbon and chocolate pieces.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Sulfites</span><span class="flavor-allergen">Wheat</span></div>
@@ -359,6 +385,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/strawberry-cheesecake.jpg" alt="Strawberry Cheesecake ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Strawberry Cheesecake</span></div>
               <p class="flavor-desc">Cheesecake ice cream with a strawberry ribbon and cheesecake pieces.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
@@ -368,6 +395,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/triple-cho-cow-late.jpg" alt="Triple Cho-cow-late ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Triple Cho-cow-late</span></div>
               <p class="flavor-desc">Chocolate ice cream with a fudge swirl and brownie pieces.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
@@ -377,6 +405,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/udder-nutsense.jpg" alt="Udder Nutsense ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Udder Nutsense</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span></span></div>
               <p class="flavor-desc">Chocolate ice cream with chocolate covered almonds.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Almond</span><span class="flavor-allergen">Cashew</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
@@ -386,6 +415,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo is-pending"><svg aria-hidden="true"><use href="#i-cone"/></svg><span>Photo coming soon</span></span>
               <div class="flavor-head"><span class="flavor-name">Vanilla Chocolate Chip</span></div>
               <p class="flavor-desc">Premium vanilla ice cream with chocolate chips.</p>
               <p class="flavor-pending">Ingredients and allergens coming soon.</p>
@@ -398,6 +428,7 @@
           <span class="flavor-category-label">Simply Line</span>
           <div class="flavor-grid">
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/blue-moo.jpg" alt="Simply Blue Moo ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Simply Blue Moo</span><span class="flavor-badges"><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Delightfully blue and distinctively flavored "Blue Moon" premium ice cream.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
@@ -407,6 +438,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/chile-chocolate.jpg" alt="Simply Chile Chocolate ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Simply Chile Chocolate</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Creamy chocolate cinnamon ice cream with mild heat and chocolate flakes.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span></div>
@@ -416,6 +448,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/cow-conut-cream.jpg" alt="Simply Cow-conut Cream ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Simply Cow-conut Cream</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Toasted coconut ice cream with praline coconut flakes.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Coconut</span><span class="flavor-allergen">Milk</span></div>
@@ -425,6 +458,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/dutch-chocolate.jpg" alt="Simply Dutch Chocolate ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Simply Dutch Chocolate</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Premium dutch chocolate ice cream.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span></div>
@@ -434,6 +468,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/grandpas-vanilla.jpg" alt="Simply Grandpa’s Vanilla ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Simply Grandpa’s Vanilla</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Premium vanilla ice cream just like Grandpa used to make.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span></div>
@@ -443,6 +478,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/hayday.jpg" alt="Simply HayDay ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Simply HayDay</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Salted caramel ice cream with a salty caramel ribbon and roasted, salted peanuts.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Peanut</span></div>
@@ -452,6 +488,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/lemon-blueberry.jpg" alt="Simply Lemon Blueberry ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Simply Lemon Blueberry</span><span class="flavor-badges"><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Tart lemon ice cream with a blueberry ribbon and cake pieces.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
@@ -461,11 +498,13 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo is-pending"><svg aria-hidden="true"><use href="#i-cone"/></svg><span>Photo coming soon</span></span>
               <div class="flavor-head"><span class="flavor-name">Simply Orange Pineapple</span><span class="flavor-badges"><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Orange pineapple ice cream with pineapple pieces.</p>
               <p class="flavor-pending">Ingredients and allergens coming soon.</p>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/strawberry-patch.jpg" alt="Simply Strawberry Patch ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Simply Strawberry Patch</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Strawberry ice cream with real strawberries.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span></div>
@@ -475,6 +514,7 @@
               </details>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/super-cow.jpg" alt="Simply Super Cow ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Simply Super Cow</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Blue Moo, Wild Cherry and Fresh Lemon ice cream swirled for pure nostalgia.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span></div>
@@ -491,6 +531,7 @@
           <span class="flavor-category-label">Seasonal Flavors</span>
           <div class="flavor-grid">
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/peppermint-stick.jpg" alt="Peppermint Stick ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Peppermint Stick</span><span class="flavor-badges"><span class="flavor-badge no-wheat" title="Gluten free"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg><span class="sr-only">Gluten free</span></span></span></div>
               <p class="flavor-desc">Mint ice cream with red and green crushed peppermint candies.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span></div>
@@ -501,6 +542,7 @@
               <span class="flavor-seasonal">Seasonal</span>
             </div>
             <div class="flavor-card">
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/pumpkin-cheesecake.jpg" alt="Pumpkin Cheesecake ice cream" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Pumpkin Cheesecake</span></div>
               <p class="flavor-desc">Pumpkin ice cream with cheesecake pieces.</p>
               <div class="flavor-allergens" aria-label="Allergens"><span class="flavor-contains">Contains</span><span class="flavor-allergen">Egg</span><span class="flavor-allergen">Milk</span><span class="flavor-allergen">Soy</span><span class="flavor-allergen">Wheat</span></div>
