@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sour Cream &amp; French Onion Dip — Country Dairy</title>
-  <link rel="stylesheet" href="../css/styles.css?v=20261123" />
+  <link rel="stylesheet" href="../css/styles.css?v=20261129" />
   <style>
     .product-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh; }
     .product-hero-img { background: var(--cream-mid); position: relative; overflow: hidden; }
@@ -26,6 +26,14 @@
     .variant-type { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; color: var(--black); }
     .variant-sizes { font-size: 0.78rem; color: var(--gray); letter-spacing: 0.03em; }
     .variant-note { font-size: 0.72rem; color: var(--green-dark); font-weight: 600; letter-spacing: 0.04em; margin-top: 0.2rem; }
+    .variants-section .inner { max-width: calc(760px + 2 * var(--pad)); }   /* two cards, label lined up above them */
+    .variants-grid { grid-template-columns: repeat(2, 1fr); }
+    .variant-photo {
+      position: relative; display: block;
+      width: 100%; max-width: 240px; aspect-ratio: 1; border-radius: 50%;
+      background: var(--sky-hero); margin: 0 auto 1.1rem;
+    }
+    .variant-photo img { position: absolute; inset: 20% 12%; width: 76%; height: 60%; object-fit: contain; }
     @media (max-width: 768px) { .product-hero { grid-template-columns: 1fr; min-height: auto; } .product-hero-img { aspect-ratio: 4/3; min-height: 280px; } .variants-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -114,19 +122,16 @@
         <span class="variants-label">Available varieties</span>
         <div class="variants-grid">
           <div class="variant-row">
+            <span class="variant-photo"><img src="../assets/images/products/sour-cream.png" alt="Country Dairy Sour Cream 16 oz tub" /></span>
             <span class="variant-type">Sour Cream</span>
             <span class="variant-sizes">16 oz</span>
             <span class="variant-note">Slow-cultured</span>
           </div>
           <div class="variant-row">
+            <span class="variant-photo"><img src="../assets/images/products/french-onion-dip.png" alt="Country Dairy French Onion Dip 16 oz tub" /></span>
             <span class="variant-type">French Onion Dip</span>
             <span class="variant-sizes">16 oz</span>
             <span class="variant-note">Ready to serve</span>
-          </div>
-          <div class="variant-row">
-            <span class="variant-type">Fat Free Sour Cream</span>
-            <span class="variant-sizes">16 oz</span>
-            <span class="variant-note">0% milkfat</span>
           </div>
         </div>
       </div>
@@ -213,6 +218,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261123"></script>
+  <script src="../js/main.js?v=20261129"></script>
 </body>
 </html>

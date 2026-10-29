@@ -1145,6 +1145,14 @@ footer .footer-logo-solid img { height: 96px; width: auto; object-fit: contain; 
     url('../assets/images/hero/clouds.webp?v=20261023') 50% 2rem / 100% auto no-repeat;
 }
 
+/* Find Us right after the green values band (Our Story): bright green edge */
+.find-band.on-values { background: linear-gradient(var(--green) 0 4px, var(--sky-hero) 4px); }
+.find-band.on-values::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='56' viewBox='0 0 960 56'%3E%3Cpath fill='%233FAE2A' d='M0 0h960v20C880 20 830 46 720 46S560 14 470 14S320 40 230 40S80 20 0 20z'/%3E%3C/svg%3E") 0 0 / 960px 56px repeat-x,
+    url('../assets/images/hero/clouds.webp?v=20261023') 50% 2rem / 100% auto no-repeat;
+}
+
 /* ── Product detail pages: inner sections in the new style.
    Element-qualified so they win over each page's inline <style>. ── */
 section.variants-section { background: var(--cream); }
@@ -1295,3 +1303,64 @@ footer .footer-certs img {
 }
 @media (max-width: 960px) { .blog-list { --cols: 2; } }
 @media (max-width: 640px) { .blog-list { --cols: 1; } }
+
+/* ── Product hexagons (homepage and Products page) ── */
+.products-circles { background: var(--cream); }
+.circle-grid {
+  --cols: 4;
+  --gap-x: clamp(1rem, 3vw, 2.5rem);
+  list-style: none;
+  display: flex;                            /* wraps 4 per row; a short last row stays centered */
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(2rem, 4vw, 3rem) var(--gap-x);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+.circle-grid > li { width: calc((100% - (var(--cols) - 1) * var(--gap-x)) / var(--cols)); }
+.circle-card { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
+/* Product frames: the hexagon from our labels, in sky blue with a thin white line inside;
+   bottles stand a little taller than the frame so their caps rise above it */
+.circle {
+  position: relative;
+  display: block;
+  width: min(100%, 260px);
+  aspect-ratio: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon fill='%23BCDCF0' points='0,16 4,9 50,0 96,9 100,16 100,84 96,91 50,100 4,91 0,84'/%3E%3Cpolygon fill='none' stroke='%23fff' stroke-width='2' vector-effect='non-scaling-stroke' points='4,18 7.5,12.5 50,5 92.5,12.5 96,18 96,82 92.5,87.5 50,95 7.5,87.5 4,82'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  transition: transform 0.3s cubic-bezier(.3,1.6,.6,1);
+}
+.circle-grid .circle img {                  /* beats the homepage's .home img reset */
+  position: absolute;
+  max-width: none;
+  inset: -9% 12% 11%;                       /* taller than the frame: caps pop above the top point */
+  width: 76%;
+  height: 98%;
+  filter: drop-shadow(0 8px 8px rgba(0,0,0,0.18));
+  object-fit: contain;
+  transition: transform 0.3s cubic-bezier(.3,1.6,.6,1);
+}
+.circle img.wide { inset: 9%; width: 82%; height: 82%; }   /* wide tubs stay inside the frame */
+.circle img.tub { inset: 22% 17%; width: 66%; height: 56%; }
+.circle .butter-art { position: absolute; inset: 22% 14%; width: 72%; height: 56%; }
+/* two tubs in one frame: sour cream behind, French onion dip in front */
+.circle.pair img { width: 56%; height: auto; }
+.circle.pair img:first-child { inset: 18% auto auto 6%; transform: rotate(-6deg); }
+.circle.pair img:last-child  { inset: auto 6% 18% auto; transform: rotate(4deg); }
+.circle .soft-serve-art { position: absolute; inset: 4% 20% 10%; width: 60%; height: 86%; filter: drop-shadow(0 8px 8px rgba(0,0,0,0.15)); }
+.circle-label {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+  text-align: center;
+}
+.circle-card:hover .circle { transform: translateY(-8px); }
+.circle-card:hover .circle img { transform: scale(1.08) rotate(-4deg); }
+@media (max-width: 960px) { .circle-grid { --cols: 2; } }
+@media (max-width: 640px) {
+  .circle-grid { --gap-x: 1rem; row-gap: 2rem; }
+  .circle-label { font-size: 0.95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .circle, .circle img { transition: none; }
+}

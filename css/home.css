@@ -6,21 +6,31 @@
 
 .home img { height: auto; object-fit: contain; }
 
-/* ── Hero: a photo from the farm (Princess, grazing at the fence), our milk ── */
+/* ── Hero: the Our Story sky (clouds over rolling grass), our milk standing in the grass ── */
 .hero-sky {
   --wave-h: clamp(28px, 5vw, 72px);
   --grass-h: max(16vw, 150px);              /* the grassy band the bottles stand in */
   position: relative;
   overflow: hidden;
-  background: #9fc2df url('../assets/images/Princess.jpg') 50% 62% / cover no-repeat;
+  background: var(--sky-hero);
   padding-top: calc(var(--nav-h) + clamp(3rem, 7vw, 6rem));
 }
-.hero-sky::before {                        /* soft light fade so the copy reads over the photo */
+.hero-sky::before,
+.hero-sky::after {
   content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.72) 30%, rgba(255,255,255,0) 58%);
+  left: 0; right: 0;
   pointer-events: none;
+}
+.hero-sky::before {                        /* clouds */
+  top: var(--nav-h);
+  height: 23.5vw;
+  background: url('../assets/images/hero/clouds.webp?v=20261023') 50% 0 / 100% auto no-repeat;
+}
+.hero-sky::after {                         /* rolling grass, cropped to its top */
+  bottom: 0;
+  height: var(--grass-h);
+  background: url('../assets/images/hero/grass-strip.webp?v=20261023') 50% 0 / max(100%, 884px) auto no-repeat;
 }
 .hero-grid {
   position: relative;
@@ -94,51 +104,24 @@
 }
 .home .hero-badge-disc img { width: 70%; height: auto; }
 
-/* ── Product circles ── */
-.products-circles { background: var(--cream); }
-.circle-grid {
-  --cols: 4;
-  --gap-x: clamp(1rem, 3vw, 2.5rem);
-  list-style: none;
-  display: flex;                            /* wraps 4 per row; a short last row stays centered */
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(2rem, 4vw, 3rem) var(--gap-x);
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
-}
-.circle-grid > li { width: calc((100% - (var(--cols) - 1) * var(--gap-x)) / var(--cols)); }
-.circle-card { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
-/* Product frames: the hexagon from our labels, in sky blue with a thin white line inside;
-   bottles stand a little taller than the frame so their caps rise above it */
-.circle {
+/* ── Our Herd: a photo band from the pasture ── */
+.herd-band {
   position: relative;
-  display: block;
-  width: min(100%, 260px);
-  aspect-ratio: 1;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon fill='%23BCDCF0' points='0,16 4,9 50,0 96,9 100,16 100,84 96,91 50,100 4,91 0,84'/%3E%3Cpolygon fill='none' stroke='%23fff' stroke-width='2' vector-effect='non-scaling-stroke' points='4,18 7.5,12.5 50,5 92.5,12.5 96,18 96,82 92.5,87.5 50,95 7.5,87.5 4,82'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  transition: transform 0.3s cubic-bezier(.3,1.6,.6,1);
+  display: flex;
+  align-items: center;
+  min-height: clamp(420px, 42vw, 600px);
+  background: #9fc2df url('../assets/images/Princess.jpg') 50% 62% / cover no-repeat;
 }
-.circle img {
+.herd-band::before {                       /* soft light fade so the copy reads over the photo */
+  content: '';
   position: absolute;
-  inset: -9% 12% 11%;                       /* taller than the frame: caps pop above the top point */
-  width: 76%;
-  height: 98%;
-  filter: drop-shadow(0 8px 8px rgba(0,0,0,0.18));
-  object-fit: contain;
-  transition: transform 0.3s cubic-bezier(.3,1.6,.6,1);
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.75) 32%, rgba(255,255,255,0) 60%);
+  pointer-events: none;
 }
-.circle img.wide { inset: 9%; width: 82%; height: 82%; }   /* wide tubs stay inside the frame */
-.circle img.tub { inset: 22% 17%; width: 66%; height: 56%; }
-.circle .butter-art { position: absolute; inset: 22% 14%; width: 72%; height: 56%; }
-.circle-label {
-  font-size: 1.1rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--green-dark);
-}
-.circle-card:hover .circle { transform: translateY(-8px); }
-.circle-card:hover .circle img { transform: scale(1.08) rotate(-4deg); }
+.herd-band .inner { position: relative; z-index: 1; width: 100%; }
+.herd-copy { max-width: 30rem; }
+.herd-copy .lead { color: var(--ink); max-width: 32ch; }
 
 /* ── Story ── */
 .story-simple { background: var(--white); }
@@ -154,23 +137,19 @@
 
 /* ── Responsive ── */
 @media (max-width: 960px) {
-  .hero-sky::before { background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.7) 45%, rgba(255,255,255,0) 70%); }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-copy { padding-bottom: 0.5rem; text-align: center; }
   .hero-copy p, .home h1 { margin-left: auto; margin-right: auto; }
   .btn-row { justify-content: center; }
   .hero-products { height: 340px; }
   .story-split { grid-template-columns: 1fr; }
-  .circle-grid { --cols: 2; }
+  .herd-band { align-items: flex-start; background-position: 60% 100%; }
+  .herd-band::before { background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 45%, rgba(255,255,255,0) 72%); }
+  .herd-copy, .herd-copy .section-title { margin: 0 auto; text-align: center; }
+  .herd-copy .lead { margin-left: auto; margin-right: auto; }
 }
 @media (max-width: 640px) {
   .hero-products { height: 280px; }
   .hero-badge { width: 112px; top: 0; right: -4px; }
   .btn-row .pill { width: 100%; }
-  .circle-grid { --cols: 2; --gap-x: 1rem; row-gap: 2rem; }
-  .circle-label { font-size: 0.95rem; text-align: center; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .circle, .circle img { transition: none; }
 }
