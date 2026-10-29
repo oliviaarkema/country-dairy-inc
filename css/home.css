@@ -42,10 +42,10 @@
 }
 .hero-copy { padding-bottom: calc(var(--grass-h) + 1.5rem); }
 .home h1 {
-  font-size: clamp(2.8rem, 5.6vw, 5rem);
-  line-height: 1;
+  font-size: clamp(2.3rem, 4.2vw, 3.8rem);
+  line-height: 1.05;
   color: var(--ink);
-  max-width: 11ch;
+  max-width: 13ch;
 }
 .hero-copy p {
   margin-top: 1.25rem;
