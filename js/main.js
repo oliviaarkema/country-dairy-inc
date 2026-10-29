@@ -64,6 +64,77 @@ if (navToggle && navDrawer) {
   });
 }
 
+// Package size viewers (Milk, Egg Nog): one size at a time.
+// Hovering the photo runs through every size; the size buttons jump to one; phones can swipe.
+document.querySelectorAll('.pkg-carousel').forEach(carousel => {
+  const track = carousel.querySelector('.pkg-track');
+  const slides = [...track.children];
+  if (slides.length < 2) return;
+  const instant = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0, timer;
+
+  const sizes = document.createElement('div');
+  sizes.className = 'pkg-sizes';
+  const buttons = slides.map((slide, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = slide.querySelector('figcaption').textContent;
+    button.setAttribute('aria-label', 'Show ' + slide.querySelector('img').alt);
+    button.addEventListener('click', () => { stop(); show(i); });
+    button.addEventListener('mouseenter', () => { stop(); show(i); });
+    sizes.append(button);
+    return button;
+  });
+  carousel.append(sizes);
+
+  const mark = () => buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === current));
+  function show(i) {
+    current = (i + slides.length) % slides.length;
+    track.scrollTo({ left: current * track.clientWidth, behavior: instant ? 'auto' : 'smooth' });
+    mark();
+  }
+  function stop() { clearInterval(timer); }
+
+  track.addEventListener('scroll', () => {
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    if (i !== current) { current = i; mark(); }
+  }, { passive: true });
+  track.addEventListener('mouseenter', () => {
+    stop();
+    show(current + 1);
+    timer = setInterval(() => show(current + 1), 1400);
+  });
+  track.addEventListener('mouseleave', stop);
+  mark();
+});
+
+// Nutrition labels: click one to see it large; close with the X, Esc, or a click outside
+const labels = document.querySelectorAll('.nutrition-grid img');
+if (labels.length && window.HTMLDialogElement) {
+  const zoom = document.createElement('dialog');
+  zoom.className = 'label-zoom';
+  zoom.innerHTML = '<img alt="" /><button type="button" class="label-zoom-close" aria-label="Close">' +
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>';
+  document.body.append(zoom);
+  const big = zoom.querySelector('img');
+  zoom.querySelector('.label-zoom-close').addEventListener('click', () => zoom.close());
+  zoom.addEventListener('click', e => { if (e.target === zoom) zoom.close(); });
+
+  labels.forEach(img => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'label-zoom-btn';
+    button.setAttribute('aria-label', 'Enlarge: ' + img.alt);
+    img.replaceWith(button);
+    button.append(img);
+    button.addEventListener('click', () => {
+      big.src = img.src;
+      big.alt = img.alt;
+      zoom.showModal();
+    });
+  });
+}
+
 // Footer copyright year, kept current without hardcoding it
 document.querySelectorAll('.js-year').forEach(el => {
   el.textContent = new Date().getFullYear();

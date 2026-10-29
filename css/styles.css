@@ -1364,3 +1364,20 @@ footer .footer-certs img {
 @media (prefers-reduced-motion: reduce) {
   .circle, .circle img { transition: none; }
 }
+
+/* ── Nutrition labels: click to see one large, then close ── */
+.label-zoom-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.label-zoom {
+  width: min(92vw, 900px); max-width: none; max-height: none;
+  margin: auto; padding: 0; border: 0; background: transparent; overflow: visible;
+}
+.label-zoom::backdrop { background: rgba(16, 28, 18, 0.78); }
+.label-zoom img { display: block; width: 100%; height: auto; max-height: 86vh; object-fit: contain; background: #fff; border-radius: 12px; }
+.label-zoom-close {
+  position: absolute; top: -14px; right: -14px;   /* on the corner, clear of the label text */
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: var(--green-dark); color: var(--white); cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+.label-zoom-close svg { width: 18px; height: 18px; }
