@@ -76,12 +76,14 @@
 .hero-products > .hp-gallon { height: 100%; }
 .hero-products > .hp-pint   { height: 70%; }
 
-/* Non-GMO badge: the full logo on a white disc, certifications set around it (static) */
+/* Non-GMO badge: the full logo on a white disc, certifications set around it (static).
+   Its own slot after the bottles, top-aligned, so it never covers them */
 .hero-badge {
-  position: absolute;
-  top: -6%;
-  right: 0;
-  z-index: 3;
+  position: relative;
+  order: 1;
+  flex: none;
+  align-self: flex-start;
+  margin-left: clamp(0.5rem, 2vw, 1.5rem);
   width: clamp(120px, 11vw, 160px);
   aspect-ratio: 1;
 }
@@ -159,6 +161,7 @@
   .hero-photo { min-height: 82vh; background-position: 78% 40%; }
   .home h1 { font-size: clamp(2.4rem, 11vw, 3.4rem); }
   .hero-products { height: 260px; }
-  .hero-badge { width: 104px; top: 0; right: 0; }
+  .hero-products { height: 220px; }
+  .hero-badge { width: 92px; margin-left: 0.25rem; }
   .btn-row .pill { width: 100%; }
 }
