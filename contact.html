@@ -7,496 +7,58 @@
   <meta name="description" content="Get in touch with Country Dairy. Visit our farm store in New Era, Michigan, or send us a message." />
   <link rel="stylesheet" href="css/styles.css?v=20261144" />
   <style>
-
-    /* ── Page base ── */
-
-    /* ── Page header ── */
-    .contact-header {
-      background: var(--green-deep, #074d1a);
-      position: relative;
-      overflow: hidden;
-      padding: clamp(4.5rem, 10vw, 9rem) var(--pad) clamp(3.5rem, 7vw, 6.5rem);
-    }
-    .contact-header::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: url('assets/images/pasture-cow.jpg') center 30% / cover no-repeat;
-      opacity: 0.14;
-    }
-    /* Subtle grain overlay */
-    .contact-header::after {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      opacity: 0.6;
-    }
-    .contact-header-inner {
-      position: relative; z-index: 1;
-      max-width: var(--max); margin: 0 auto;
-    }
-    .contact-eyebrow {
-      display: inline-flex; align-items: center; gap: 0.7rem;
-      font-size: 0.6rem; font-weight: 700;
-      letter-spacing: 0.32em; text-transform: uppercase;
-      color: var(--green); margin-bottom: 1.75rem;
-    }
-    .contact-eyebrow::before {
-      content: '';
-      display: block; width: 24px; height: 1.5px;
-      background: var(--green);
-    }
-    .contact-header h1 {
-      font-size: clamp(3rem, 7.5vw, 6rem);
-      color: var(--white); max-width: none; line-height: 0.96;
-    }
-    .contact-header h1 em {
-      display: block;
-      font-weight: 300; font-style: italic;
-      color: rgba(255,255,255,0.5);
-    }
-    .contact-header-sub {
-      margin-top: 1.75rem;
-      font-size: 0.92rem; color: rgba(255,255,255,0.5);
-      line-height: 1.85; max-width: 48ch;
-    }
-
-    /* ── Main contact section ── */
-    .contact-body {
-      background: var(--cream);
-    }
+    /* ── Contact: details on the left, a short form on the right ── */
     .contact-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: clamp(3rem, 7vw, 7rem);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: clamp(3rem, 7vw, 6rem);
       align-items: start;
     }
-
-    /* ── Form ── */
-    .contact-form-wrap {}
-    .contact-form-title {
-      margin-bottom: clamp(2rem, 4vw, 3rem);
+    .contact-list { display: grid; gap: 1.75rem; margin-bottom: 2.25rem; }
+    .contact-list > div { padding-top: 1.1rem; border-top: 2px solid var(--green-dark); }
+    .contact-list dt {
+      font-family: var(--label); font-size: 0.76rem; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-dark);
+      margin-bottom: 0.4rem;
     }
-    .contact-form-title h2 {
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
-      margin-bottom: 0.6rem;
-    }
-    .contact-form-title p {
-      font-size: 0.88rem; color: #666; line-height: 1.75;
-    }
+    .contact-list dd { font-size: 1.15rem; line-height: 1.5; color: var(--ink); }
+    .contact-list dd a:hover { color: var(--green-dark); text-decoration: underline; }
+    .contact-list small { display: block; font-size: 0.9rem; color: var(--muted); margin-top: 0.25rem; }
 
-    form { display: flex; flex-direction: column; gap: 0; }
-
-    /* Row of two fields side-by-side */
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0 2rem;
+    .contact-form h2 { font-family: var(--serif); font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.1; color: var(--green-dark); margin-bottom: 2rem; }
+    .contact-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .contact-form .field { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1.25rem; }
+    .contact-form .field > span {
+      font-family: var(--label); font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
     }
-
-    /* Floating-label field */
-    .field {
-      position: relative;
-      padding-top: 1.5rem;
-      margin-bottom: 0;
-      border-bottom: 1.5px solid rgba(0,0,0,0.12);
-      transition: border-color 0.25s;
-    }
-    .field + .field,
-    .form-row + .field,
-    .form-row + .form-row,
-    .field + .form-row { margin-top: 0; }
-
-    /* Extra bottom space between logical groups */
-    .field-gap { margin-bottom: 0.5rem; }
-
-    .field:focus-within {
-      border-color: var(--green-dark);
-    }
-
-    .field label {
-      position: absolute;
-      top: 1.5rem; left: 0;
-      font-size: 0.82rem; font-weight: 500;
-      color: rgba(0,0,0,0.38);
-      letter-spacing: 0.02em;
-      pointer-events: none;
-      transition: top 0.2s, font-size 0.2s, color 0.2s, letter-spacing 0.2s;
-      transform-origin: left top;
-    }
-    /* Float label up when input has value or is focused */
-    .field input:focus ~ label,
-    .field input:not(:placeholder-shown) ~ label,
-    .field textarea:focus ~ label,
-    .field textarea:not(:placeholder-shown) ~ label,
-    .field select:focus ~ label,
-    .field select.has-value ~ label {
-      top: 0;
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--green-dark);
-    }
-
-    .field input,
-    .field textarea,
-    .field select {
-      display: block;
+    .contact-form input, .contact-form select, .contact-form textarea {
       width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      padding: 0.55rem 0 0.75rem;
-      font-family: var(--sans);
-      font-size: 0.92rem;
-      color: var(--black);
-      line-height: 1.5;
-      -webkit-appearance: none;
-      appearance: none;
+      font: inherit; font-size: 1.05rem; color: var(--ink);
+      background: var(--offwhite);
+      border: 1.5px solid #d5ddd6; border-radius: 4px;
+      padding: 0.85rem 1rem;
     }
-    .field input::placeholder,
-    .field textarea::placeholder { color: transparent; }
-
-    .field textarea {
-      resize: none;
-      min-height: 120px;
-      padding-top: 0.65rem;
+    .contact-form textarea { resize: vertical; min-height: 9rem; }
+    .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+      outline: none; border-color: var(--green-dark); background: var(--white);
     }
-
-    /* Custom select arrow */
-    .field-select::after {
-      content: '';
-      position: absolute;
-      right: 0; top: 50%;
-      transform: translateY(-2px);
-      width: 0; height: 0;
-      border-left: 4px solid transparent;
-      border-right: 4px solid transparent;
-      border-top: 5px solid rgba(0,0,0,0.35);
-      pointer-events: none;
-    }
-    .field select { cursor: pointer; }
-    .field select option { background: var(--white); }
-
-    /* Optional badge */
-    .field-opt {
-      position: absolute;
-      right: 0; top: 1.6rem;
-      font-size: 0.58rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: rgba(0,0,0,0.28);
-    }
-
-    /* Divider between form sections */
-    .form-divider {
-      height: 1px;
-      background: rgba(0,0,0,0.07);
-      margin: 2.25rem 0 1.75rem;
-    }
-
-    /* Submit row */
-    .form-submit {
-      margin-top: 2.5rem;
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-    .form-submit-note {
-      font-size: 0.72rem; color: rgba(0,0,0,0.38);
-      line-height: 1.6;
-    }
-    .btn-submit {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.95rem 2.25rem;
-      background: var(--green-dark);
-      border: 1.5px solid var(--green-dark);
-      color: var(--white);
-      font-family: var(--sans);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      cursor: pointer;
-      min-height: 52px;
-      transition: background 0.25s, border-color 0.25s;
-      white-space: nowrap;
-    }
-    .btn-submit:hover, .btn-submit:focus-visible {
-      background: var(--green);
-      border-color: var(--green);
-    }
-    .btn-submit svg {
-      width: 0.85rem; height: 0.85rem;
-      transition: transform 0.2s;
-    }
-    .btn-submit:hover svg { transform: translateX(3px); }
-
-    /* ── Info panel ── */
-    .contact-info {}
-    .info-panel {
-      background: var(--white);
-      border: 1px solid rgba(0,0,0,0.07);
-      overflow: hidden;
-    }
-
-    /* Farm photo at top of info panel */
-    .info-photo {
-      width: 100%; aspect-ratio: 4/3;
-      background: var(--cream-mid);
-      overflow: hidden;
-      position: relative;
-    }
-    .info-photo img { width: 100%; height: 100%; object-fit: cover; }
-
-    .info-body { padding: 2rem 2.25rem 2.25rem; }
-    .info-label {
-      font-size: 0.58rem; font-weight: 700;
-      letter-spacing: 0.28em; text-transform: uppercase;
-      color: var(--green-dark);
-      padding-left: 0.55rem; border-left: 2px solid var(--green);
-      margin-bottom: 1.5rem;
-      display: block;
-    }
-
-    .info-list { display: flex; flex-direction: column; gap: 0; }
-    .info-item {
-      display: grid;
-      grid-template-columns: 36px 1fr;
-      gap: 0 1rem;
-      align-items: start;
-      padding: 1.25rem 0;
-      border-bottom: 1px solid rgba(0,0,0,0.06);
-    }
-    .info-item:last-child { border-bottom: none; padding-bottom: 0; }
-
-    .info-icon {
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      background: rgba(11,103,34,0.07);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      color: var(--green-dark);
-      margin-top: 0.1rem;
-    }
-    .info-icon svg { width: 15px; height: 15px; }
-
-    .info-item-title {
-      font-size: 0.6rem; font-weight: 700;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: rgba(0,0,0,0.35);
-      margin-bottom: 0.3rem;
-    }
-    .info-item-value {
-      font-family: var(--serif);
-      font-size: 0.95rem;
-      font-weight: 400;
-      color: var(--black);
-      line-height: 1.55;
-    }
-    .info-item-value a {
-      color: inherit;
-      transition: color 0.2s;
-    }
-    .info-item-value a:hover { color: var(--green-dark); }
-    .info-item-sub {
-      font-size: 0.78rem; color: #777;
-      margin-top: 0.2rem; line-height: 1.55;
-    }
-
-    /* Hours grid */
-    .hours-grid { display: flex; flex-direction: column; gap: 0.2rem; }
-    .hours-row {
-      display: flex; justify-content: space-between;
-      font-size: 0.82rem; color: var(--black);
-    }
-    .hours-row .day { color: rgba(0,0,0,0.45); font-size: 0.78rem; }
-
-    /* Directions link below info panel */
-    .directions-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-top: 1rem;
-      padding: 0.9rem;
-      border: 1.5px solid rgba(0,0,0,0.12);
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--black);
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
-    }
-    .directions-link svg { width: 0.85rem; height: 0.85rem; }
-    .directions-link:hover {
-      border-color: var(--green-dark);
-      color: var(--green-dark);
-      background: rgba(11,103,34,0.03);
-    }
-
-    /* ── Inquiry type cards (radio select) ── */
-    .inquiry-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem;
-      margin-bottom: 2.5rem;
-    }
-    .inquiry-card input[type="radio"] {
-      position: absolute; opacity: 0; width: 0; height: 0;
-    }
-    .inquiry-card label {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.3rem;
-      padding: 1rem 1.1rem;
-      border: 1.5px solid rgba(0,0,0,0.1);
-      background: var(--white);
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .inquiry-card label:hover {
-      border-color: rgba(11,103,34,0.35);
-    }
-    .inquiry-card input:checked + label {
-      border-color: var(--green-dark);
-      background: rgba(11,103,34,0.04);
-    }
-    .inquiry-card input:checked + label .inq-dot {
-      background: var(--green-dark);
-    }
-    .inq-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: rgba(0,0,0,0.15);
-      transition: background 0.2s;
-      flex-shrink: 0;
-      margin-bottom: 0.3rem;
-    }
-    .inq-name {
-      font-size: 0.7rem; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--black); line-height: 1.2;
-    }
-    .inq-desc {
-      font-size: 0.68rem; color: rgba(0,0,0,0.42);
-      line-height: 1.4;
-    }
-    .inquiry-card input:checked + label .inq-name { color: var(--green-dark); }
-
-    /* ── Section label above inquiry ── */
-    .form-section-label {
-      font-size: 0.58rem; font-weight: 700;
-      letter-spacing: 0.26em; text-transform: uppercase;
-      color: rgba(0,0,0,0.38);
-      margin-bottom: 1rem;
-      display: block;
-    }
-
-    /* ── Map placeholder section ── */
-    .map-section {
-      background: var(--black);
-      position: relative;
-    }
-    .map-placeholder {
-      width: 100%;
-      height: clamp(260px, 36vw, 480px);
-      background: var(--green-dark) url('assets/images/farm/office.jpg') 50% 70% / cover no-repeat;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .map-placeholder::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: rgba(11, 103, 34, 0.86);
-    }
-    .map-overlay {
-      position: relative; z-index: 1;
-      text-align: center;
-    }
-    .map-pin {
-      width: 48px; height: 48px;
-      border-radius: 50%;
-      background: var(--green);
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 1.25rem;
-      box-shadow: 0 0 0 12px rgba(63,174,42,0.12), 0 0 0 24px rgba(63,174,42,0.06);
-    }
-    .map-pin svg { width: 22px; height: 22px; color: var(--white); }
-    .map-address {
-      font-family: var(--serif);
-      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
-      color: var(--white); line-height: 1.3;
-    }
-    .map-address em { font-style: normal; color: rgba(255,255,255,0.4); }
-    .map-cta {
-      margin-top: 1.5rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.6rem;
-      border: 1.5px solid rgba(255,255,255,0.2);
-      font-size: 0.65rem; font-weight: 700;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: rgba(255,255,255,0.65);
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .map-cta:hover { border-color: var(--green); color: var(--green); }
-    .map-cta svg { width: 0.8rem; height: 0.8rem; }
-
-    /* ── Success message (hidden by default) ── */
-    .form-success {
-      display: none;
-      padding: 2rem;
-      background: rgba(11,103,34,0.06);
-      border: 1.5px solid rgba(11,103,34,0.25);
-      text-align: center;
-    }
+    .contact-form .field.invalid input, .contact-form .field.invalid textarea { border-color: #c0392b; }
+    .form-submit { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 0.5rem; }
+    .form-submit p { font-size: 0.95rem; color: var(--muted); }
+    .form-success { display: none; padding-top: 1.25rem; border-top: 2px solid var(--green-dark); }
     .form-success.show { display: block; }
-    .form-success-icon {
-      width: 48px; height: 48px;
-      border-radius: 50%;
-      background: var(--green-dark);
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 1rem;
-      color: var(--white);
-    }
-    .form-success h3 {
-      font-family: var(--serif);
-      font-size: 1.3rem; color: var(--green-dark); margin-bottom: 0.5rem;
-    }
-    .form-success p { font-size: 0.85rem; color: #555; }
+    .form-success h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--green-dark); margin-bottom: 0.5rem; }
+    .form-success p { color: var(--muted); margin-bottom: 0.5rem; }
+    .form-success a { color: var(--green-dark); font-weight: 700; text-decoration: underline; }
 
-    /* ── Responsive ── */
-    @media (max-width: 900px) {
-      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
-      .contact-info { order: -1; }
-      .info-photo { aspect-ratio: 16/9; }
+    @media (max-width: 860px) {
+      .contact-grid { grid-template-columns: minmax(0, 1fr); }
+      .contact-form { order: -1; }
     }
-    @media (max-width: 600px) {
-      .form-row { grid-template-columns: 1fr; }
-      .inquiry-grid { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 520px) {
+      .contact-form .form-row { grid-template-columns: 1fr; gap: 0; }
     }
-    @media (max-width: 420px) {
-      .inquiry-grid { grid-template-columns: 1fr; }
-      .info-body { padding: 1.5rem; }
-    }
-
-    /* ── 2026 redesign: rounder, larger, flatter ── */
-    .inquiry-card label { border-radius: 16px; }
-    .inq-name { font-size: 0.85rem; }
-    .inq-desc { font-size: 0.85rem; }
-    .info-panel, .map-placeholder { border-radius: 24px; overflow: hidden; }
-    .info-item-title { font-size: 0.8rem; }
-    .info-item-value { font-size: 1.1rem; }
-    .field input, .field textarea, .field select { font-size: 1.05rem; }
-    .field label { font-size: 0.85rem; }
-    .btn-submit { border-radius: 999px; min-height: 56px; padding: 0.9rem 2rem; font-size: 1rem; font-weight: 800; letter-spacing: 0.04em; }
   </style>
 </head>
 <body class="contact-page">
@@ -587,301 +149,81 @@
         <h1>Get in touch.</h1>
         <p>Whether you&rsquo;re looking for our products, planning a visit, exploring wholesale, or just want to say hello &mdash; we&rsquo;d love to hear from you.</p>
     </div>
-    <svg class="field-wave on-offwhite" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+    <svg class="field-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0,100 L0,11.9 L20,12.5 L40,14.8 L60,18.4 L80,22.4 L100,26.2 L120,29.1 L140,30.7 L160,31.0 L180,29.9 L200,27.9 L220,25.6 L240,23.7 L260,22.8 L280,23.6 L300,26.6 L320,31.7 L340,39.0 L360,47.9 L380,57.8 L400,67.9 L420,77.4 L440,85.4 L460,91.2 L480,94.5 L500,95.2 L520,93.4 L540,89.6 L560,84.4 L580,78.6 L600,73.0 L620,68.2 L640,64.7 L660,62.8 L680,62.2 L700,62.8 L720,63.9 L740,65.0 L760,65.3 L780,64.2 L800,61.2 L820,56.3 L840,49.5 L860,41.2 L880,32.1 L900,22.9 L920,14.4 L940,7.5 L960,2.9 L980,0.8 L1000,1.5 L1020,4.8 L1040,10.2 L1060,17.0 L1080,24.5 L1100,31.8 L1120,38.3 L1140,43.3 L1160,46.7 L1180,48.5 L1200,48.9 L1220,48.4 L1240,47.7 L1260,47.4 L1280,48.2 L1300,50.6 L1320,54.7 L1340,60.5 L1360,67.6 L1380,75.4 L1400,83.3 L1420,90.4 L1440,95.8 L1440,100 Z"/>
     </svg>
   </header>
 
-  <!-- Contact body -->
-  <section class="contact-body section-pad" aria-label="Contact form and information">
-    <div class="inner">
-      <div class="contact-grid">
+  <!-- Contact: details and a short form -->
+  <section class="section" aria-label="Contact form and information">
+    <div class="inner contact-grid">
 
-        <!-- ── Left: Form ── -->
-        <div class="contact-form-wrap">
-
-          <div class="contact-form-title">
-            <h2>We read <em>every note.</em></h2>
-          </div>
-
-          <!-- Inquiry type selector -->
+      <div class="contact-details">
+        <dl class="contact-list">
           <div>
-            <span class="form-section-label">What can we help you with?</span>
-            <div class="inquiry-grid" role="radiogroup" aria-label="Inquiry type">
-
-              <div class="inquiry-card">
-                <input type="radio" name="inquiry" id="inq-general" value="general" checked />
-                <label for="inq-general">
-                  <span class="inq-dot"></span>
-                  <span class="inq-name">General</span>
-                  <span class="inq-desc">Questions or feedback</span>
-                </label>
-              </div>
-
-              <div class="inquiry-card">
-                <input type="radio" name="inquiry" id="inq-wholesale" value="wholesale" />
-                <label for="inq-wholesale">
-                  <span class="inq-dot"></span>
-                  <span class="inq-name">Wholesale</span>
-                  <span class="inq-desc">Retail &amp; distribution</span>
-                </label>
-              </div>
-
-              <div class="inquiry-card">
-                <input type="radio" name="inquiry" id="inq-farmstore" value="farm-store" />
-                <label for="inq-farmstore">
-                  <span class="inq-dot"></span>
-                  <span class="inq-name">Farm Store</span>
-                  <span class="inq-desc">Hours, products &amp; visits</span>
-                </label>
-              </div>
-
-              <div class="inquiry-card">
-                <input type="radio" name="inquiry" id="inq-press" value="press" />
-                <label for="inq-press">
-                  <span class="inq-dot"></span>
-                  <span class="inq-name">Media</span>
-                  <span class="inq-desc">Press &amp; partnerships</span>
-                </label>
-              </div>
-
-              <div class="inquiry-card">
-                <input type="radio" name="inquiry" id="inq-careers" value="careers" />
-                <label for="inq-careers">
-                  <span class="inq-dot"></span>
-                  <span class="inq-name">Careers</span>
-                  <span class="inq-desc">Join the team</span>
-                </label>
-              </div>
-
-              <div class="inquiry-card">
-                <input type="radio" name="inquiry" id="inq-other" value="other" />
-                <label for="inq-other">
-                  <span class="inq-dot"></span>
-                  <span class="inq-name">Other</span>
-                  <span class="inq-desc">Anything else</span>
-                </label>
-              </div>
-
-            </div>
+            <dt>Farm Store Address</dt>
+            <dd><a href="https://maps.google.com/?q=Country+Dairy+3476+S+80th+Ave+New+Era+MI" target="_blank" rel="noopener">3476 S 80th Ave<br>New Era, MI 49446</a></dd>
           </div>
-
-          <!-- Contact form -->
-          <form id="contactForm" action="mailto:info@countrydairy.com" method="post" enctype="text/plain" novalidate>
-            <input type="hidden" name="inquiry_type" id="inquiry_type_hidden" value="general" />
-
-            <div class="form-row">
-              <div class="field field-gap">
-                <input type="text" id="first_name" name="first_name" placeholder="First name" autocomplete="given-name" required />
-                <label for="first_name">First name</label>
-              </div>
-              <div class="field field-gap">
-                <input type="text" id="last_name" name="last_name" placeholder="Last name" autocomplete="family-name" required />
-                <label for="last_name">Last name</label>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field field-gap">
-                <input type="email" id="email" name="email" placeholder="Email address" autocomplete="email" required />
-                <label for="email">Email address</label>
-              </div>
-              <div class="field field-gap" style="position:relative;">
-                <input type="tel" id="phone" name="phone" placeholder="Phone number" autocomplete="tel" />
-                <label for="phone">Phone number</label>
-                <span class="field-opt">Optional</span>
-              </div>
-            </div>
-
-            <div class="form-divider"></div>
-
-            <div class="field" style="margin-bottom: 0.5rem;">
-              <textarea id="message" name="message" placeholder="Your message" rows="6" required></textarea>
-              <label for="message">Your message</label>
-            </div>
-
-            <div class="form-submit">
-              <button type="submit" class="btn-submit">
-                Send message
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                  <path d="M2 8h12M9 4l5 4-5 4"/>
-                </svg>
-              </button>
-              <p class="form-submit-note">
-                We respond within one<br>business day.
-              </p>
-            </div>
-
-            <!-- Success state -->
-            <div class="form-success" id="formSuccess" role="alert" aria-live="polite">
-              <div class="form-success-icon">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" style="width:22px;height:22px;">
-                  <path d="M4 10l4.5 4.5L16 6"/>
-                </svg>
-              </div>
-              <h3>Your email is ready to send.</h3>
-              <p>We opened your email app with your message filled in. Press send there and we'll be in touch within one business day.</p>
-              <p>Didn't open? Email us at <a href="mailto:info@countrydairy.com" id="formMailto">info@countrydairy.com</a>.</p>
-            </div>
-
-          </form>
-        </div>
-
-        <!-- ── Right: Info panel ── -->
-        <div class="contact-info" aria-label="Contact information">
-
-          <div class="info-panel">
-
-            <!-- Farm photo -->
-            <div class="info-photo">
-              <img src="assets/images/Princess.jpg" alt="Country Dairy Farm, New Era Michigan" />
-            </div>
-
-            <div class="info-body">
-
-              <div class="info-list">
-
-                <!-- Address -->
-                <div class="info-item">
-                  <div class="info-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                      <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/>
-                      <circle cx="12" cy="10" r="3"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="info-item-title">Farm Store Address</div>
-                    <div class="info-item-value">
-                      <a href="https://maps.google.com/?q=Country+Dairy+3476+S+80th+Ave+New+Era+MI" target="_blank" rel="noopener">
-                        3476 S 80th Ave<br>New Era, MI 49446
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Phone -->
-                <div class="info-item">
-                  <div class="info-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="info-item-title">Phone</div>
-                    <div class="info-item-value">
-                      <a href="tel:2318614636">(231) 861-4636</a>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Email -->
-                <div class="info-item">
-                  <div class="info-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                      <polyline points="22,6 12,13 2,6"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="info-item-title">Email</div>
-                    <div class="info-item-value">
-                      <a href="mailto:info@countrydairy.com">info@countrydairy.com</a>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Hours -->
-                <div class="info-item">
-                  <div class="info-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                      <circle cx="12" cy="12" r="10"/>
-                      <polyline points="12 6 12 12 16.5 14.5"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="info-item-title">Store Hours</div>
-                    <div class="info-item-value">
-                      <div class="hours-grid">
-                        <div class="hours-row">
-                          <span class="day">Mon – Sat</span>
-                          <span>9:00 am – 6:00 pm</span>
-                        </div>
-                        <div class="hours-row">
-                          <span class="day">Sunday</span>
-                          <span>Closed</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="info-item-sub">Holiday hours may vary.</div>
-                  </div>
-                </div>
-
-              </div>
-            </div>
+          <div>
+            <dt>Phone</dt>
+            <dd><a href="tel:2318614636">(231) 861-4636</a></dd>
           </div>
-
-          <!-- Directions CTA -->
-          <a href="https://maps.google.com/?q=Country+Dairy+3476+S+80th+Ave+New+Era+MI"
-             target="_blank" rel="noopener"
-             class="directions-link"
-             aria-label="Get directions to Country Dairy Farm Store">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-              <polygon points="3 11 22 2 13 21 11 13 3 11"/>
-            </svg>
-            Get directions
-          </a>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Map / location section -->
-  <!-- <div class="checker-stripe" aria-hidden="true"></div> -->
-  <div class="map-section" aria-label="Farm location">
-    <div class="map-placeholder">
-      <div class="map-overlay">
-        <div class="map-pin" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/>
-            <circle cx="12" cy="10" r="3"/>
-          </svg>
-        </div>
-        <div class="map-address">
-          3476 S 80th Ave <em>&mdash;</em> New Era, MI 49446
-        </div>
-        <a href="https://maps.google.com/?q=Country+Dairy+3476+S+80th+Ave+New+Era+MI"
-           target="_blank" rel="noopener"
-           class="map-cta">
-          Open in Google Maps
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M3 8h10M9 4l4 4-4 4"/>
-          </svg>
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:info@countrydairy.com">info@countrydairy.com</a></dd>
+          </div>
+          <div>
+            <dt>Store Hours</dt>
+            <dd>Mon &ndash; Sat: 9:00 am &ndash; 6:00 pm<br>Sunday: Closed<small>Holiday hours may vary.</small></dd>
+          </div>
+        </dl>
+        <a href="https://maps.google.com/?q=Country+Dairy+3476+S+80th+Ave+New+Era+MI" target="_blank" rel="noopener" class="pill pill-white">
+          <svg class="icon"><use href="#i-pin"/></svg> Get directions
         </a>
       </div>
-    </div>
-  </div>
 
-  <!-- Values strip -->
-  <section class="section values-band" id="values">
-    <div class="inner">
-      <ul class="icon-grid" role="list">
-        <li class="reveal">
-          <span class="icon-badge"><svg><use href="#i-barn"/></svg></span>
-          <strong>Michigan Centennial Farm</strong>
-          <span>Five generations farming the same land and feeding families since 1907.</span>
-        </li>
-        <li class="reveal">
-          <span class="icon-badge"><svg><use href="#i-leaf"/></svg></span>
-          <strong>Non-GMO Milk &amp; Cream</strong>
-          <span>Our milk and cream are Non-GMO Project Verified.</span>
-        </li>
-        <li class="reveal">
-          <span class="icon-badge"><svg><use href="#i-cow"/></svg></span>
-          <strong>Single-Origin Milk</strong>
-          <span>Every bottle comes from our own cows, so you always know where your milk comes from.</span>
-        </li>
-      </ul>
+      <form id="contactForm" class="contact-form" action="mailto:info@countrydairy.com" method="post" enctype="text/plain" novalidate>
+        <h2>We read <em>every note.</em></h2>
+
+        <label class="field">
+          <span>What can we help you with?</span>
+          <select id="topic" name="topic">
+            <option>General</option>
+            <option>Wholesale</option>
+            <option>Farm Store</option>
+            <option>Media</option>
+            <option>Careers</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <div class="form-row">
+          <label class="field">
+            <span>Name</span>
+            <input type="text" id="name" name="name" autocomplete="name" required />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Message</span>
+          <textarea id="message" name="message" rows="6" required></textarea>
+        </label>
+
+        <div class="form-submit">
+          <button type="submit" class="pill pill-green pill-lg">Send message <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+
+        <div class="form-success" id="formSuccess" role="alert" aria-live="polite">
+          <h3>Your email is ready to send.</h3>
+          <p>We opened your email app with your message filled in. Press send there and we'll be in touch.</p>
+          <p>Didn't open? Email us at <a href="mailto:info@countrydairy.com" id="formMailto">info@countrydairy.com</a>.</p>
+        </div>
+      </form>
+
     </div>
   </section>
 
@@ -924,20 +266,6 @@
 
   <script src="js/main.js?v=20261144"></script>
   <script>
-    /* ── Sync inquiry radio → hidden input ── */
-    document.querySelectorAll('input[name="inquiry"]').forEach(radio => {
-      radio.addEventListener('change', () => {
-        document.getElementById('inquiry_type_hidden').value = radio.value;
-      });
-    });
-
-    /* ── Floating label: mark select as having value ── */
-    document.querySelectorAll('.field select').forEach(sel => {
-      const update = () => sel.classList.toggle('has-value', sel.value !== '');
-      sel.addEventListener('change', update);
-      update();
-    });
-
     /* ── Form submit: opens the visitor's email app with a message to info@countrydairy.com ── */
     const CONTACT_EMAIL = 'info@countrydairy.com';
     const form = document.getElementById('contactForm');
@@ -947,19 +275,18 @@
       e.preventDefault();
 
       /* Basic validation */
-      let valid = true;
+      let firstBad = null;
       form.querySelectorAll('[required]').forEach(el => {
-        const field = el.closest('.field');
-        field.style.borderColor = '';
-        const ok = el.value.trim() && (el.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
-        if (!ok) { field.style.borderColor = '#c0392b'; valid = false; }
+        const v = el.value.trim();
+        const ok = v && (el.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+        el.closest('.field').classList.toggle('invalid', !ok);
+        if (!ok && !firstBad) firstBad = el;
       });
-      if (!valid) { form.querySelector('.field[style*="c0392b"] input, .field[style*="c0392b"] textarea')?.focus(); return; }
+      if (firstBad) { firstBad.focus(); return; }
 
       const value = name => (form.elements[name]?.value || '').trim();
-      const checked = document.querySelector('input[name="inquiry"]:checked');
-      const topic = checked ? checked.nextElementSibling.querySelector('.inq-name').textContent.trim() : 'General';
-      const name = [value('first_name'), value('last_name')].join(' ');
+      const topic = value('topic') || 'General';
+      const name = value('name');
 
       const subject = `Website message: ${topic} from ${name}`;
       const body = [
@@ -968,18 +295,15 @@
         '——',
         `Name: ${name}`,
         `Email: ${value('email')}`,
-        value('phone') && `Phone: ${value('phone')}`,
         `Topic: ${topic}`,
         'Sent from the contact form on countrydairy.com',
-      ].filter(line => line !== '').join('\n').replace('\n——', '\n\n——');
+      ].join('\n');
 
       const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       document.getElementById('formMailto').href = href;
       window.location.href = href;
 
-      form.querySelectorAll('.field, .form-row, .form-divider, .form-submit, .form-section-label, .inquiry-grid').forEach(el => {
-        el.style.display = 'none';
-      });
+      form.querySelectorAll('.field, .form-row, .form-submit').forEach(el => { el.style.display = 'none'; });
       success.classList.add('show');
     });
   </script>
