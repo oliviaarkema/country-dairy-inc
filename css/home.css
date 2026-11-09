@@ -14,17 +14,29 @@
   min-height: clamp(580px, 94vh, 940px);
   padding: calc(var(--nav-h) + 3rem) 0 calc(clamp(3.5rem, 8vw, 6.5rem) + clamp(18px, 3vw, 44px));
   overflow: hidden;
-  background: #1d2a20 url('../assets/images/farm/hero-cow.jpg') 30% 40% / cover no-repeat;
+  background: var(--green-dark) url('../assets/images/farm/hero-cow-duotone.jpg') 30% 40% / cover no-repeat;   /* green/white duotone with halftone dots, made from hero-cow.jpg */
   color: var(--white);
 }
-.hero-photo::before {                      /* light scrim: keeps the nav and headline readable */
+.hero-photo::before,
+.hero-photo::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.66) 100%);
   pointer-events: none;
 }
-.hero-copy { position: relative; z-index: 1; width: 100%; }
+.hero-photo::before {                      /* green scrim: keeps the nav and headline readable */
+  background:
+    linear-gradient(270deg, rgba(9,84,28,0.72) 0%, rgba(9,84,28,0.55) 40%, rgba(9,84,28,0) 62%),
+    linear-gradient(180deg, rgba(9,84,28,0.45) 0%, rgba(9,84,28,0) 28%, rgba(9,84,28,0.1) 55%, rgba(9,84,28,0.7) 100%);
+}
+@media (max-width: 960px) {
+  .hero-photo::before { background: linear-gradient(180deg, rgba(9,84,28,0.45) 0%, rgba(9,84,28,0.2) 30%, rgba(9,84,28,0.75) 100%); }
+}
+.hero-photo::after {                       /* fine even dot screen, so the solid greens carry texture too */
+  background: radial-gradient(circle, rgba(255,255,255,0.14) 1px, transparent 1.6px) 0 0 / 7px 7px;
+}
+.hero-copy { position: relative; z-index: 2; width: 100%; }
+.home nav:not(.scrolled) { background: linear-gradient(rgba(9,84,28,0.5), rgba(9,84,28,0)); }
 .hero-copy > * { margin-left: 46%; }        /* copy sits over the dark barn, the cow stays clear on the left */
 .home h1 {
   font-size: clamp(2.8rem, 5vw, 5.2rem);
