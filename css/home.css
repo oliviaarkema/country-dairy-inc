@@ -39,10 +39,11 @@
 .home nav:not(.scrolled) { background: linear-gradient(rgba(9,84,28,0.5), rgba(9,84,28,0)); }
 .hero-copy > * { margin-left: 46%; }        /* copy sits over the dark barn, the cow stays clear on the left */
 .home h1 {
-  font-size: clamp(2.8rem, 5vw, 5.2rem);
+  font-size: clamp(2.6rem, 4.6vw, 4.6rem);
   color: var(--white);
-  max-width: 12ch;
+  text-wrap: balance;
 }
+.home h1 .line { display: block; white-space: nowrap; }   /* two even lines on wide screens */
 .hero-copy p {
   margin-top: 1.5rem;
   font-size: clamp(1.1rem, 1.5vw, 1.3rem);
@@ -159,7 +160,7 @@
 }
 @media (max-width: 640px) {
   .hero-photo { min-height: 82vh; background-position: 78% 40%; }
-  .home h1 { font-size: clamp(2.4rem, 11vw, 3.4rem); }
+  .home h1 { font-size: clamp(1.9rem, 9.2vw, 3.4rem); }   /* "Simply Delightful" still fits one line */
   .hero-products { height: 260px; }
   .hero-products { height: 220px; }
   .hero-badge { width: 92px; margin-left: 0.25rem; }
