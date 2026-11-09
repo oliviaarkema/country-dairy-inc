@@ -6,77 +6,71 @@
 
 .home img { height: auto; object-fit: contain; }
 
-/* ── Hero: the Our Story sky (clouds over rolling grass), our milk standing in the grass ── */
-.hero-sky {
-  --wave-h: clamp(28px, 5vw, 72px);
-  --grass-h: max(16vw, 150px);              /* the grassy band the bottles stand in */
+/* ── Hero: full-bleed photo of the herd, oversized headline over it ── */
+.hero-photo {
   position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(580px, 94vh, 940px);
+  padding: calc(var(--nav-h) + 3rem) 0 calc(clamp(3.5rem, 8vw, 6.5rem) + clamp(18px, 3vw, 44px));
   overflow: hidden;
-  background: var(--sky-hero);
-  padding-top: calc(var(--nav-h) + clamp(3rem, 7vw, 6rem));
+  background: #1d2a20 url('../assets/images/farm/hero-cow.jpg') 30% 40% / cover no-repeat;
+  color: var(--white);
 }
-.hero-sky::before,
-.hero-sky::after {
+.hero-photo::before {                      /* light scrim: keeps the nav and headline readable */
   content: '';
   position: absolute;
-  left: 0; right: 0;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.66) 100%);
   pointer-events: none;
 }
-.hero-sky::before {                        /* clouds */
-  top: var(--nav-h);
-  height: 23.5vw;
-  background: url('../assets/images/hero/clouds.webp?v=20261023') 50% 0 / 100% auto no-repeat;
-}
-.hero-sky::after {                         /* rolling grass, cropped to its top */
-  bottom: 0;
-  height: var(--grass-h);
-  background: url('../assets/images/hero/grass-strip.webp?v=20261023') 50% 0 / max(100%, 884px) auto no-repeat;
-}
-.hero-grid {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  align-items: end;
-  gap: 2rem;
-}
-.hero-copy { padding-bottom: calc(var(--grass-h) + 1.5rem); }
+.hero-copy { position: relative; z-index: 1; width: 100%; }
+.hero-copy > * { margin-left: 46%; }        /* copy sits over the dark barn, the cow stays clear on the left */
 .home h1 {
-  font-size: clamp(2.3rem, 4.2vw, 3.8rem);
-  line-height: 1.05;
-  color: var(--ink);
-  max-width: 13ch;
+  font-size: clamp(2.8rem, 5vw, 5.2rem);
+  color: var(--white);
+  max-width: 12ch;
 }
 .hero-copy p {
-  margin-top: 1.25rem;
-  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  margin-top: 1.5rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
   line-height: 1.5;
-  color: var(--ink);
-  max-width: 30ch;
+  color: rgba(255,255,255,0.92);
+  max-width: 34ch;
 }
-.btn-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.25rem; }
+.pill-onphoto { background: var(--white); color: var(--green-dark); border-color: var(--white); }
+.pill-onphoto:hover { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
 
-/* Our milk, standing in the grass */
+/* ── Products intro: oversized title beside three of our bottles ── */
+.products-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 2px solid var(--green-dark);
+}
+.products-intro .section-sub { text-align: left; }
 .hero-products {
   position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   gap: clamp(0.25rem, 1.5vw, 1rem);
-  height: clamp(300px, 32vw, 460px);
-  margin-bottom: calc(var(--grass-h) * 0.42);
+  height: clamp(260px, 28vw, 400px);
 }
-.hero-products > img { width: auto; filter: drop-shadow(0 12px 10px rgba(0,0,0,0.25)); }
-.hero-products > .hp-gallon { height: 88%; }
-.hero-products > .hp-pint   { height: 62%; }
+.hero-products > img { width: auto; filter: drop-shadow(0 16px 16px rgba(23,36,27,0.18)); }
+.hero-products > .hp-gallon { height: 100%; }
+.hero-products > .hp-pint   { height: 70%; }
 
 /* Non-GMO badge: the full logo on a white disc, certifications set around it (static) */
 .hero-badge {
   position: absolute;
-  top: calc(-1 * clamp(10px, 2vw, 30px));
-  right: -6%;
+  top: -6%;
+  right: 0;
   z-index: 3;
-  width: clamp(140px, 13vw, 180px);
+  width: clamp(120px, 11vw, 160px);
   aspect-ratio: 1;
 }
 .hero-badge svg {
@@ -109,19 +103,22 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: clamp(420px, 42vw, 600px);
+  min-height: clamp(520px, 72vh, 780px);
   background: #9fc2df url('../assets/images/Princess.jpg') 50% 62% / cover no-repeat;
 }
 .herd-band::before {                       /* soft light fade so the copy reads over the photo */
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.75) 32%, rgba(255,255,255,0) 60%);
+  background: linear-gradient(270deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.4) 38%, rgba(0,0,0,0) 62%);
   pointer-events: none;
 }
 .herd-band .inner { position: relative; z-index: 1; width: 100%; }
-.herd-copy { max-width: 30rem; }
-.herd-copy .lead { color: var(--ink); max-width: 32ch; }
+.herd-copy { max-width: 30rem; margin-left: auto; }   /* right half, clear of the cow */
+.herd-copy .lead { color: rgba(255,255,255,0.92); max-width: 32ch; }
+.herd-band .section-title { color: var(--white); }
+.herd-band .pill-green { background: var(--white); color: var(--green-dark); border-color: var(--white); }
+.herd-band .pill-green:hover { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
 
 /* ── Story ── */
 .story-simple { background: var(--white); }
@@ -131,25 +128,25 @@
   gap: clamp(2.5rem, 6vw, 5rem);
   align-items: center;
 }
-.story-photo { border-radius: 28px; overflow: hidden; aspect-ratio: 4/3; background: var(--cream-mid); }
+.story-photo { border-radius: 4px; overflow: hidden; aspect-ratio: 4/5; background: var(--cream-mid); }
 .story-photo img { width: 100%; height: 100%; object-fit: cover; }
 .lead { font-size: 1.2rem; line-height: 1.6; margin: 1.25rem 0 2rem; max-width: 40ch; }
 
 /* ── Responsive ── */
 @media (max-width: 960px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-copy { padding-bottom: 0.5rem; text-align: center; }
-  .hero-copy p, .home h1 { margin-left: auto; margin-right: auto; }
-  .btn-row { justify-content: center; }
-  .hero-products { height: 340px; }
+  .hero-copy > * { margin-left: 0; }
+  .products-intro { grid-template-columns: 1fr; }
+  .hero-products { height: 320px; }
   .story-split { grid-template-columns: 1fr; }
   .herd-band { align-items: flex-start; background-position: 60% 100%; }
-  .herd-band::before { background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 45%, rgba(255,255,255,0) 72%); }
+  .herd-band::before { background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 80%); }
   .herd-copy, .herd-copy .section-title { margin: 0 auto; text-align: center; }
   .herd-copy .lead { margin-left: auto; margin-right: auto; }
 }
 @media (max-width: 640px) {
-  .hero-products { height: 280px; }
-  .hero-badge { width: 112px; top: 0; right: -4px; }
+  .hero-photo { min-height: 82vh; background-position: 78% 40%; }
+  .home h1 { font-size: clamp(2.4rem, 11vw, 3.4rem); }
+  .hero-products { height: 260px; }
+  .hero-badge { width: 104px; top: 0; right: 0; }
   .btn-row .pill { width: 100%; }
 }

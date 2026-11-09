@@ -2,6 +2,9 @@
    Country Dairy — Global Stylesheet
    ============================================================ */
 
+/* Montserrat for body and all-caps labels, Lobster for script accents (Bookman is self-hosted below) */
+@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
 /* ── @font-face ── */
 @font-face {
   font-family: 'BookmanStd';
@@ -1521,3 +1524,269 @@ footer .footer-certs img {
   .mosaic li.wide { grid-column: span 2; }
 }
 @media (prefers-reduced-motion: reduce) { .mosaic img { transition: none; } }
+
+/* ============================================================
+   Editorial refresh (Nov 2026)
+   Restrained palette, big Bookman headlines (the logo face), all-caps
+   Montserrat ExtraBold labels, Lobster accents, full-bleed photography.
+   Loaded last so it wins; `body` prefixes beat pages' inline styles.
+   ============================================================ */
+:root {
+  --green:       #3dae2b;
+  --green-light: #7fcf72;
+  --offwhite:    #f9fbf8;
+  --sky-hero:    #dfeef7;
+  --cream:       #f9fbf8;          /* older sections now sit on off-white */
+  --cream-mid:   #eaf1ec;
+  --ink:         #17241b;
+  --muted:       #4d5a51;
+  --label:  'Montserrat', system-ui, -apple-system, sans-serif;
+  --sans:   'Montserrat', system-ui, -apple-system, sans-serif;
+  --script: 'Lobster', 'Bookman Old Style', cursive;
+  --rule:    rgba(11, 103, 34, 0.18);
+}
+body { background: var(--white); color: var(--ink); font-family: var(--sans); }
+
+/* ── Type: big Bookman headlines, Lobster on the highlighted word ── */
+body .section-title,
+body .sky-header h1,
+.home h1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+  color: var(--green-dark);
+}
+body .section-title { font-size: clamp(2.3rem, 5vw, 4.4rem); }
+body h1 em, body h2 em, body h3 em {
+  font-family: var(--script);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--green);
+}
+body .section-sub { font-size: 1.15rem; color: var(--muted); margin-top: 1.1rem; }
+body h3 { color: var(--ink); }
+.lead { color: var(--ink); }
+
+/* Kicker: a quiet label with a short rule, no pill */
+body .kicker, body .label {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  background: none; padding: 0; border-radius: 0;
+  color: var(--green-dark);
+  font-family: var(--label);
+  font-size: 0.78rem; font-weight: 800; letter-spacing: 0.16em;
+}
+body .kicker::before, body .label::before { content: ''; width: 2rem; height: 2px; background: currentColor; }
+
+/* ── Buttons: one clean shape, two styles ── */
+.pill,
+.btn, .btn-outline, .btn-light, .all-link, .view-all-link {
+  min-height: 52px;
+  padding: 0.7rem 1.7rem;
+  border-width: 2px;
+  font-family: var(--label);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.pill-lg { min-height: 56px; padding: 0.8rem 2rem; font-size: 0.9rem; }
+.pill:hover, .btn:hover, .btn-outline:hover, .btn-light:hover, .all-link:hover, .view-all-link:hover { transform: none; }
+.pill-green:hover, .btn:hover, .btn:focus-visible { background: var(--ink); border-color: var(--ink); }
+.pill-white, .btn-outline, .all-link, .view-all-link { background: transparent; }
+
+/* ── Nav: white bar, green type; transparent over a photo hero ── */
+nav, nav.scrolled {
+  background: var(--white);
+  border-bottom: 0;
+}
+nav .nav-logo img { height: 60px; }
+nav .nav-logo:hover img { transform: none; }
+.nav-links { gap: 2.25rem; }
+.nav-links a,
+nav.scrolled .nav-links a {
+  color: var(--green-dark);
+  font-family: var(--label);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  border-bottom-width: 2px;
+}
+.nav-links a:hover,
+nav.scrolled .nav-links a:hover { color: var(--green-dark); border-bottom-color: var(--green-dark); }
+nav .nav-cta { min-height: 44px; padding: 0.5rem 1.2rem; background: transparent; color: var(--green-dark); border-color: var(--green-dark); }
+nav .nav-cta:hover { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
+.nav-toggle span { background: var(--green-dark); }
+nav:not(.scrolled) { background: linear-gradient(rgba(0,0,0,0.38), rgba(0,0,0,0)); border-bottom-color: transparent; }
+nav:not(.scrolled) .nav-links > li > a { color: var(--white); }
+nav:not(.scrolled) .nav-links > li > a:hover { border-bottom-color: var(--white); }
+nav:not(.scrolled) .nav-cta { color: var(--white); border-color: var(--white); }
+nav:not(.scrolled) .nav-cta:hover { background: var(--white); color: var(--green-dark); }
+nav:not(.scrolled) .nav-toggle span { background: var(--white); }
+nav .nav-drawer a { font-family: var(--label); font-size: 0.95rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+nav .nav-links .sub-menu a { font-family: var(--label); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* ── Sections: more air, flat color ── */
+.section { padding: clamp(5rem, 10vw, 8.5rem) 0; }
+/* Waves: one gentle rolling edge under headers and above the footer */
+.field-wave { display: block; fill: var(--white); height: clamp(18px, 3vw, 44px); z-index: 2; }
+.field-wave.on-offwhite { fill: var(--offwhite); }
+.field-wave.on-sky { fill: var(--sky-hero); }
+body .sky-header { padding-bottom: calc(clamp(3.5rem, 8vw, 6.5rem) + clamp(18px, 3vw, 44px)); }
+.footer-solid { position: relative; }
+.footer-solid::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  bottom: calc(100% - 1px);
+  height: clamp(18px, 3vw, 44px);
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'><path fill='%230b6722' d='M0,100 L0,11.9 L20,12.5 L40,14.8 L60,18.4 L80,22.4 L100,26.2 L120,29.1 L140,30.7 L160,31.0 L180,29.9 L200,27.9 L220,25.6 L240,23.7 L260,22.8 L280,23.6 L300,26.6 L320,31.7 L340,39.0 L360,47.9 L380,57.8 L400,67.9 L420,77.4 L440,85.4 L460,91.2 L480,94.5 L500,95.2 L520,93.4 L540,89.6 L560,84.4 L580,78.6 L600,73.0 L620,68.2 L640,64.7 L660,62.8 L680,62.2 L700,62.8 L720,63.9 L740,65.0 L760,65.3 L780,64.2 L800,61.2 L820,56.3 L840,49.5 L860,41.2 L880,32.1 L900,22.9 L920,14.4 L940,7.5 L960,2.9 L980,0.8 L1000,1.5 L1020,4.8 L1040,10.2 L1060,17.0 L1080,24.5 L1100,31.8 L1120,38.3 L1140,43.3 L1160,46.7 L1180,48.5 L1200,48.9 L1220,48.4 L1240,47.7 L1260,47.4 L1280,48.2 L1300,50.6 L1320,54.7 L1340,60.5 L1360,67.6 L1380,75.4 L1400,83.3 L1420,90.4 L1440,95.8 L1440,100 Z'/></svg>") 0 100% / 100% 100% no-repeat;
+  pointer-events: none;
+}
+hr.rule-green { display: none; }
+
+/* ── Page header: flat light blue, oversized title ── */
+body .sky-header {
+  background: var(--sky-hero);
+  padding: calc(var(--nav-h) + clamp(3.5rem, 8vw, 6.5rem)) 0 clamp(3.5rem, 8vw, 6.5rem);
+}
+body .sky-header::before, body .sky-header::after { display: none; }
+body .sky-header h1 { font-size: clamp(2.6rem, 6vw, 5.2rem); max-width: 16ch; }
+body .sky-header p { color: var(--ink); font-size: clamp(1.1rem, 1.5vw, 1.25rem); }
+body .sky-header .back-link { color: var(--green-dark); font-family: var(--label); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.14em; }
+body .sky-header-products img { filter: drop-shadow(0 18px 18px rgba(23, 36, 27, 0.18)); }
+
+/* Photo header: full-bleed farm photo, title set over it */
+body .sky-header.photo-header {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(540px, 82vh, 860px);
+  padding: calc(var(--nav-h) + 3rem) 0 calc(clamp(3rem, 7vw, 5.5rem) + clamp(18px, 3vw, 44px));
+  background: #1d2a20 var(--photo) var(--photo-pos, 50% 50%) / cover no-repeat;
+  text-align: left;
+  color: var(--white);
+}
+body .sky-header.photo-header::before {
+  display: block;
+  inset: 0; top: 0; height: auto;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 65%),
+    linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0.08) 50%, rgba(0,0,0,0.62) 100%);
+}
+body .sky-header.photo-header .inner { width: 100%; }
+body .sky-header.photo-header h1 { color: var(--white); font-size: clamp(2.8rem, 7vw, 6.2rem); max-width: 14ch; margin: 0; }
+body .photo-header h1 em, body .hero-photo h1 em, body .photo-band h2 em { color: var(--green-light); }
+body .sky-header.photo-header p { color: rgba(255,255,255,0.92); margin-left: 0; }
+body .sky-header.photo-header .kicker { color: var(--white); }
+
+/* ── Product tiles (homepage and Products page): flat light-blue squares ── */
+.products-circles { background: var(--white); }
+.circle-grid { --gap-x: clamp(1rem, 2.4vw, 2rem); gap: clamp(2.5rem, 4vw, 3.5rem) var(--gap-x); }
+.circle-card { gap: 1rem; }
+.circle {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: var(--sky-hero);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.circle-grid .circle img { inset: 12% 18% 8%; width: 64%; height: 80%; filter: drop-shadow(0 14px 12px rgba(23,36,27,0.16)); }
+.circle-grid .circle img.wide { inset: 18% 10%; width: 80%; height: 64%; }
+.circle-grid .circle img.tub { inset: 26% 16%; width: 68%; height: 48%; }
+.circle .butter-art { inset: 28% 14%; height: 44%; }
+.circle-grid .circle.pair img { width: 58%; height: auto; }
+.circle-grid .circle.pair img:first-child { inset: 22% auto auto 6%; }
+.circle-grid .circle.pair img:last-child  { inset: auto 6% 22% auto; }
+.circle .soft-serve-art { inset: 10% 22% 8%; width: 56%; height: 82%; }
+.circle-label {
+  font-family: var(--label);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+.circle-card:hover .circle { transform: none; }
+.circle-card:hover .circle img { transform: scale(1.04); }
+.circle-card:hover .circle-label { color: var(--green-dark); }
+
+/* ── Values: off-white, ruled columns, Bookman titles ── */
+.values-band { background: var(--offwhite); color: var(--ink); }
+.icon-grid { gap: clamp(2rem, 4vw, 3.5rem); text-align: left; }
+.icon-grid li { align-items: flex-start; gap: 0.6rem; padding-top: 1.75rem; border-top: 2px solid var(--green-dark); }
+.icon-grid strong { color: var(--green-dark); font-size: 1.45rem; line-height: 1.2; }
+.icon-grid span:last-child { color: var(--muted); max-width: 32ch; }
+.icon-badge { width: 52px; height: 52px; background: var(--green-dark); color: var(--white); }
+.icon-badge svg { width: 26px; height: 26px; }
+.icon-grid li:hover .icon-badge { animation: none; }
+
+/* ── Find Us: flat light blue, plain tiles ── */
+body .find-band,
+body .find-band.on-cream, body .find-band.on-green, body .find-band.on-values, body .find-band.no-edge {
+  background: var(--sky-hero);
+  padding: clamp(5rem, 10vw, 8.5rem) 0;
+}
+body .find-band::before, body .find-band::after { display: none; }
+.find-grid { gap: 1rem; }
+.find-card { border: 0; border-radius: 4px; padding: 2.25rem 1.25rem; align-items: flex-start; text-align: left; }
+.find-card strong { font-family: var(--label); font-size: 0.9rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
+.find-card:hover { transform: none; background: var(--green-dark); }
+.find-card:hover strong { color: var(--white); }
+.find-card:hover .icon-badge { background: var(--white); color: var(--green-dark); }
+
+/* ── Footer: simple, deep green ── */
+.footer-solid { padding: clamp(3.5rem, 7vw, 5rem) 0 2rem; }
+footer .footer-logo-solid img { height: 76px; }
+.footer-links a { font-family: var(--label); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.14em; border-bottom-width: 2px; }
+.footer-links a:hover { border-bottom-color: var(--white); }
+.footer-social { justify-content: flex-start; margin: 2.5rem 0 1.5rem; }
+.footer-social a { width: 44px; height: 44px; background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.6); }
+.footer-social a:hover { transform: none; background: var(--white); color: var(--green-dark); }
+.footer-social svg { width: 20px; height: 20px; }
+.footer-certs { justify-content: flex-start; }
+footer .footer-certs img { height: 52px; border-radius: 4px; }
+
+/* ── Info pages (Farming, Dairy Plant, Cows): ruled columns, not boxes ── */
+.info-band { background: var(--offwhite); }
+body .info-band .info-card, body .info-card {
+  background: none;
+  border-radius: 0;
+  padding: 1.75rem 0 0;
+  border-top: 2px solid var(--green-dark);
+}
+.info-card .icon-badge { width: 48px; height: 48px; }
+.info-card .icon-badge svg { width: 24px; height: 24px; }
+body .info-card h3, body .steps h3, body .cert-card h3, body .why-lely h3, body .farm-card h3 { font-family: var(--serif); color: var(--green-dark); }
+.info-card p, .steps p { color: var(--muted); }
+.info-photo, .farm-photo, .mosaic li, .story-photo, .farm-card-photo { border-radius: 4px; }
+.info-facts li { background: transparent; border: 1.5px solid var(--green-dark); }
+.info-intro .lead { color: var(--ink); }
+.steps li { background: none; border-radius: 0; padding: 1.5rem 0 0; border-top: 2px solid var(--green-dark); }
+.steps li::before {
+  width: auto; height: auto; border-radius: 0; background: none;
+  color: var(--green);
+  font-family: var(--serif); font-size: 3rem; font-weight: 700; line-height: 1;
+  content: counter(step, decimal-leading-zero);
+}
+body .cert-card, body .info-band .cert-card { background: var(--white); border: 0; border-radius: 4px; padding: clamp(1.5rem, 2.5vw, 2rem); }
+body .why-lely { border-radius: 4px; }
+.mosaic figcaption { border-radius: 2px; font-family: var(--label); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* Photo bands: deep green wash keeps the texture, type stays white */
+.photo-band::before { background: rgba(11, 103, 34, 0.88); }
+.photo-band .section-title { color: var(--white); }
+
+/* ── Product detail pages: flatter cards ── */
+body div.variant-row, body div.flavor-card, body .milk-card, body article.milk-card { border-radius: 4px; }
+body section.variants-section { background: var(--white); }
+body span.variants-label, body span.flavor-category-label { background: none; padding: 0; border-radius: 0; letter-spacing: 0.16em; font-size: 0.8rem; }
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+  nav .nav-logo img { height: 50px; }
+  body .section-title { font-size: clamp(2rem, 9.5vw, 2.8rem); }
+  body .sky-header h1 { font-size: clamp(2.2rem, 10.5vw, 3rem); }
+  body .sky-header.photo-header { min-height: 78vh; }
+  body .sky-header.photo-header h1 { font-size: clamp(2.4rem, 11.5vw, 3.4rem); }
+  .icon-grid li { padding-top: 1.25rem; }
+  .footer-social, .footer-certs { justify-content: center; }
+}
