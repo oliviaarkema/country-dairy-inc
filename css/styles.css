@@ -1677,13 +1677,13 @@ body .sky-header.photo-header::before {
 body .sky-header.photo-header.duo { background-color: var(--green-dark); }
 body .sky-header.photo-header.duo::before {
   background:
-    linear-gradient(90deg, rgba(9,84,28,0.72) 0%, rgba(9,84,28,0.35) 45%, rgba(9,84,28,0) 70%),
-    linear-gradient(180deg, rgba(9,84,28,0.45) 0%, rgba(9,84,28,0) 28%, rgba(9,84,28,0.1) 55%, rgba(9,84,28,0.7) 100%);
+    linear-gradient(90deg, rgba(9,84,28,0.6) 0%, rgba(9,84,28,0.28) 45%, rgba(9,84,28,0) 70%),
+    linear-gradient(180deg, rgba(9,84,28,0.38) 0%, rgba(9,84,28,0) 28%, rgba(9,84,28,0.06) 55%, rgba(9,84,28,0.6) 100%);
 }
 body .sky-header.photo-header.duo::after {
   display: block;
   inset: 0; top: 0; bottom: 0; height: auto;
-  background: radial-gradient(circle, rgba(255,255,255,0.14) 1px, transparent 1.6px) 0 0 / 7px 7px;
+  background: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1.6px) 0 0 / 7px 7px;
 }
 body .sky-header.photo-header .inner { width: 100%; }
 body .sky-header.photo-header h1 { color: var(--white); font-size: clamp(2.8rem, 7vw, 6.2rem); max-width: 14ch; margin: 0; }

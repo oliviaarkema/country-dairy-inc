@@ -26,14 +26,14 @@
 }
 .hero-photo::before {                      /* green scrim: keeps the nav and headline readable */
   background:
-    linear-gradient(270deg, rgba(9,84,28,0.72) 0%, rgba(9,84,28,0.55) 40%, rgba(9,84,28,0) 62%),
-    linear-gradient(180deg, rgba(9,84,28,0.45) 0%, rgba(9,84,28,0) 28%, rgba(9,84,28,0.1) 55%, rgba(9,84,28,0.7) 100%);
+    linear-gradient(270deg, rgba(9,84,28,0.62) 0%, rgba(9,84,28,0.45) 40%, rgba(9,84,28,0) 62%),
+    linear-gradient(180deg, rgba(9,84,28,0.38) 0%, rgba(9,84,28,0) 28%, rgba(9,84,28,0.06) 55%, rgba(9,84,28,0.6) 100%);
 }
 @media (max-width: 960px) {
   .hero-photo::before { background: linear-gradient(180deg, rgba(9,84,28,0.45) 0%, rgba(9,84,28,0.2) 30%, rgba(9,84,28,0.75) 100%); }
 }
 .hero-photo::after {                       /* fine even dot screen, so the solid greens carry texture too */
-  background: radial-gradient(circle, rgba(255,255,255,0.14) 1px, transparent 1.6px) 0 0 / 7px 7px;
+  background: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1.6px) 0 0 / 7px 7px;
 }
 .hero-copy { position: relative; z-index: 2; width: 100%; }
 .home nav:not(.scrolled) { background: linear-gradient(rgba(9,84,28,0.5), rgba(9,84,28,0)); }
