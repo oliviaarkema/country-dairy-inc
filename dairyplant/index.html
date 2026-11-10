@@ -8,6 +8,32 @@
   <link rel="stylesheet" href="../css/styles.css?v=20261154" />
   <style>
     .info-photo img { object-position: 50% 40%; }
+    /* ── Producer-handler band ── */
+    .ph-band { background: var(--green-dark); color: var(--white); padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+    .ph-inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+    .ph-band .section-title { color: var(--white); }
+    .ph-copy p { margin-top: 1rem; font-size: 1.1rem; line-height: 1.6; color: rgba(255,255,255,0.9); max-width: 44ch; }
+    .ph-stats { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 300px; gap: clamp(1rem, 3vw, 2rem); margin: 0; }
+    .ph-stats div { padding-top: 1rem; border-top: 2px solid rgba(255,255,255,0.5); }
+    .ph-stats dt { font-family: var(--serif); font-weight: 700; font-size: clamp(3.5rem, 7vw, 5.5rem); line-height: 1; }
+    .ph-stats dd { margin: 0.5rem 0 0; font-family: var(--label); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.5; color: rgba(255,255,255,0.9); }
+    .ph-source { grid-column: 1 / -1; font-size: 0.8rem; color: rgba(255,255,255,0.65); }
+    /* ── HTST pasteurization ── */
+    .htst { background: var(--white); }
+    @media (max-width: 860px) { .ph-inner { grid-template-columns: minmax(0, 1fr); } }
+    /* ── Milk testing ── */
+    .qc { background: var(--white); }
+    .qc-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); max-width: 980px; margin: 0 auto; }
+    .qc-card { padding: clamp(1.5rem, 2.5vw, 2rem); background: var(--offwhite); border-top: 3px solid var(--green-dark); }
+    .qc-card h3 { font-family: var(--serif); font-size: 1.35rem; color: var(--green-dark); }
+    .qc-card > p { margin-top: 0.5rem; font-size: 1rem; line-height: 1.55; color: var(--muted); }
+    .qc-list { margin: 1.25rem 0 0; display: grid; gap: 0.9rem; }
+    .qc-list dt { font-family: var(--label); font-weight: 800; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .qc-list dd { margin: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .qc-list dd span { padding: 0.25rem 0.6rem; background: var(--white); border: 1px solid rgba(11,103,34,0.22); font-size: 0.85rem; font-weight: 700; color: var(--green-dark); }
+    .qc-contact { margin: clamp(1.75rem, 3vw, 2.5rem) auto 0; text-align: center; font-size: 1rem; color: var(--ink); }
+    .qc-contact a { color: var(--green-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    @media (max-width: 760px) { .qc-cards { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
@@ -124,6 +150,20 @@
     </div>
   </section>
 
+  <!-- Producer-handler -->
+  <section class="ph-band" aria-labelledby="ph-title">
+    <div class="inner ph-inner">
+      <div class="ph-copy reveal">
+        <h2 id="ph-title" class="section-title left">A rare kind of dairy</h2>
+        <p>We&rsquo;re a producer-handler: we milk our own cows and bottle our own milk. We own every step, from our herd of registered Holsteins to the gallon on your store shelf. Very few dairies in the country still work this way.</p>
+      </div>
+      <dl class="ph-stats reveal">
+        <div><dt>37</dt><dd>producer-handlers in the whole country</dd></div>
+      </dl>
+      <p class="ph-source">Source: USDA count of producer-handlers, May 2009.</p>
+    </div>
+  </section>
+
   <section class="section info-band">
     <div class="inner">
       <div class="info-head reveal">
@@ -150,20 +190,13 @@
     </div>
   </section>
 
-  <section class="section">
+  <!-- HTST pasteurization -->
+  <section class="section htst" aria-labelledby="htst-title">
     <div class="inner">
-      <ul class="info-cards" role="list">
-        <li class="info-card reveal">
-          <span class="icon-badge"><svg aria-hidden="true"><use href="#i-list"/></svg></span>
-          <h3>Simple ingredients</h3>
-          <p>Our white milk is just milk, with vitamins where the label says so. Everything else adds only what it needs.</p>
-        </li>
-        <li class="info-card reveal">
-          <span class="icon-badge"><svg aria-hidden="true"><use href="#i-sprout"/></svg></span>
-          <h3>Non-GMO milk &amp; cream</h3>
-          <p>Non-GMO Project Verified, starting with the crops we grow for our herd. <a href="../farming/">How we farm</a></p>
-        </li>
-      </ul>
+      <div class="info-head reveal">
+        <h2 id="htst-title" class="section-title">Pasteurized the classic way</h2>
+        <p class="section-sub">We use high temperature, short time (HTST) pasteurization: a quick heat, then a fast chill. It keeps the fresh taste, reduces harmful bacteria and helps milk last longer, without changing the milk the way fairlife and many extended shelf life milks do.</p>
+      </div>
     </div>
   </section>
 
@@ -201,6 +234,35 @@
           </ul>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- Milk testing and quality control -->
+  <section class="section qc" aria-labelledby="qc-title">
+    <div class="inner">
+      <div class="info-head reveal">
+        <h2 id="qc-title" class="section-title">Tested, and tested again</h2>
+        <p class="section-sub">Quality control doesn&rsquo;t stop at certification. We test our milk on a regular schedule at several sample points in the plant, checking what&rsquo;s in it and making sure it&rsquo;s clean.</p>
+      </div>
+      <div class="qc-cards">
+        <article class="qc-card reveal">
+          <h3>Milk content</h3>
+          <p>How much fat, lactose, solids and protein are in the milk, so every bottle matches its label.</p>
+          <dl class="qc-list">
+            <div><dt>Tests</dt><dd><span>Fat</span><span>Lactose</span><span>Solids</span><span>Protein</span></dd></div>
+            <div><dt>Sample points</dt><dd><span>MT1</span><span>MT2</span><span>MB</span><span>SB</span></dd></div>
+          </dl>
+        </article>
+        <article class="qc-card reveal">
+          <h3>Milk quality</h3>
+          <p>Bacteria counts that show the milk is fresh, clean and handled right from the farm to the bottle.</p>
+          <dl class="qc-list">
+            <div><dt>Tests</dt><dd><span>PI count</span><span>Standard plate count (SPC)</span></dd></div>
+            <div><dt>Sample points</dt><dd><span>X053-1</span><span>X053-2</span><span>MB</span><span>SB</span></dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="qc-contact reveal">Questions or quality concerns? Email us at <a href="mailto:qcfeedback@countrydairy.com">qcfeedback@countrydairy.com</a>.</p>
     </div>
   </section>
 
