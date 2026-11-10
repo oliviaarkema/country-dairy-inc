@@ -74,7 +74,8 @@
     .simply-card h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
     .simply-card p { font-size: 1.1rem; line-height: 1.6; color: #3d3a37; margin-top: 0.4rem; max-width: 52ch; }
     /* ── Butterfat ── */
-    .butterfat { background: var(--cream); padding: clamp(2rem, 4vw, 3rem) 0 clamp(3.5rem, 7vw, 5.5rem); }
+    .butterfat { background: var(--cream); padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(3.5rem, 7vw, 5.5rem); }
+    .butterfat-title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
     .butterfat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
     .butterfat-item { display: flex; align-items: flex-start; gap: 1.25rem; padding-top: 1.5rem; border-top: 2px solid var(--green-dark); }
     .butterfat-num { flex-shrink: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(3.2rem, 6vw, 4.6rem); line-height: 0.9; color: var(--green-dark); }
@@ -602,8 +603,9 @@
   </section>
 
     <!-- Butterfat: why ours is richer -->
-    <section class="butterfat" aria-label="Butterfat">
+    <section class="butterfat" aria-labelledby="butterfat-title">
       <div class="inner">
+        <h2 id="butterfat-title" class="butterfat-title">Why is our ice cream so creamy?</h2>
         <div class="butterfat-grid">
           <div class="butterfat-item">
             <span class="butterfat-num">16<small>%</small></span>
