@@ -1822,3 +1822,9 @@ body h1:has(em), body h2:has(em), body h3:has(em), body h4:has(em) {
   letter-spacing: 0;
 }
 body h1 em, body h2 em, body h3 em, body h4 em { font-family: inherit; font-weight: inherit; font-style: normal; }
+
+/* Small all-caps text link to a related article */
+.read-link { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 1.25rem; font-family: var(--label); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-dark); text-decoration: none; }
+.read-link .icon { transition: transform 0.2s; }
+.read-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.read-link:hover .icon { transform: translateX(3px); }

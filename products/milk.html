@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Milk — Country Dairy</title>
-  <link rel="stylesheet" href="../css/styles.css?v=20261153" />
+  <link rel="stylesheet" href="../css/styles.css?v=20261154" />
   <style>
 
     .product-hero {
@@ -115,7 +115,17 @@
       .variants-grid { grid-template-columns: 1fr; }
     }
     /* ── Flavored milk ── */
-    .flavored-section { background: var(--cream); padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+    .flavored-section { background: var(--cream); padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+    /* ── Non-GMO article link ── */
+    .nongmo-note { background: var(--cream); padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+    .nongmo-card { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); max-width: 880px; margin: 0 auto; padding: 1.25rem clamp(1.25rem, 3vw, 2rem); background: var(--white); border: 2px solid transparent; border-radius: 4px; color: inherit; text-decoration: none; transition: border-color 0.2s; }
+    .nongmo-card:hover { border-color: var(--green); }
+    .nongmo-card img { flex-shrink: 0; width: 72px; height: auto; border-radius: 8px; }
+    .nongmo-text { flex: 1; display: flex; flex-direction: column; gap: 0.25rem; }
+    .nongmo-text h2 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
+    .nongmo-text > span { font-size: 0.95rem; line-height: 1.5; color: #3d3a37; }
+    .nongmo-card .pill { flex-shrink: 0; }
+    @media (max-width: 640px) { .nongmo-card { flex-wrap: wrap; } .nongmo-text { flex-basis: calc(100% - 72px - 1rem); } .nongmo-card .pill { width: 100%; justify-content: center; } }
     .flavor-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
     .flavor-feature {
       display: flex; align-items: center; gap: 1.75rem;
@@ -395,6 +405,20 @@
         <p class="bulk-note">Bulk and food service sizes are available for schools and institutions.</p>
       </div>
     </section>
+
+    <!-- Non-GMO article link -->
+    <section class="nongmo-note" aria-labelledby="nongmo-title">
+      <div class="inner">
+        <a href="../blog/why-we-chose-non-gmo.html" class="nongmo-card">
+          <img src="../assets/images/certs/non-gmo.png" alt="Non-GMO Project Verified" loading="lazy" />
+          <span class="nongmo-text">
+            <h2 id="nongmo-title">Why we chose Non-GMO</h2>
+            <span>How and why our milk and cream became Non-GMO Project Verified.</span>
+          </span>
+          <span class="pill pill-green">Read the article <svg class="icon"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </section>
   </main>
 
   <!-- Checker stripe — above locator -->
@@ -477,6 +501,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261153"></script>
+  <script src="../js/main.js?v=20261154"></script>
 </body>
 </html>
