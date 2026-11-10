@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ice Cream — Country Dairy</title>
-  <link rel="stylesheet" href="../css/styles.css?v=20261147" />
+  <link rel="stylesheet" href="../css/styles.css?v=20261152" />
   <style>
     .product-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh; }
     .product-hero-img { background: var(--cream-mid); position: relative; overflow: hidden; }
@@ -60,7 +60,8 @@
     .farm-store-details { margin-top: 1.75rem; display: flex; flex-direction: column; gap: 1rem; }
     .farm-store-detail strong { display: block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 0.2rem; }
     .farm-store-detail span { font-size: 0.88rem; color: rgba(255,255,255,0.75); }
-    .farm-store-img { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: rgba(255,255,255,0.2); letter-spacing: 0.1em; text-transform: uppercase; }
+    .farm-store-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+    .farm-store-img { overflow: hidden; border-radius: 4px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: rgba(255,255,255,0.2); letter-spacing: 0.1em; text-transform: uppercase; }
     @media (max-width: 768px) { .product-hero { grid-template-columns: 1fr; min-height: auto; } .product-hero-img { aspect-ratio: 4/3; min-height: 280px; } .variants-grid { grid-template-columns: 1fr 1fr; } .farm-store-cta-inner { grid-template-columns: 1fr; } }
     @media (max-width: 500px) { .variants-grid { grid-template-columns: 1fr; } }
     /* ── Simply line intro ── */
@@ -72,17 +73,29 @@
     .simply-card .icon-badge { background: var(--green-dark); color: var(--white); }
     .simply-card h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
     .simply-card p { font-size: 1.1rem; line-height: 1.6; color: #3d3a37; margin-top: 0.4rem; max-width: 52ch; }
+    /* ── Butterfat ── */
+    .butterfat { background: var(--cream); padding-top: clamp(2rem, 4vw, 3rem); }
+    .butterfat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
+    .butterfat-item { display: flex; align-items: flex-start; gap: 1.25rem; padding-top: 1.5rem; border-top: 2px solid var(--green-dark); }
+    .butterfat-num { flex-shrink: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(3.2rem, 6vw, 4.6rem); line-height: 0.9; color: var(--green-dark); }
+    .butterfat-num small { font-size: 0.5em; vertical-align: top; }
+    .butterfat h3 { font-family: var(--label); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-dark); }
+    .butterfat p { margin-top: 0.5rem; font-size: 1.05rem; line-height: 1.6; color: #3d3a37; max-width: 40ch; }
+    @media (max-width: 760px) { .butterfat-grid { grid-template-columns: minmax(0, 1fr); } .butterfat-item { flex-direction: column; gap: 0.75rem; } }
+    .soft-serve-facts { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; font-family: var(--label); font-weight: 800; font-size: 0.85rem !important; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-dark) !important; }
+    .soft-serve-facts > span { display: inline-flex; align-items: center; gap: 0.5rem; }
+    @media (max-width: 760px) { .soft-serve-facts { justify-content: center; } }
     #simply-flavors { scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
 
     /* ── Premium Soft Serve ── */
     .soft-serve { background: var(--sky-hero); }
     .soft-serve-inner { display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 3rem); max-width: 900px; }
-    .soft-serve-art {
-      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-      width: clamp(130px, 16vw, 190px); aspect-ratio: 1; border-radius: 50%;
-      background: var(--white); color: var(--green-dark);
+    .soft-serve-photo {
+      flex-shrink: 0; margin: 0;
+      width: clamp(200px, 26vw, 320px); aspect-ratio: 4 / 5;
+      border-radius: 4px; overflow: hidden;
     }
-    .soft-serve-art svg { width: 48%; height: 48%; fill: currentColor; }
+    .soft-serve-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
     .soft-serve h2 { font-size: clamp(2rem, 4vw, 3rem); }
     .soft-serve p { font-size: 1.15rem; line-height: 1.6; color: #3d3a37; margin-top: 0.6rem; max-width: 46ch; }
 
@@ -199,6 +212,28 @@
         </div>
         <a href="#simply-flavors" class="pill pill-green pill-lg">Learn More <svg class="icon"><use href="#i-arrow"/></svg></a>
       </div>
+      </div>
+    </section>
+
+    <!-- Butterfat: why ours is richer -->
+    <section class="butterfat" aria-label="Butterfat">
+      <div class="inner">
+        <div class="butterfat-grid">
+          <div class="butterfat-item">
+            <span class="butterfat-num">16<small>%</small></span>
+            <div>
+              <h3>Butterfat ice cream</h3>
+              <p>Our ice cream is made with 16% butterfat, which makes it a true super premium ice cream: dense, rich and creamy in every scoop.</p>
+            </div>
+          </div>
+          <div class="butterfat-item">
+            <span class="butterfat-num">6<small>%</small></span>
+            <div>
+              <h3>Butterfat soft serve</h3>
+              <p>Our soft serve is made with 6% butterfat, so it&rsquo;s extremely velvety and never watery like some other soft serve. It&rsquo;s gluten free, too.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -353,7 +388,7 @@
               </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-photo is-pending"><svg aria-hidden="true"><use href="#i-cone"/></svg><span>Photo coming soon</span></span>
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/moonster-cookie.jpg" alt="A cup of Moonster Cookie ice cream at the Farm Store" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Moonster Cookie</span></div>
               <p class="flavor-desc">Peanut butter ice cream with candy-coated chocolate pieces.</p>
               <p class="flavor-pending">Ingredients and allergens coming soon.</p>
@@ -512,7 +547,7 @@
               </details>
             </div>
             <div class="flavor-card">
-              <span class="flavor-photo is-pending"><svg aria-hidden="true"><use href="#i-cone"/></svg><span>Photo coming soon</span></span>
+              <span class="flavor-photo"><img src="../assets/images/ice-cream/orange-pineapple.jpg" alt="Simply Orange Pineapple ice cream, scooped" loading="lazy" /></span>
               <div class="flavor-head"><span class="flavor-name">Simply Orange Pineapple</span><span class="flavor-badges"><span class="flavor-badge simply" title="Simply line"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span class="sr-only">Simply line</span></span></span></div>
               <p class="flavor-desc">Orange pineapple ice cream with pineapple pieces.</p>
               <p class="flavor-pending">Ingredients and allergens coming soon.</p>
@@ -579,10 +614,11 @@
   <!-- Premium Soft Serve -->
   <section class="section soft-serve" id="soft-serve" aria-label="Premium Soft Serve">
     <div class="inner soft-serve-inner">
-      <span class="soft-serve-art" aria-hidden="true"><svg><use href="#i-cone"/></svg></span>
+      <figure class="soft-serve-photo"><img src="../assets/images/products/soft-serve-cone.jpg" alt="A chocolate soft serve cone held up in front of the Country Dairy farm" loading="lazy" /></figure>
       <div>
         <h2>Premium Soft Serve</h2>
         <p>Smooth, creamy soft serve made with milk and cream from our own Holstein herd.</p>
+        <p class="soft-serve-facts"><span>6% butterfat</span><span><span class="flavor-badge no-wheat"><svg aria-hidden="true"><use href="#i-no-wheat"/></svg></span>Gluten free</span></p>
       </div>
     </div>
   </section>
@@ -608,8 +644,7 @@
           </div>
         </div>
         <div class="farm-store-img">
-          <!-- <img src="../assets/images/farm-store.jpg" alt="Country Dairy Farm Store"> -->
-          Farm Store
+          <img src="../assets/images/story/farm-store.jpg" alt="The Country Dairy Farm Store, with a Holstein statue out front" loading="lazy" />
         </div>
       </div>
     </div>
@@ -695,6 +730,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261147"></script>
+  <script src="../js/main.js?v=20261152"></script>
 </body>
 </html>

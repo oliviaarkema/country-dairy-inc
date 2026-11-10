@@ -1802,3 +1802,15 @@ body span.variants-label, body span.flavor-category-label { background: none; pa
   .icon-grid li { padding-top: 1.25rem; }
   .footer-social, .footer-certs { justify-content: center; }
 }
+
+/* Photo variants: a full-bleed photo in a product tile or blog card */
+.circle-grid .circle.photo img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; filter: none; }
+.circle-card:hover .circle.photo img { transform: scale(1.04); }
+.blog-art { flex-shrink: 0; width: 100%; height: auto; }   /* the shared .icon size class would shrink the icon art */
+.blog-art.photo { overflow: hidden; }
+.blog-art.photo img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; object-position: 50% 32%; }
+.article-photo { margin: 0 0 2rem; border-radius: 4px; overflow: hidden; aspect-ratio: 4 / 3; }
+.article-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+
+/* One color per heading: the script accent word takes the heading's own color */
+body h1 em, body h2 em, body h3 em, body h4 em { color: inherit !important; opacity: 1 !important; }
