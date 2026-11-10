@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ice Cream — Country Dairy</title>
-  <link rel="stylesheet" href="../css/styles.css?v=20261152" />
+  <link rel="stylesheet" href="../css/styles.css?v=20261153" />
   <style>
     .product-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh; }
     .product-hero-img { background: var(--cream-mid); position: relative; overflow: hidden; }
@@ -74,15 +74,32 @@
     .simply-card h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
     .simply-card p { font-size: 1.1rem; line-height: 1.6; color: #3d3a37; margin-top: 0.4rem; max-width: 52ch; }
     /* ── Butterfat ── */
-    .butterfat { background: var(--cream); padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(3.5rem, 7vw, 5.5rem); }
-    .butterfat-title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
-    .butterfat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
-    .butterfat-item { display: flex; align-items: flex-start; gap: 1.25rem; padding-top: 1.5rem; border-top: 2px solid var(--green-dark); }
-    .butterfat-num { flex-shrink: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(3.2rem, 6vw, 4.6rem); line-height: 0.9; color: var(--green-dark); }
+    .butterfat { background: var(--cream); padding: clamp(2.5rem, 5vw, 4rem) 0; }
+    /* torn paper note: zigzag top and bottom edges, a slight tilt and a strip of tape */
+    .butterfat-paper { position: relative; max-width: 880px; margin: 0 auto; transform: rotate(-1deg); filter: drop-shadow(0 8px 14px rgba(23,36,27,0.12)); }
+    .butterfat-paper::before { content: ''; position: absolute; z-index: 1; top: -10px; left: 50%; width: 110px; height: 26px; transform: translateX(-50%) rotate(3deg); background: rgba(127,207,114,0.45); }
+    .butterfat-note {
+      display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); align-items: center; gap: clamp(1.25rem, 3vw, 2.5rem);
+      padding: clamp(1.75rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.5rem);
+      background: var(--white);
+      --tear: 9px;
+      -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--tear)) 51% repeat-x,
+                    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--tear)) 51% repeat-x;
+              mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--tear)) 51% repeat-x,
+                    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--tear)) 51% repeat-x;
+    }
+    .butterfat-title { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; }
+    .butterfat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
+    .butterfat-item { display: flex; flex-direction: column; gap: 0.35rem; padding-left: clamp(1rem, 2vw, 1.5rem); border-left: 2px dashed rgba(11,103,34,0.3); }
+    .butterfat-num { font-family: var(--serif); font-weight: 700; font-size: clamp(2.2rem, 3.6vw, 2.8rem); line-height: 1; color: var(--green-dark); }
     .butterfat-num small { font-size: 0.5em; vertical-align: top; }
-    .butterfat h3 { font-family: var(--label); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-dark); }
-    .butterfat p { margin-top: 0.5rem; font-size: 1.05rem; line-height: 1.6; color: #3d3a37; max-width: 40ch; }
-    @media (max-width: 760px) { .butterfat-grid { grid-template-columns: minmax(0, 1fr); } .butterfat-item { flex-direction: column; gap: 0.75rem; } }
+    .butterfat h3 { font-family: var(--label); font-weight: 800; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-dark); }
+    .butterfat p { margin-top: 0.35rem; font-size: 0.95rem; line-height: 1.55; color: #3d3a37; }
+    @media (max-width: 760px) {
+      .butterfat-paper { transform: none; }
+      .butterfat-note { grid-template-columns: minmax(0, 1fr); padding-top: 2.25rem; padding-bottom: 2.25rem; }
+      .butterfat-grid { grid-template-columns: minmax(0, 1fr); }
+    }
     .soft-serve-facts { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; font-family: var(--label); font-weight: 800; font-size: 0.85rem !important; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-dark) !important; }
     .soft-serve-facts > span { display: inline-flex; align-items: center; gap: 0.5rem; }
     @media (max-width: 760px) { .soft-serve-facts { justify-content: center; } }
@@ -605,6 +622,8 @@
     <!-- Butterfat: why ours is richer -->
     <section class="butterfat" aria-labelledby="butterfat-title">
       <div class="inner">
+        <div class="butterfat-paper">
+        <div class="butterfat-note">
         <h2 id="butterfat-title" class="butterfat-title">Why is our ice cream so creamy?</h2>
         <div class="butterfat-grid">
           <div class="butterfat-item">
@@ -621,6 +640,8 @@
               <p>Our soft serve is made with 6% butterfat, so it&rsquo;s extremely velvety and never watery like some other soft serve. It&rsquo;s gluten free, too.</p>
             </div>
           </div>
+        </div>
+        </div>
         </div>
       </div>
     </section>
@@ -732,6 +753,6 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261152"></script>
+  <script src="../js/main.js?v=20261153"></script>
 </body>
 </html>

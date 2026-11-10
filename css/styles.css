@@ -1814,3 +1814,11 @@ body span.variants-label, body span.flavor-category-label { background: none; pa
 
 /* One color per heading: the script accent word takes the heading's own color */
 body h1 em, body h2 em, body h3 em, body h4 em { color: inherit !important; opacity: 1 !important; }
+
+/* One font per heading: a heading with a Lobster accent word is set entirely in Lobster */
+body h1:has(em), body h2:has(em), body h3:has(em), body h4:has(em) {
+  font-family: var(--script);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+body h1 em, body h2 em, body h3 em, body h4 em { font-family: inherit; font-weight: inherit; font-style: normal; }
