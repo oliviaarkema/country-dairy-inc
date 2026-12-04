@@ -1,0 +1,63 @@
+<nav>
+  <div class="nav-inner">
+    <a href="{{root}}index.html" class="nav-logo" aria-label="Country Dairy home">
+      <img src="{{root}}logo.png" alt="Country Dairy" />
+    </a>
+    <ul class="nav-links" role="list">
+      <li class="has-sub">
+        <a href="{{root}}our-story.html" aria-haspopup="true">Our Story <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></a>
+        <ul class="sub-menu" role="list">
+          <li><a href="{{root}}farming/">Our Farm</a></li>
+          <li><a href="{{root}}cows/">Our Herd</a></li>
+          <li><a href="{{root}}dairyplant/">Our Dairy Plant</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <a href="{{root}}products.html" aria-haspopup="true">Products <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></a>
+        <ul class="sub-menu" role="list">
+          <li><a href="{{root}}products/milk.html">Milk</a></li>
+          <li><a href="{{root}}products/heavy-whipping-cream.html">Cream</a></li>
+          <li><a href="{{root}}products/eggnog.html">Egg Nog</a></li>
+          <li><a href="{{root}}products/ice-cream.html">Ice Cream</a></li>
+          <li><a href="{{root}}products/sour-cream.html">Cultured Products</a></li>
+          <li><a href="{{root}}products/butter.html">Butter</a></li>
+        </ul>
+      </li>
+      <li><a href="https://countrydairyfarmstore.com" target="_blank" rel="noopener">Visit the Farm</a></li>
+      <li><a href="{{root}}contact.html">Contact</a></li>
+    </ul>
+    <a href="{{find}}" class="pill pill-white nav-cta">
+      <svg class="icon"><use href="#i-pin"/></svg>Find a Store
+    </a>
+    <button class="nav-toggle" id="navToggle"
+      aria-label="Open navigation" aria-expanded="false" aria-controls="navDrawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation">
+    <ul>
+      <li>
+        <a href="{{root}}our-story.html">Our Story</a>
+        <ul class="drawer-sub">
+          <li><a href="{{root}}farming/">Our Farm</a></li>
+          <li><a href="{{root}}cows/">Our Herd</a></li>
+          <li><a href="{{root}}dairyplant/">Our Dairy Plant</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="{{root}}products.html">Products</a>
+        <ul class="drawer-sub">
+          <li><a href="{{root}}products/milk.html">Milk</a></li>
+          <li><a href="{{root}}products/heavy-whipping-cream.html">Cream</a></li>
+          <li><a href="{{root}}products/eggnog.html">Egg Nog</a></li>
+          <li><a href="{{root}}products/ice-cream.html">Ice Cream</a></li>
+          <li><a href="{{root}}products/sour-cream.html">Cultured Products</a></li>
+          <li><a href="{{root}}products/butter.html">Butter</a></li>
+        </ul>
+      </li>
+      <li><a href="https://countrydairyfarmstore.com" target="_blank" rel="noopener">Visit the Farm</a></li>
+      <li><a href="{{root}}contact.html">Contact</a></li>
+      <li><a href="{{find}}">Find a Store</a></li>
+    </ul>
+  </div>
+</nav>
