@@ -1173,7 +1173,7 @@ body h1 em, body h2 em, body h3 em, body h4 em { font-family: inherit; font-weig
   min-height: clamp(580px, 94vh, 940px);
   padding: calc(var(--nav-h) + 3rem) 0 calc(clamp(3.5rem, 8vw, 6.5rem) + clamp(18px, 3vw, 44px));
   overflow: hidden;
-  background: var(--green-dark) url('../assets/images/farm/hero-cow-duotone.jpg') 30% 40% / cover no-repeat;   /* green/white duotone with halftone dots, made from hero-cow.jpg */
+  background: var(--green-dark) url('../assets/images/farm/hero-cow-duotone.webp') 30% 40% / cover no-repeat;   /* green/white duotone with halftone dots, made from hero-cow.jpg */
   color: var(--white);
 }
 :where(.home) .hero-photo::before, :where(.home) .hero-photo::after {
@@ -1278,7 +1278,7 @@ body h1 em, body h2 em, body h3 em, body h4 em { font-family: inherit; font-weig
   display: flex;
   align-items: center;
   min-height: clamp(520px, 72vh, 780px);
-  background: #9fc2df url('../assets/images/Princess-duotone.jpg') 50% 62% / cover no-repeat;
+  background: #9fc2df url('../assets/images/Princess-duotone.webp') 50% 62% / cover no-repeat;
 }
 :where(.home) .herd-band::before {
   /* soft light fade so the copy reads over the photo */
@@ -1802,7 +1802,7 @@ body h1 em, body h2 em, body h3 em, body h4 em { font-family: inherit; font-weig
 /* the quart photo is low resolution, so it stays smaller; the pint stands shorter than the quart */
 :where(.page-eggnog) .sky-header-products img.hp-quart { height: 78%; }
 :where(.page-eggnog) .sky-header-products img.hp-pint { height: 64%; }
-:where(.page-eggnog) .pkg img[src$="eggnog-quart.png"] { height: 76%; }
+:where(.page-eggnog) .pkg img[src$="eggnog-quart.webp"] { height: 76%; }
 
 /* ── Ice Cream (body.page-ice-cream) ── */
 :where(.page-ice-cream) .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--black); opacity: 0.45; margin-bottom: 2rem; transition: opacity 0.2s; }
