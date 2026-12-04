@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Country Dairy — New Era, Michigan</title>
   <meta name="description" content="Family farmed dairy from New Era, Michigan since 1907. Fresh milk, cream and ice cream from our farm to your table." />
-  <link rel="stylesheet" href="css/styles.css?v=a8b28504" />
+  <link rel="stylesheet" href="css/styles.css?v=6c541797" />
 </head>
 <body class="home">
 
@@ -39,6 +39,9 @@
   <!-- Navigation -->
   <!-- @nav -->
   <nav>
+    <div class="announce">
+      <a href="products/eggnog.html"><span>Holiday Egg Nog is here</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
     <div class="nav-inner">
       <a href="index.html" aria-current="page" class="nav-logo" aria-label="Country Dairy home">
         <img src="logo.webp" alt="Country Dairy" />
@@ -118,7 +121,7 @@
   </section>
 
   <!-- Products -->
-  <section class="section products-circles" id="products">
+  <section class="section products-tiles" id="products">
     <div class="inner">
       <div class="products-intro">
         <div class="reveal">
@@ -139,88 +142,72 @@
         </div>
       </div>
 
-      <ul class="circle-grid" role="list">
+      <ul class="tile-grid" role="list">
         <li class="reveal">
-          <a href="products/milk.html" class="circle-card">
-            <span class="circle"><img src="assets/images/products/whole-milk-gallon.webp" alt="" /></span>
-            <span class="circle-label">Vitamin D Whole Milk</span>
-          </a>
-        </li>
-        <li class="reveal">
-          <a href="products/milk.html" class="circle-card">
-            <span class="circle"><img src="assets/images/products/milk-2.webp" alt="" /></span>
-            <span class="circle-label">2% Milk</span>
-          </a>
-        </li>
-        <li class="reveal">
-          <a href="products/milk.html" class="circle-card">
-            <span class="circle"><img src="assets/images/products/milk-1.webp" alt="" /></span>
-            <span class="circle-label">1% Low Fat Milk</span>
-          </a>
-        </li>
-        <li class="reveal">
-          <a href="products/milk.html" class="circle-card">
-            <span class="circle"><img src="assets/images/products/fat-free-gallon.webp" alt="" /></span>
-            <span class="circle-label">Fat Free Milk</span>
-          </a>
-        </li>
-        <li class="reveal">
-          <a href="products/milk.html" class="circle-card">
-            <span class="circle"><img src="assets/images/products/chocolate-pint.webp" alt="" /></span>
-            <span class="circle-label">Dutch Chocolate Milk</span>
-          </a>
-        </li>
-        <li class="reveal">
-          <a href="products/milk.html" class="circle-card">
-            <span class="circle"><img src="assets/images/products/strawberry-pint.webp" alt="" /></span>
-            <span class="circle-label">Strawberry Milk</span>
-          </a>
-        </li>
-        <li class="reveal">
-          <a href="products/heavy-whipping-cream.html" class="circle-card">
-            <span class="circle"><img src="assets/images/products/heavy-whipping-cream.webp" alt="" /></span>
-            <span class="circle-label">Heavy Whipping Cream</span>
-          </a>
-        </li>
-        <li class="reveal">
-          <a href="products/eggnog.html" class="circle-card">
-            <span class="circle"><img src="assets/images/packages/eggnog-quart.webp" alt="" /></span>
-            <span class="circle-label">Premium Egg Nog</span>
-          </a>
-        </li>
-        <li class="reveal">
-          <a href="products/ice-cream.html" class="circle-card">
-            <span class="circle"><img class="wide" src="assets/images/products/mooey-gooey-fudge.webp" alt="" /></span>
-            <span class="circle-label">Premium Ice Cream</span>
-          </a>
-        </li>
-        <li class="reveal">
-          <a href="products/ice-cream.html#soft-serve" class="circle-card">
-            <span class="circle photo"><img src="assets/images/products/soft-serve-cone.webp" alt="" loading="lazy" /></span>
-            <span class="circle-label">Premium Soft Serve Mix</span>
-          </a>
-        </li>
-        <li class="reveal">
-          <a href="products/sour-cream.html" class="circle-card">
-            <span class="circle pair">
-              <img src="assets/images/products/sour-cream.webp" alt="" />
-              <img src="assets/images/products/french-onion-dip.webp" alt="" />
+          <a href="products/milk.html" class="tile-card">
+            <span class="tile-media cutout trio">
+              <img src="assets/images/products/milk-1.webp" alt="" />
+              <img src="assets/images/products/whole-milk-gallon.webp" alt="" />
+              <img src="assets/images/products/fat-free-gallon.webp" alt="" />
             </span>
-            <span class="circle-label">Sour Cream &amp; French Onion Dip</span>
+            <span class="tile-body">
+              <span class="tile-kicker">Whole, 2%, 1%, fat free, chocolate, strawberry</span>
+              <strong class="tile-title">Milk</strong>
+              <span class="tile-btn">See our milk</span>
+            </span>
           </a>
         </li>
         <li class="reveal">
-          <a href="products/butter.html" class="circle-card">
-            <span class="circle">
-              <!-- Placeholder drawing until a butter photo is available -->
-              <svg class="butter-art" viewBox="0 0 120 80" aria-hidden="true">
-                <path fill="#f7dc7a" d="M8 40 38 22h74L82 40z"/>
-                <path fill="#f0c94a" d="M8 40h74v28H8z"/>
-                <path fill="#ddb03a" d="M82 40l30-18v28L82 68z"/>
-                <path fill="#fff6d6" d="M26 40 56 22h6L32 40z" opacity=".7"/>
-              </svg>
+          <a href="products/ice-cream.html" class="tile-card">
+            <span class="tile-media"><img src="assets/images/ice-cream/strawberry-patch.webp" alt="" loading="lazy" /></span>
+            <span class="tile-body">
+              <span class="tile-kicker">16% butterfat, super premium</span>
+              <strong class="tile-title">Ice Cream</strong>
+              <span class="tile-btn">See the flavors</span>
             </span>
-            <span class="circle-label">Butter</span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a href="products/ice-cream.html#soft-serve" class="tile-card">
+            <span class="tile-media"><img src="assets/images/products/soft-serve-cone.webp" alt="" loading="lazy" class="pos-top" /></span>
+            <span class="tile-body">
+              <span class="tile-kicker">6% butterfat, gluten free</span>
+              <strong class="tile-title">Soft Serve Mix</strong>
+              <span class="tile-btn">Learn more</span>
+            </span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a href="products/eggnog.html" class="tile-card">
+            <span class="tile-media cutout"><img src="assets/images/packages/eggnog-quart.webp" alt="" loading="lazy" /></span>
+            <span class="tile-body">
+              <span class="tile-kicker">Quarts and pints</span>
+              <strong class="tile-title">Premium Egg Nog</strong>
+              <span class="tile-btn">Learn more</span>
+            </span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a href="products/heavy-whipping-cream.html" class="tile-card">
+            <span class="tile-media cutout"><img src="assets/images/products/heavy-whipping-cream.webp" alt="" loading="lazy" /></span>
+            <span class="tile-body">
+              <span class="tile-kicker">Heavy whipping cream and butter</span>
+              <strong class="tile-title">Cream &amp; Butter</strong>
+              <span class="tile-btn">Learn more</span>
+            </span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a href="products/sour-cream.html" class="tile-card">
+            <span class="tile-media cutout pair">
+              <img src="assets/images/products/sour-cream.webp" alt="" loading="lazy" />
+              <img src="assets/images/products/french-onion-dip.webp" alt="" loading="lazy" />
+            </span>
+            <span class="tile-body">
+              <span class="tile-kicker">Cultured products</span>
+              <strong class="tile-title">Sour Cream &amp; Dip</strong>
+              <span class="tile-btn">Learn more</span>
+            </span>
           </a>
         </li>
       </ul>
@@ -228,19 +215,6 @@
       <div class="center reveal">
         <a href="products.html" class="pill pill-green pill-lg">
           See All Products <svg class="icon"><use href="#i-arrow"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Our Herd -->
-  <section class="section herd-band" id="herd" aria-labelledby="herd-title">
-    <div class="inner">
-      <div class="herd-copy reveal">
-        <h2 class="section-title left" id="herd-title">Meet the herd behind every bottle</h2>
-        <p class="lead">Every drop of Country Dairy milk starts with our own Holstein cows, raised right here on the farm in New Era, Michigan.</p>
-        <a href="https://countrydairyfarmstore.com" target="_blank" rel="noopener" class="pill pill-green pill-lg">
-          Visit the Farm <svg class="icon"><use href="#i-arrow"/></svg>
         </a>
       </div>
     </div>
@@ -269,22 +243,61 @@
     </div>
   </section>
 
-  <!-- Story -->
-  <section class="section story-simple" id="story">
-    <div class="inner story-split">
-      <div class="story-photo reveal">
-        <img src="assets/images/story/pasture-cow-duotone.jpg" alt="A Holstein cow resting in front of the barn at Country Dairy" />
-      </div>
+  <!-- Story: solid green band -->
+  <section class="section story-band" id="story" aria-labelledby="story-title">
+    <div class="inner story-band-inner">
       <div class="reveal">
-        <h2 class="section-title left">A family farm since 1907</h2>
-        <p class="lead">
-          Country Dairy has been part of Michigan's farm country for more than a century.
-          We grow our own crops, care for our own Holstein herd, and process and bottle every drop on the farm.
-        </p>
-        <a href="our-story.html" class="pill pill-green pill-lg">
+        <h2 class="section-title left" id="story-title">A family farm since 1907</h2>
+        <p class="lead">We grow our own crops, care for our own Holstein herd, and process and bottle every drop right here in New Era, Michigan.</p>
+        <a href="our-story.html" class="pill pill-onphoto pill-lg">
           Read Our Story <svg class="icon"><use href="#i-arrow"/></svg>
         </a>
       </div>
+      <dl class="story-stats reveal">
+        <div><dt>5</dt><dd>generations farming the same land</dd></div>
+        <div><dt>1</dt><dd>herd behind every bottle: our own</dd></div>
+        <div><dt>37</dt><dd>producer-handlers left in the whole country. <a href="dairyplant/">We’re one of them.</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Visit: full-color photo cards -->
+  <section class="section visit-band" id="visit-us" aria-labelledby="visit-title">
+    <div class="inner">
+      <h2 class="section-title reveal" id="visit-title">Come see the farm</h2>
+      <p class="section-sub reveal">Meet the cows, see where your milk is bottled, and grab a cone at the farm store.</p>
+      <ul class="tile-grid three" role="list">
+        <li class="reveal">
+          <a href="https://countrydairyfarmstore.com" target="_blank" rel="noopener" class="tile-card solid">
+            <span class="tile-media"><img src="assets/images/story/farm-store.webp" alt="" loading="lazy" /></span>
+            <span class="tile-body">
+              <span class="tile-kicker">Ice cream, milk and more</span>
+              <strong class="tile-title">Farm Store</strong>
+              <span class="tile-btn">Visit the store</span>
+            </span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a href="cows/" class="tile-card solid">
+            <span class="tile-media"><img src="assets/images/farm/cow-barbie.webp" alt="" loading="lazy" class="pos-top" /></span>
+            <span class="tile-body">
+              <span class="tile-kicker">Registered Holsteins</span>
+              <strong class="tile-title">Our Herd</strong>
+              <span class="tile-btn">Meet the cows</span>
+            </span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a href="farming/" class="tile-card solid">
+            <span class="tile-media"><img src="assets/images/farm/barn-cows-gate.webp" alt="" loading="lazy" /></span>
+            <span class="tile-body">
+              <span class="tile-kicker">Crops, barns and calves</span>
+              <strong class="tile-title">Our Farm</strong>
+              <span class="tile-btn">Tour the farm</span>
+            </span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -366,8 +379,9 @@
       </div>
     </div>
   </footer>
+  <a href="#find" class="pill sticky-find"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Find a Store</a>
   <!-- /@footer -->
 
-  <script src="js/main.js?v=23278642"></script>
+  <script src="js/main.js?v=513b9411"></script>
 </body>
 </html>

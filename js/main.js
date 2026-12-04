@@ -135,6 +135,17 @@ if (labels.length && window.HTMLDialogElement) {
   });
 }
 
+// Phones: hide the floating Find a Store button once the Find Us section or the footer is on screen
+const stickyFind = document.querySelector('.sticky-find');
+if (stickyFind && 'IntersectionObserver' in window) {
+  const onScreen = new Set();
+  const watch = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target));
+    stickyFind.classList.toggle('away', onScreen.size > 0);
+  });
+  document.querySelectorAll('#find, footer').forEach(el => watch.observe(el));
+}
+
 // Footer copyright year, kept current without hardcoding it
 document.querySelectorAll('.js-year').forEach(el => {
   el.textContent = new Date().getFullYear();
