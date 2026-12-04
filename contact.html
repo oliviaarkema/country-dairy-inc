@@ -5,63 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact — Country Dairy</title>
   <meta name="description" content="Get in touch with Country Dairy. Visit our farm store in New Era, Michigan, or send us a message." />
-  <link rel="stylesheet" href="css/styles.css?v=85b526ed" />
-  <style>
-    /* ── Contact: details on the left, a short form on the right ── */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-      gap: clamp(3rem, 7vw, 6rem);
-      align-items: start;
-    }
-    .contact-list { display: grid; gap: 1.75rem; margin-bottom: 2.25rem; }
-    .contact-list > div { padding-top: 1.1rem; border-top: 2px solid var(--green-dark); }
-    .contact-list dt {
-      font-family: var(--label); font-size: 0.76rem; font-weight: 800;
-      letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-dark);
-      margin-bottom: 0.4rem;
-    }
-    .contact-list dd { font-size: 1.15rem; line-height: 1.5; color: var(--ink); }
-    .contact-list dd a:hover { color: var(--green-dark); text-decoration: underline; }
-    .contact-list small { display: block; font-size: 0.9rem; color: var(--muted); margin-top: 0.25rem; }
-
-    .contact-form h2 { font-family: var(--serif); font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.1; color: var(--green-dark); margin-bottom: 2rem; }
-    .contact-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-    .contact-form .field { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1.25rem; }
-    .contact-form .field > span {
-      font-family: var(--label); font-size: 0.72rem; font-weight: 800;
-      letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
-    }
-    .contact-form input, .contact-form select, .contact-form textarea {
-      width: 100%;
-      font: inherit; font-size: 1.05rem; color: var(--ink);
-      background: var(--offwhite);
-      border: 1.5px solid #d5ddd6; border-radius: 4px;
-      padding: 0.85rem 1rem;
-    }
-    .contact-form textarea { resize: vertical; min-height: 9rem; }
-    .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
-      outline: none; border-color: var(--green-dark); background: var(--white);
-    }
-    .contact-form .field.invalid input, .contact-form .field.invalid textarea { border-color: #c0392b; }
-    .form-submit { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 0.5rem; }
-    .form-submit p { font-size: 0.95rem; color: var(--muted); }
-    .form-success { display: none; padding-top: 1.25rem; border-top: 2px solid var(--green-dark); }
-    .form-success.show { display: block; }
-    .form-success h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--green-dark); margin-bottom: 0.5rem; }
-    .form-success p { color: var(--muted); margin-bottom: 0.5rem; }
-    .form-success a { color: var(--green-dark); font-weight: 700; text-decoration: underline; }
-
-    @media (max-width: 860px) {
-      .contact-grid { grid-template-columns: minmax(0, 1fr); }
-      .contact-form { order: -1; }
-    }
-    @media (max-width: 520px) {
-      .contact-form .form-row { grid-template-columns: 1fr; gap: 0; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/styles.css?v=b2a3d040" />
 </head>
-<body class="contact-page">
+<body class="page-contact contact-page">
 
   <!-- Icon set: solid, 24×24, all filled with currentColor -->
   <!-- @icons -->

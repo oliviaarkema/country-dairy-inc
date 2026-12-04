@@ -4,89 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Premium Egg Nog — Country Dairy</title>
-  <link rel="stylesheet" href="../css/styles.css?v=85b526ed" />
-  <style>
-    .product-hero {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 80vh;
-    }
-    .product-hero-img { background: var(--cream-mid); position: relative; overflow: hidden; }
-    .product-hero-content {
-      display: flex; flex-direction: column; justify-content: center;
-      padding: clamp(2.5rem, 6vw, 5rem);
-      background: var(--cream);
-    }
-    .back-link {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--black); opacity: 0.45;
-      margin-bottom: 2rem; transition: opacity 0.2s;
-    }
-    .back-link:hover { opacity: 1; }
-    .back-link svg { width: 0.8rem; height: 0.8rem; }
-    .product-hero-content h1 {
-      font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.5rem);
-      font-weight: 700; color: var(--black); line-height: 1.0; max-width: none;
-    }
-    .product-hero-content h1 em { color: var(--black); opacity: 0.45; }
-    .product-tagline { margin-top: 1rem; font-size: 0.95rem; color: #555; line-height: 1.75; max-width: 44ch; }
-    .variants-section { background: var(--white); }
-    .variants-label {
-      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.26em;
-      text-transform: uppercase; color: var(--black);
-      padding-left: 0.65rem; border-left: 2px solid var(--green);
-      display: block; margin-bottom: 2rem;
-    }
-    .variants-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 1px; background: rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.06);
-    }
-    .variant-row { background: var(--white); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.35rem; }
-    .variant-type { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; color: var(--black); }
-    .variant-sizes { font-size: 0.78rem; color: var(--gray); letter-spacing: 0.03em; }
-    .variant-note { font-size: 0.72rem; color: var(--green-dark); font-weight: 600; letter-spacing: 0.04em; margin-top: 0.2rem; }
-    @media (max-width: 768px) {
-      .product-hero { grid-template-columns: 1fr; min-height: auto; }
-      .product-hero-img { aspect-ratio: 4/3; min-height: 280px; }
-      .variants-grid { grid-template-columns: 1fr; }
-    }
-    /* ── Variety cards: one size at a time, large; hover the photo to run through every size ── */
-    .milk-promise { font-size: 1.15rem; font-weight: 700; color: var(--green-dark); margin: -0.75rem 0 1.75rem; }
-    .milk-grid { display: grid; grid-template-columns: minmax(0, 560px); gap: 1.25rem; align-items: start; }
-    .milk-card { background: var(--white); border-radius: 24px; padding: 1.5rem 1.75rem 1.75rem; display: flex; flex-direction: column; gap: 0.35rem; }
-    .pkg-carousel { margin-bottom: 1rem; background: var(--sky-hero); border-radius: 18px; overflow: hidden; }
-    .pkg-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-    .pkg-track::-webkit-scrollbar { display: none; }
-    .pkg { position: relative; flex: 0 0 100%; scroll-snap-align: center; height: clamp(300px, 30vw, 400px); margin: 0; padding: 1.5rem 1rem 1rem; display: flex; align-items: center; justify-content: center; }
-    .pkg img { height: 100%; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.18)); }
-    .pkg figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .pkg-sizes { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; padding: 0 1rem 1rem; }
-    .pkg-sizes button {
-      font: inherit; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
-      padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer;
-      border: 2px solid var(--green-dark); background: var(--white); color: var(--green-dark);
-      transition: background 0.2s, color 0.2s;
-    }
-    .pkg-sizes button[aria-pressed="true"] { background: var(--green-dark); color: var(--white); }
-    .milk-card h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); }
-    .nutrition { margin-top: 0.9rem; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 0.8rem; }
-    .nutrition summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green-dark); }
-    .nutrition summary::-webkit-details-marker { display: none; }
-    .nutrition summary::after { content: '+'; font-size: 1.15rem; line-height: 1; }
-    .nutrition[open] summary::after { content: '−'; }
-    .nutrition-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
-    .nutrition-grid figure { margin: 0; }
-    .nutrition-grid img { width: 100%; height: auto; border: 1px solid rgba(0,0,0,0.08); border-radius: 8px; background: #fff; }
-    .nutrition-grid figcaption { margin-top: 0.35rem; font-size: 0.85rem; font-weight: 700; color: #4a4744; }
-    @media (max-width: 860px) { .milk-grid { grid-template-columns: 1fr; } }
-    /* the quart photo is low resolution, so it stays smaller; the pint stands shorter than the quart */
-    .sky-header-products img.hp-quart { height: 78%; }
-    .sky-header-products img.hp-pint { height: 64%; }
-    .pkg img[src$="eggnog-quart.png"] { height: 76%; }
-  </style>
+  <link rel="stylesheet" href="../css/styles.css?v=b2a3d040" />
 </head>
-<body class="product-page">
+<body class="page-eggnog product-page">
 
   <!-- Icon set: solid, 24×24, all filled with currentColor -->
   <!-- @icons -->
