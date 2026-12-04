@@ -2,8 +2,8 @@
    Country Dairy — Global Stylesheet
    ============================================================ */
 
-/* Montserrat for body and all-caps labels, Lobster for script accents (Bookman is self-hosted below) */
-@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@400;500;600;700;800&display=swap');
+/* Montserrat for body and all-caps labels (Bookman is self-hosted below) */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 
 /* ── @font-face ── */
 @font-face {
@@ -53,7 +53,6 @@
   --serif:  'BookmanStd', 'Bookman Old Style', Georgia, serif;
   --sans:   'Montserrat', system-ui, -apple-system, sans-serif;
   --label:  'Montserrat', system-ui, -apple-system, sans-serif;
-  --script: 'Lobster', 'Bookman Old Style', cursive;
 
   --max:   1280px;
   --pad:   clamp(1.25rem, 4vw, 3rem);
@@ -872,13 +871,13 @@ footer .footer-certs img {
 /* ============================================================
    Editorial refresh (Nov 2026)
    Restrained palette, big Bookman headlines (the logo face), all-caps
-   Montserrat ExtraBold labels, Lobster accents, full-bleed photography.
+   Montserrat ExtraBold labels, full-bleed photography.
    Comes after the layers above so it wins; some selectors carry a
    `body` prefix to outrank older rules.
    ============================================================ */
 body { background: var(--white); color: var(--ink); font-family: var(--sans); font-weight: 500; }
 
-/* ── Type: big Bookman headlines, Lobster on the highlighted word ── */
+/* ── Type: big Bookman headlines ── */
 body .section-title,
 body .sky-header h1,
 .home h1 {
@@ -1185,15 +1184,9 @@ body span.variants-label, body span.flavor-category-label { background: none; pa
 .article-photo { margin: 0 0 2rem; border-radius: 4px; overflow: hidden; aspect-ratio: 4 / 3; }
 .article-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
 
-/* One color per heading: the script accent word takes the heading's own color */
+/* One color and one font per heading: an <em> word looks like the rest of the heading */
 body h1 em, body h2 em, body h3 em, body h4 em { color: inherit !important; opacity: 1 !important; }
 
-/* One font per heading: a heading with a Lobster accent word is set entirely in Lobster */
-body h1:has(em), body h2:has(em), body h3:has(em), body h4:has(em) {
-  font-family: var(--script);
-  font-weight: 400;
-  letter-spacing: 0;
-}
 body h1 em, body h2 em, body h3 em, body h4 em { font-family: inherit; font-weight: inherit; font-style: normal; }
 
 /* Small all-caps text link to a related article */
