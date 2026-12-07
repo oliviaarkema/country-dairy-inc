@@ -1215,8 +1215,8 @@ body h1 em, body h2 em, body h3 em, body h4 em { font-family: inherit; font-weig
 }
 .tile-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(23,36,27,0.14); }
 .tile-media { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--sky-hero); }
-.tile-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-.tile-media img.pos-top { object-position: 50% 30%; }
+.tile-card .tile-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }   /* outranks the homepage's .home img reset */
+.tile-card .tile-media img.pos-top { object-position: 50% 30%; }
 .tile-card:hover .tile-media img { transform: scale(1.04); }
 .tile-media.cutout { display: flex; align-items: flex-end; justify-content: center; gap: 4%; padding: 10% 12% 6%; }
 .tile-media.cutout img { width: auto; height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 14px 12px rgba(23,36,27,0.18)); }
