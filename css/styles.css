@@ -628,6 +628,26 @@ footer .footer-certs img {
 .legal a { color: var(--green-dark); font-weight: 700; text-decoration: underline; }
 .legal-contact { list-style: none; padding-left: 0; }
 
+/* ── Blog article: lede, photos with credits, numbered steps ── */
+.post .post-lede { font-size: 1.3rem; line-height: 1.55; color: var(--ink); }
+.post-figure { margin: 2rem 0; }
+.post-figure img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.post-figure figcaption { margin-top: 0.6rem; font-size: 0.9rem; line-height: 1.45; color: #4a4744; }
+.post-credit { display: block; margin-top: 0.15rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.post-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 2rem 0; }
+.post-pair .post-figure { margin: 0; }
+.post-figure--side { float: right; width: 42%; margin: 0.4rem 0 1.25rem 1.75rem; }
+.post ol.post-steps { padding-left: 1.5rem; }
+.post ol.post-steps li { margin-bottom: 0.75rem; padding-left: 0.25rem; }
+.post ol.post-steps li::marker { font-family: var(--serif); font-weight: 700; color: var(--green-dark); }
+.post ul { display: flow-root; }
+.post h2 { clear: both; }
+.post .post-note { font-size: 0.95rem; color: #4a4744; border-top: 1px solid var(--cream-mid); padding-top: 1.25rem; margin-top: 2.5rem; }
+@media (max-width: 640px) {
+  .post-pair { grid-template-columns: 1fr; }
+  .post-figure--side { float: none; width: 100%; margin: 2rem 0; }
+}
+
 /* ── Blog ── */
 .blog-list {
   --cols: 3;
@@ -1002,6 +1022,7 @@ nav .nav-cta { font-size: 0.85rem; letter-spacing: 0.08em; }
 /* Waves: one gentle rolling edge under headers and above the footer */
 .field-wave { display: block; fill: var(--white); height: clamp(18px, 3vw, 44px); z-index: 2; }
 .field-wave.on-offwhite { fill: var(--offwhite); }
+.field-wave.on-green { fill: var(--green-dark); }
 .footer-solid { position: relative; }
 .footer-solid::before {
   content: '';
@@ -2057,7 +2078,7 @@ body h1 em, body h2 em, body h3 em, body h4 em { font-family: inherit; font-weig
 
 /* ── Where to Buy (body.page-wtb) ── */
 :where(.page-wtb) .sticky-find { display: none; }               /* already on the locator */
-:where(.page-wtb) .wtb-search-band { background: var(--green-dark); color: var(--white); padding: clamp(1.5rem, 3vw, 2rem) 0; }
+:where(.page-wtb) .wtb-search-band { background: var(--green-dark); color: var(--white); padding: clamp(1.5rem, 3vw, 2rem) 0; position: relative; z-index: 3; margin-top: -2px; }   /* overlaps the header edge so no seam shows on fractional pixels */
 :where(.page-wtb) .wtb-search {
   display: flex;
   flex-wrap: wrap;
