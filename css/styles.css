@@ -630,23 +630,35 @@ footer .footer-certs img {
 
 /* ── Blog article: lede, photos with credits, numbered steps ── */
 .post .post-lede { font-size: 1.3rem; line-height: 1.55; color: var(--ink); }
-.post-figure { margin: 2rem 0; }
+.post p, .post ul, .post ol { margin-bottom: 1.1rem; }
+.post-figure { margin: 2.25rem 0; }
 .post-figure img { display: block; width: 100%; height: auto; border-radius: 16px; }
-.post-figure figcaption { margin-top: 0.6rem; font-size: 0.9rem; line-height: 1.45; color: #4a4744; }
-.post-credit { display: block; margin-top: 0.15rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-.post-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 2rem 0; }
-.post-pair .post-figure { margin: 0; }
-.post-figure--side { float: right; width: 42%; margin: 0.4rem 0 1.25rem 1.75rem; }
+.post-figure figcaption { margin-top: 0.55rem; font-size: 0.85rem; line-height: 1.45; color: #5a5754; }
+.post-credit { display: block; margin-top: 0.1rem; font-size: 0.7rem; letter-spacing: 0.01em; color: #8f8b87; }
+/* Photos the text wraps around: they line up with the top of the first line beside them */
+.post-figure--left,
+.post-figure--right { width: 44%; margin-top: 0.45rem; margin-bottom: 1.25rem; }
+.post-figure--left  { float: left;  margin-right: 1.75rem; }
+.post-figure--right { float: right; width: 40%; margin-left: 1.75rem; }
+.post h2 { clear: both; }
+.post-figure--wide { clear: both; }
+/* Wide photos reach a little past the text column on large screens */
+@media (min-width: 1100px) {
+  .post-figure--wide { margin-inline: -100px; }
+  .post-figure--wide figcaption { padding-inline: 100px; }
+}
 .post ol.post-steps { padding-left: 1.5rem; }
 .post ol.post-steps li { margin-bottom: 0.75rem; padding-left: 0.25rem; }
 .post ol.post-steps li::marker { font-family: var(--serif); font-weight: 700; color: var(--green-dark); }
-.post ul { display: flow-root; }
-.post h2 { clear: both; }
-.post .post-note { font-size: 0.95rem; color: #4a4744; border-top: 1px solid var(--cream-mid); padding-top: 1.25rem; margin-top: 2.5rem; }
+.post .post-note { clear: both; font-size: 0.95rem; color: #4a4744; border-top: 1px solid var(--cream-mid); padding-top: 1.25rem; margin-top: 2.5rem; }
+/* Phones: photos run full width between paragraphs */
 @media (max-width: 640px) {
-  .post-pair { grid-template-columns: 1fr; }
-  .post-figure--side { float: none; width: 100%; margin: 2rem 0; }
+  .post-figure--left,
+  .post-figure--right { float: none; width: auto; margin: 1.75rem 0; }
+  .post-figure--right img { width: 78%; margin-inline: auto; }
+  .post-figure--right figcaption { width: 78%; margin-inline: auto; }
 }
+
 
 /* ── Blog ── */
 .blog-list {
