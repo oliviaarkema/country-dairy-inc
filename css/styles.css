@@ -1738,6 +1738,13 @@ body h1 em, body h2 em, body h3 em, body h4 em { font-family: inherit; font-weig
 :where(.page-plant) .ph-source { grid-column: 1 / -1; font-size: 0.8rem; color: rgba(255,255,255,0.65); }
 /* ── HTST pasteurization ── */
 :where(.page-plant) .htst { background: var(--white); }
+:where(.page-plant) .plant-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+:where(.page-plant) .plant-photos figure { margin: 0; }
+:where(.page-plant) .plant-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; }
+:where(.page-plant) .plant-photos figcaption { margin-top: 0.55rem; font-size: 0.85rem; line-height: 1.45; color: #5a5754; }
+@media (max-width: 760px) {
+  :where(.page-plant) .plant-photos { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+}
 @media (max-width: 860px) {
   :where(.page-plant) .ph-inner { grid-template-columns: minmax(0, 1fr); }
 }
